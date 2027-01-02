@@ -284,11 +284,11 @@
       },
       {
         "title": "Local decisions",
-        "detail": "Rules can act on a measured value or a switch event on the device. This is useful for simple responses that should survive a lost broker connection."
+        "detail": "Rules can act on a measured value or a switch event on the device. Use them for simple responses that must keep working when the broker connection drops."
       }
     ],
     "howItWorks": [
-      "A device plugin turns the electrical reading into a named task value. A controller plugin formats that value for its destination, while the rules engine can use the same event locally. Testing these stages separately makes troubleshooting concrete. A changing value on the device page confirms the sensor path even when the corresponding dashboard tile stays blank."
+      "A device plugin turns the electrical reading into a named task value. A controller plugin formats that value for its destination, while the rules engine can use the same event locally. Test these stages separately. A changing value on the device page confirms the sensor path even when the dashboard tile stays blank."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -404,8 +404,8 @@
   "pschatzmann--arduino-audio-tools": {
     "tagline": "Arduino Audio Tools connects C++ audio sources, codecs, effects and outputs through stream interfaces. A generated tone can exercise the same playback chain that will later handle a file or network stream.",
     "overview": [
-      "Audio projects often fail at a boundary between two otherwise working parts. A decoder can produce stereo samples while an amplifier expects mono, or a microphone can supply a different sample rate from the one the writer assumes. Audio Tools provides explicit processing stages so the conversion belongs in one identifiable place in the sketch.",
-      "The header-based library ranges from a small sample generator to higher-level AudioPlayer and VideoPlayer classes. An Arduino application can start with one example and add a filter or a queue. Desktop CMake support also makes it possible to work on portions of the processing code without repeatedly uploading a sketch to a microcontroller."
+      "Audio projects often fail at a boundary between two otherwise working parts. A decoder can produce stereo samples while an amplifier expects mono, or a microphone can supply a different sample rate from the one the writer assumes. Audio Tools gives each conversion its own processing stage, so it sits in one place in the sketch.",
+      "The header-based library ranges from a small sample generator to higher-level AudioPlayer and VideoPlayer classes. An Arduino application can start with one example and add a filter or a queue. Desktop CMake support lets you work on parts of the processing code without uploading a sketch each time."
     ],
     "features": [
       {
@@ -1825,7 +1825,7 @@
     "tagline": "HomeTiles runs a Home Assistant touch dashboard directly on a 4 to 10.1 inch ESP32 display. Its Web Admin arranges controls while the paired panel draws the finished interface locally.",
     "overview": [
       "A hallway screen needs a few large controls that are easy to hit in passing. A kitchen display might need weather, media playback, a timer and a view of power flow. HomeTiles supplies 24 tile types and a visual layout editor for these different jobs. The panel does not need a tablet browser left running on the wall.",
-      "The current connection model centers on HomeTiles Bridge in Home Assistant. The panel and server display a matching number during pairing, then communicate over an encrypted local connection. This removes the need to maintain a separate MQTT broker for the dashboard. People upgrading from older MQTT-based releases should consult the migration notes before changing a working installation."
+      "Current releases connect through HomeTiles Bridge in Home Assistant. The panel and server show a matching number during pairing, then talk over an encrypted local connection, so the dashboard needs no separate MQTT broker. If you are upgrading from an older MQTT-based release, read the migration notes before changing a working installation."
     ],
     "features": [
       {
@@ -1838,7 +1838,7 @@
       },
       {
         "title": "Display preferences",
-        "detail": "Light and dark themes, nine languages and wireless updates support a panel intended to stay installed for extended periods."
+        "detail": "Light and dark themes, nine languages and wireless updates suit a panel that stays on the wall for a long time."
       }
     ],
     "howItWorks": [
@@ -1869,7 +1869,7 @@
       "Build a kitchen dashboard with media and timers.",
       "Show current solar and household power on a larger landscape panel."
     ],
-    "alternatives": "A browser tablet can display an existing Lovelace dashboard with minimal redesign. ESPHome Designer offers code export for custom panels. HomeTiles is attractive when the device should render a dedicated set of tiles and the owner wants visual editing without YAML.",
+    "alternatives": "A browser tablet can display an existing Lovelace dashboard with minimal redesign. ESPHome Designer offers code export for custom panels. Choose HomeTiles when the device should draw its own set of tiles and you want visual editing without YAML.",
     "limitations": [
       "Similar panel names can hide different controllers.",
       "Some new hardware entries have incomplete physical validation.",
@@ -2298,8 +2298,8 @@
   "szybet--inkwatchy": {
     "tagline": "InkWatchy is configurable firmware for Watchy and Yatchy e-paper watches. It combines selectable faces, clock correction, weather charts and even a small book reader in a build that can omit unused features.",
     "overview": [
-      "The central design decision is what deserves space on a wrist. One wearer might want a large clock, local forecast and battery indication. Another might prefer a page of text that stays visible between glances. InkWatchy treats many functions as modules and can leave disabled code out of the compiled firmware, which is useful on a watch with finite storage.",
-      "The project also gives the wearer control over update frequency. The documented default overnight schedule wakes the watch every 45 minutes between 23:00 and 06:00. E-paper can hold the previous image through those longer intervals. Someone who checks the time at night may prefer a shorter interval even if it means more wake-ups."
+      "Start by deciding what belongs on your wrist. One wearer might want a large clock, local forecast and battery indication. Another might prefer a page of text that stays visible between glances. InkWatchy treats many functions as modules and can leave disabled code out of the compiled firmware, which saves space on a watch with limited storage.",
+      "You can also set how often the watch updates. The documented default overnight schedule wakes the watch every 45 minutes between 23:00 and 06:00. E-paper can hold the previous image through those longer intervals. Someone who checks the time at night may prefer a shorter interval even if it means more wake-ups."
     ],
     "features": [
       {
@@ -2308,11 +2308,11 @@
       },
       {
         "title": "Persistent reading",
-        "detail": "The reader handles multiple books, and a dedicated module can keep text in view. This suits short passages that benefit from an always-visible screen."
+        "detail": "The reader handles multiple books, and a dedicated module can keep text in view. This suits short passages you want to keep on screen."
       },
       {
         "title": "On-device diagnostics",
-        "detail": "A three-dimensional accelerometer visualization helps check axis response. It offers a direct test of the sensor before investigating a gesture-driven feature."
+        "detail": "A three-dimensional accelerometer visualization helps check axis response. Use it to test the sensor before debugging a gesture-driven feature."
       }
     ],
     "howItWorks": [
@@ -2329,7 +2329,7 @@
         "USB data cable for installation and Wi-Fi for network services",
         "Documented development environment for a customized build"
       ],
-      "notes": "The project offers a precompiled demo. Use it to check display, buttons and basic compatibility before deciding which modules to remove from a personal build."
+      "notes": "Start with the precompiled demo. Use it to check display, buttons and basic compatibility before deciding which modules to remove from a personal build."
     },
     "setupAndUsage": [
       "Identify the watch revision and open the corresponding InkWatchy wiki instructions.",
@@ -2343,7 +2343,7 @@
       "Keep a short reading passage visible during travel.",
       "Check accelerometer orientation after assembling a replacement watch board."
     ],
-    "alternatives": "SQFMI's Watchy library is a direct starting point for drawing one custom face. InkWatchy provides an integrated set of applications and system settings. qpaperOS targets the different LILYGO T-Wrist board and emphasizes a minimal minute-by-minute display.",
+    "alternatives": "SQFMI's Watchy library is a direct starting point for drawing one custom face. InkWatchy adds a full set of apps and system settings. qpaperOS targets the different LILYGO T-Wrist board and emphasizes a minimal minute-by-minute display.",
     "limitations": [
       "Older Watchy revisions receive less testing.",
       "English and Polish are described as fully validated, with German, Slovak and Italian less tested.",

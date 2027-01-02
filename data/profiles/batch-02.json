@@ -1250,7 +1250,7 @@
     "tagline": "LILYGO’s T-Deck examples cover the ESP32-S3 handheld’s keyboard, touchscreen, audio and radio interfaces, including separate firmware for the ESP32-C3 inside the keyboard.",
     "overview": [
       "A physical keyboard changes what is practical on a pocket microcontroller. A short text message, a waypoint name or a field note becomes easier to enter than it would be on a small software keyboard. The repository exposes both ends of that input path, which is especially useful when a screen works but typing produces nothing.",
-      "The T-Deck and T-Deck-Plus have a consequential wiring difference. On the Plus, the GPS module uses the pins assigned to Grove on the original device. A field project that needs both location data and an external Grove sensor should resolve that conflict before designing a case or ordering a cable."
+      "The T-Deck and T-Deck-Plus differ in one wiring detail that matters. On the Plus, the GPS module uses the pins assigned to Grove on the original device. A field project that needs both location data and an external Grove sensor should resolve that conflict before designing a case or ordering a cable."
     ],
     "features": [
       {
@@ -1289,7 +1289,7 @@
       "Prototype a handheld LoRaWAN status terminal.",
       "Isolate touch coordinate problems from display initialization errors."
     ],
-    "alternatives": "M5Stack’s Cardputer also offers compact keyboard input. T-Deck is especially interesting when a larger touch interface, separate keyboard processor or optional long-range radio is central to the design.",
+    "alternatives": "M5Stack’s Cardputer also offers compact keyboard input. Pick T-Deck when the design needs a larger touch interface, a separate keyboard processor or optional long-range radio.",
     "limitations": [
       "The Plus model’s Grove connection is unavailable because GPS occupies its pins.",
       "Older TFT_eSPI examples can be sensitive to Arduino core and library revisions."
@@ -1448,8 +1448,8 @@
   "highcodeh--tentacleos": {
     "tagline": "TentacleOS includes a native Linux simulator for the High Boy handheld, so developers can exercise its ESP32-P4 interface, storage flows and LVGL screens without a connected device.",
     "overview": [
-      "An embedded screen can take dozens of revisions to get right. Waiting for a firmware upload after every change makes it difficult to compare small differences in focus, spacing or first-run behavior. TentacleOS provides a desktop target that runs the interface in an SDL window and maps handheld input to the keyboard.",
-      "The simulator also provides repeatable storage conditions. A new directory can represent an empty card, while a preserved directory lets you observe what happens on the next launch. This makes it practical to reproduce a setup problem without repeatedly clearing the physical device used for other tests."
+      "TentacleOS has a desktop target that runs the interface in an SDL window and maps handheld input to the keyboard. You can compare small changes in focus, spacing or first-run behavior without waiting for a firmware upload after each one.",
+      "The simulator also gives you repeatable storage. A new directory acts as an empty card, and a kept directory shows what happens on the next launch. You can reproduce a setup problem without clearing the physical device you use for other tests."
     ],
     "features": [
       {
@@ -3020,7 +3020,7 @@
   "charleslotto--klipper-mcp": {
     "tagline": "Klipper MCP Server connects an assistant to Moonraker so it can inspect printer status, configuration and job history through a controlled set of tools.",
     "overview": [
-      "A useful first question for a printer assistant is often diagnostic. Which machine is connected, what temperatures does it report and what state was it in when a job stopped? The server can gather that information without requiring an operator to copy several dashboard panels into a chat.",
+      "Start with diagnostic questions. Which machine is connected, what temperatures does it report and what state was it in when a job stopped? The server gathers that without you copying several dashboard panels into a chat.",
       "The same installation can expose operations with physical consequences, from heating and movement to starting jobs. That makes access configuration part of commissioning. The project supplies a server-side read-only mode that takes precedence over the armed setting, so a troubleshooting session can stay observational even if a client requests an action."
     ],
     "features": [
@@ -3059,7 +3059,7 @@
       "Compare reported temperatures with a failed job’s symptoms.",
       "Review a toolchanger configuration without allowing movement."
     ],
-    "alternatives": "Mainsail and Fluidd expose printer controls through a graphical dashboard. Klipper MCP adds structured access for assistants, particularly useful when a diagnosis needs information from several different queries.",
+    "alternatives": "Mainsail and Fluidd expose printer controls through a graphical dashboard. Klipper MCP gives assistants structured access, which helps when a diagnosis needs information from several different queries.",
     "limitations": [
       "A healthy MCP endpoint does not guarantee a healthy Moonraker connection.",
       "Write-enabled tools can move hardware or energize heaters and require deliberate supervision."
@@ -3607,16 +3607,16 @@
     "tagline": "easyeda2kicad converts EasyEDA and LCSC component records into KiCad symbols, PCB footprints and colored 3D models using the supplier’s component identifier.",
     "overview": [
       "A supplier page may show exactly the connector you need while your local CAD library has only a similar pitch and a different latch. This Python utility retrieves the component’s available design data and writes files that KiCad can load directly. Keeping the LCSC identifier with the imported part helps connect the drawing to a future assembly order.",
-      "There is no requirement to replace a complete library entry just to obtain a missing model. The command accepts separate requests for a symbol, footprint or 3D asset. An SVG preview offers a way to inspect a candidate before adding geometry to a shared team library."
+      "You don't have to replace a whole library entry to get a missing model. The command accepts separate requests for a symbol, footprint or 3D asset. An SVG preview lets you inspect a candidate before adding geometry to a shared team library."
     ],
     "features": [
       {
         "title": "Batch conversion",
-        "detail": "A single full conversion can accept several identifiers, as illustrated by C2040, C20197 and C163691. This is convenient when preparing a project-specific library from a short parts list."
+        "detail": "A single full conversion can accept several identifiers, as illustrated by C2040, C20197 and C163691. This helps when building a project library from a short parts list."
       },
       {
         "title": "Mechanical exchange",
-        "detail": "Imported models can be saved in WRL and STEP formats. The former supports colored board visualization while STEP is useful for mechanical clearance checks."
+        "detail": "Imported models can be saved in WRL and STEP formats. WRL gives colored board renders, and STEP is for mechanical clearance checks."
       }
     ],
     "howItWorks": [
@@ -3631,7 +3631,7 @@
         "Python package easyeda2kicad and network access to supplier data",
         "Exact LCSC component identifiers and manufacturer package drawings"
       ],
-      "notes": "The default output lives under Documents/Kicad/easyeda2kicad. A deliberate project-specific output location makes it easier to share the resulting libraries with collaborators."
+      "notes": "The default output lives under Documents/Kicad/easyeda2kicad. Set a project-specific output location so collaborators can share the libraries."
     },
     "setupAndUsage": [
       "Install easyeda2kicad with pip in the selected interpreter. In KiCad Command Prompt use python -m easyeda2kicad if the launcher is outside PATH.",

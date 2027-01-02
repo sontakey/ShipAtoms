@@ -323,7 +323,7 @@
     "tagline": "Send images to parallel e-paper panels through an IT8951 driver HAT.",
     "overview": [
       "For a large paper dashboard, begin by identifying the controller between the host and the glass. Waveshare’s 10.3-inch HAT documentation pairs an IT8951 with an 1872 × 1404 panel and gives separate host procedures for Raspberry Pi and STM32.",
-      "Waveshare supplies host code for Raspberry Pi and STM32. The controller handles the panel side of the transfer, leaving the host responsible for preparing image data."
+      "The controller handles the panel side of the transfer. The host only prepares the image data."
     ],
     "features": [
       {
@@ -336,7 +336,7 @@
       },
       {
         "title": "Image testing",
-        "detail": "Grayscale and partial updates offer useful checks once a full image renders properly on a supported model."
+        "detail": "Once a full image renders properly on a supported model, test grayscale and partial updates."
       }
     ],
     "howItWorks": [
@@ -577,7 +577,7 @@
   "raspberrypi--pico-examples": {
     "tagline": "Try a single Pico peripheral at a time with Raspberry Pi’s C and C++ examples.",
     "overview": [
-      "A first firmware build should make it easy to tell what succeeded. The Pico examples give you small targets for checking the compiler, the board definition and a peripheral independently. That matters when moving code between an original Pico and a Pico 2.",
+      "The Pico examples are small targets that check the compiler, the board definition and one peripheral at a time, so you can tell what worked. That matters when moving code between an original Pico and a Pico 2.",
       "The blink and hello_usb targets test different paths. One gives immediate visual feedback while the other checks whether a host can receive output over USB."
     ],
     "features": [
@@ -618,7 +618,7 @@
       "Use a known LED program to check a newly soldered board before attaching sensors.",
       "Compare USB and UART output before choosing a debugging connection for an enclosure."
     ],
-    "alternatives": "pico-micropython-examples offers an interactive route for testing a sensor. Use pico-sdk when you are ready to give your own application its own build configuration.",
+    "alternatives": "pico-micropython-examples is an interactive way to test a sensor. Use pico-sdk when you are ready to give your own application its own build configuration.",
     "limitations": [
       "Some examples rely on a particular processor feature or a peripheral on the named board.",
       "The simpler blink_simple example expects a directly connected LED. Wireless Pico variants route the LED through the radio chip."
@@ -707,12 +707,12 @@
     "tagline": "Experiment with Pico projects that depend on the extra libraries in pico-extras.",
     "overview": [
       "A Pico can produce a video signal without storing an entire screen of pixels at once. The playground shows how the work can be divided among software, direct memory access and the chip’s programmable I/O hardware. The simplest color pattern is a useful first target.",
-      "These examples exercise work outside the core SDK. They are useful for tracing how a library is wired into a small program when the API documentation leaves questions open."
+      "These examples use libraries outside the core SDK. Read them to see how a library is wired into a small program when the API docs leave questions open."
     ],
     "features": [
       {
         "title": "Scanline demos",
-        "detail": "scanvideo_minimal and test_pattern provide compact ways to check timing and color output."
+        "detail": "scanvideo_minimal and test_pattern are small checks of timing and color output."
       },
       {
         "title": "Audio outputs",
@@ -747,7 +747,7 @@
       "Study how a text display can reuse a small set of glyphs.",
       "Compare the hardware needed by alternative audio outputs using the same simple signal."
     ],
-    "alternatives": "Use pico-examples for isolated peripheral tests or pico-sdk for a maintained application foundation. The playground is most helpful when you want to inspect a particular technique.",
+    "alternatives": "Use pico-examples for isolated peripheral tests or pico-sdk for a maintained application foundation. Use the playground to study one technique.",
     "limitations": [
       "The README flags the sleep library as unstable and identifies older code in some video and USB demonstrations.",
       "The maintainers flag incomplete examples and sparse documentation. Keep a working SDK example available as a control."
@@ -770,7 +770,7 @@
     "tagline": "Work through the companion code for Raspberry Pi’s Pico Python book.",
     "overview": [
       "An LED blink, a UART loopback and an OLED each answer a different question about a new Pico. Raspberry Pi’s companion scripts let you run those checks from an interactive Python session and inspect a result before committing the application to startup.",
-      "A short script makes it easy to inspect one input or change a timing value without rebuilding a C project. Pair the listing with the wiring diagram in the corresponding chapter."
+      "With a short script you can inspect one input or change a timing value without rebuilding a C project. Pair the listing with the wiring diagram in the corresponding chapter."
     ],
     "features": [
       {
@@ -1087,7 +1087,7 @@
   "seeed-studio--seeed_arduino_sscma": {
     "tagline": "Collect inference results from a sensor running SSCMA-Micro firmware.",
     "overview": [
-      "A vision sensor can return a short list of detections to a small Arduino host. Seeed’s SSCMA library exposes those results and timing information from a device running SSCMA-Micro. The first useful test is to inspect exactly which result collection the installed model fills.",
+      "A vision sensor can return a short list of detections to a small Arduino host. Seeed’s SSCMA library exposes those results and timing information from a device running SSCMA-Micro. First, check exactly which result collection the installed model fills.",
       "The Arduino host asks the sensor for results. This split lets you inspect what the model returned before deciding whether a detection should trigger an output."
     ],
     "features": [
@@ -1150,7 +1150,7 @@
   "seeed-studio--seeed_arduino_groveai": {
     "tagline": "Connect an Arduino sketch to the first-generation Grove Vision AI module.",
     "overview": [
-      "A Grove Vision AI V1 connected over I2C can report the position of detected objects to an Arduino sketch. The startup messages are especially useful. They tell you which algorithm and model the module reports before you interpret a single box.",
+      "A Grove Vision AI V1 connected over I2C can report the position of detected objects to an Arduino sketch. Read the startup messages first. They tell you which algorithm and model the module reports before you interpret a single box.",
       "The module handles vision processing while the host consumes the result. A simple counter can show whether a fixed object is detected consistently across frames."
     ],
     "features": [
@@ -1214,7 +1214,7 @@
   "adafruit--adafruit-gfx-library": {
     "tagline": "Draw text, lines and shapes with a shared Arduino graphics interface.",
     "overview": [
-      "A temperature readout may move from a tiny monochrome display to a color panel while the instrument is still taking shape. Adafruit GFX provides the drawing vocabulary for that move. Limor Fried’s library gives sketches a common way to place a line, label or bitmap on a supported display.",
+      "Adafruit GFX, Limor Fried’s library, gives sketches one way to draw a line, label or bitmap on any supported display. A temperature readout can move from a tiny monochrome display to a color panel without new drawing code.",
       "GFX supplies drawing operations while the companion driver knows how to send pixels to a specific display. You can keep the same layout code when comparing panels."
     ],
     "features": [
@@ -1255,7 +1255,7 @@
       "Compare a meter layout on two different display sizes.",
       "Prepare a small bitmap icon for a device that has limited memory for assets."
     ],
-    "alternatives": "M5GFX is worth considering for a listed M5Stack controller. For a CircuitPython LED grid, Adafruit_CircuitPython_Pixel_Framebuf brings drawing operations to a chain of addressable pixels.",
+    "alternatives": "Consider M5GFX for a listed M5Stack controller. For a CircuitPython LED grid, Adafruit_CircuitPython_Pixel_Framebuf brings drawing operations to a chain of addressable pixels.",
     "limitations": [
       "A font with more glyphs takes additional storage. Include only the fonts and characters your interface needs.",
       "The graphics library alone cannot initialize a panel. Recheck color depth and rotation whenever you switch drivers."
@@ -1277,7 +1277,7 @@
   "adafruit--adafruit_neopixel": {
     "tagline": "Set the color of individual LEDs on a single-wire NeoPixel strip from Arduino.",
     "overview": [
-      "For a row of status lights, it helps to keep the state of the instrument separate from the colors sent to the LEDs. Adafruit’s Arduino library lets a sketch address a pixel by position, prepare several changes and send a complete update when the pattern is ready.",
+      "Adafruit’s Arduino library lets a sketch address each pixel by position, stage several changes and send them in one update when the pattern is ready. For a row of status lights, keep the instrument’s state separate from the colors you send to the LEDs.",
       "A sketch prepares pixel values in memory and sends them down the chain. Lighting one pixel at a time makes wiring direction and color order easy to see."
     ],
     "features": [
@@ -1466,7 +1466,7 @@
   "adafruit--circuitpython": {
     "tagline": "Run editable Python programs directly on supported microcontroller boards.",
     "overview": [
-      "CircuitPython changes what you upload during development. After installing firmware for a supported board, an ordinary application change can be a small Python file. The USB workflow makes that distinction especially clear when a board appears as the CIRCUITPY drive.",
+      "CircuitPython changes what you upload during development. After installing firmware for a supported board, an ordinary application change can be a small Python file. On USB boards this is easy to see, because the board appears as the CIRCUITPY drive.",
       "CircuitPython packages an interpreter and board-specific hardware interfaces into firmware. On boards with a USB storage drive, saving a program gives a short edit and test cycle."
     ],
     "features": [
@@ -1660,7 +1660,7 @@
     "tagline": "Follow an Arduino sketch from the IDE into an Mbed-based board package.",
     "overview": [
       "A debugger can show source lines in an Arduino sketch and then lose them as soon as execution enters Mbed OS. ArduinoCore-mbed explains where that boundary comes from and how to build a target library that carries the missing debug information.",
-      "The integration ships Mbed OS code as a precompiled library. This matters when a debugger can step through a sketch but loses source locations inside the operating system."
+      "The integration ships Mbed OS code as a precompiled library. That archive is where the debugger loses its source locations."
     ],
     "features": [
       {
@@ -1722,8 +1722,8 @@
   "m5stack--m5unified": {
     "tagline": "Access displays, buttons, power and other built-in hardware across M5Stack controllers.",
     "overview": [
-      "An application that shows a reading and reacts to a button should be easy to try on a second M5Stack controller. M5Unified brings the built-in devices under one interface. Its separate examples also make a useful checklist for finding out which parts of a prototype will travel to a different model.",
-      "The library exposes a common device interface. Its hardware tables are especially useful when deciding whether a connector pin is already assigned to a microphone or speaker."
+      "M5Unified puts the built-in devices of M5Stack controllers behind one interface, so a sketch that shows a reading and reacts to a button can move to a second model. Its separate examples work as a checklist for which parts of a prototype will carry over.",
+      "Its hardware tables show whether a connector pin is already assigned to a microphone or speaker."
     ],
     "features": [
       {
@@ -1787,8 +1787,8 @@
   "m5stack--m5gfx": {
     "tagline": "Render a local display interface on M5Stack devices using Arduino or ESP-IDF.",
     "overview": [
-      "The quickest way to find a layout mistake on a handheld is to draw a frame around the usable area and rotate it. M5GFX includes examples for rotation, meters, text and scrolling graphs. Those small programs make it possible to check a screen before a full application starts producing data.",
-      "The graphics layer covers several controllers, including Core2. Keeping drawing code separate from input handling makes it easier to test screen rotation and text layout independently."
+      "The quickest way to find a layout mistake on a handheld is to draw a frame around the usable area and rotate it. M5GFX includes examples for rotation, meters, text and scrolling graphs. Use them to check a screen before a full application starts producing data.",
+      "The graphics layer covers several controllers, including Core2. Keep drawing code separate from input handling so you can test screen rotation and text layout on their own."
     ],
     "features": [
       {
@@ -1916,7 +1916,7 @@
     "tagline": "Bring up the non-touch LILYGO T-Display-S3 AMOLED with the factory example.",
     "overview": [
       "Two boards with almost identical product names can need different display examples. LILYGO limits this checkout to the non-touch AMOLED board. Before debugging the graphics code, confirm the panel type and check whether the board has the additional touch hardware.",
-      "This ESP32-S3 board has two programmable keys. The example exposes a choice between SPI and QSPI, making the display configuration an important part of a reproducible build."
+      "This ESP32-S3 board has two programmable keys. The example lets you choose SPI or QSPI, so record that display setting for a reproducible build."
     ],
     "features": [
       {
@@ -1996,7 +1996,7 @@
       }
     ],
     "howItWorks": [
-      "The board definition maps the host pins to the radio. The selected example then talks to the corresponding transceiver and handles events such as packet reception. A useful diagnostic sequence separates successful hardware initialization from receiving a valid packet and from the application interpreting its contents."
+      "The board definition maps the host pins to the radio. The selected example then talks to the corresponding transceiver and handles events such as packet reception. When debugging, check each stage on its own: hardware initialization, receiving a valid packet, then the application reading its contents."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [

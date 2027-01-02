@@ -2,7 +2,7 @@
   "ruvnet--ruview": {
     "tagline": "RuView turns changes in a Wi-Fi radio path into room activity signals. An ESP32-S3 supplies the measurements, and a local service can publish the results to Home Assistant.",
     "overview": [
-      "A lamp that stays on while someone sits still is a surprisingly demanding test of a presence sensor. RuView approaches it by looking at the wireless channel between a transmitter and receiver. A person crossing that path changes how signals arrive. Even small periodic movements can leave a pattern under favorable conditions.",
+      "RuView senses presence by watching the wireless channel between a transmitter and receiver. A person crossing that path changes how signals arrive, and under good conditions even small periodic movements leave a pattern. That targets a hard case for presence sensors: a lamp that should stay on while someone sits still.",
       "The project spans sensor firmware, a Rust processing stack and a dashboard. You can try the interface with a simulated stream before deciding where to put radios. For a real installation, start with an observable event such as walking through a doorway. Save the more ambitious breathing and inactivity experiments until you know how the room looks when empty."
     ],
     "features": [
@@ -12,7 +12,7 @@
       },
       {
         "title": "Apple Home integration",
-        "detail": "A discoverable HomeKit accessory bridge gives an Apple household a way to consume room states. The project also describes a Matter bridge for controllers that speak Matter."
+        "detail": "A discoverable HomeKit accessory bridge exposes room states to Apple Home. The project also describes a Matter bridge for Matter controllers."
       },
       {
         "title": "Synthetic input",
@@ -69,8 +69,8 @@
   "basedhardware--omi": {
     "tagline": "Omi links a wearable microphone, phone and desktop apps to a searchable history of conversations and screen activity. Its open hardware files extend from flexible circuit boards to watch-band models.",
     "overview": [
-      "A useful test for Omi is whether you can find a commitment from yesterday’s conversation without remembering the exact words. The platform transcribes speech, generates summaries and extracts action items. Its chat interface can use that history when you ask a follow-up question.",
-      "There are several entry points for a builder. Run a desktop client to evaluate the memory experience, integrate another wearable through the device documentation, or inspect the consumer electronics and mechanical designs. A wristband STEP model is particularly useful when deciding whether a different attachment would obstruct the enclosure or change how the microphone sits."
+      "Omi transcribes speech, writes summaries and extracts action items. Its chat can use that history when you ask a follow-up question. A good test: can you find a commitment from yesterday’s conversation without remembering the exact words?",
+      "You can start in three places. Run a desktop client to try the memory features, integrate another wearable through the device documentation, or inspect the consumer electronics and mechanical designs. The wristband STEP model shows whether a different attachment would block the enclosure or change how the microphone sits."
     ],
     "features": [
       {
@@ -205,13 +205,13 @@
   "geo-tp--esp32-bit-pirate": {
     "tagline": "ESP32 Bit Pirate gives an ESP32-S3 a USB or browser terminal for bench electronics. Switch between a serial module, a temperature probe and an addressable LED strip without writing a new sketch for each one.",
     "overview": [
-      "The project borrows the interactive approach of the Bus Pirate. Select a protocol, configure its pins and try a small transaction while the device under development is still on a breadboard. That short feedback cycle is especially useful when you have a sensor data sheet but no working driver yet.",
-      "A second use emerges once the wiring is stable. A successful manual exchange can become a repeatable bench test using compact bytecode or a Python program on the host. For example, a fixture could request the same identification register from every new sensor board and flag responses that differ from the reference unit."
+      "The project borrows the interactive approach of the Bus Pirate. Select a protocol, configure its pins and try a small transaction while the device under development is still on a breadboard. That quick loop helps most when you have a sensor data sheet but no working driver yet.",
+      "Once the wiring is stable, a successful manual exchange can become a repeatable bench test using compact bytecode or a Python program on the host. For example, a fixture could request the same identification register from every new sensor board and flag responses that differ from the reference unit."
     ],
     "features": [
       {
         "title": "Two terminal paths",
-        "detail": "USB serial works at the bench with a direct cable. The web command line makes controls accessible from a browser when a laptop cannot sit beside the fixture."
+        "detail": "USB serial works at the bench with a direct cable. The web command line works from a browser when a laptop cannot sit beside the fixture."
       },
       {
         "title": "Digital peripheral modes",
@@ -251,7 +251,7 @@
       "Confirm the color order of replacement LEDs in a display.",
       "Validate a serial modem’s documented status response during product testing."
     ],
-    "alternatives": "A dedicated Bus Pirate offers a purpose-built bench interface. Bit Pirate makes economical use of an existing S3 board, while an oscilloscope remains the better instrument for measuring edge quality and voltage overshoot.",
+    "alternatives": "A dedicated Bus Pirate offers a purpose-built bench interface. Bit Pirate reuses an S3 board you already have, while an oscilloscope remains the better instrument for measuring edge quality and voltage overshoot.",
     "limitations": [
       "Extra hardware is required for some modes.",
       "Available GPIOs and connector layouts vary across otherwise compatible S3 boards."
@@ -273,7 +273,7 @@
   "witnessmenow--esp32-cheap-yellow-display": {
     "tagline": "The Cheap Yellow Display guide brings together working examples, pin maps and printable cases for the ESP32-2432S028R. Its 2.8-inch resistive touchscreen makes a compact starting point for a handheld control panel.",
     "overview": [
-      "The original CYD combines a 320 by 240 LCD, touch input, a microSD slot and an ESP32 with Wi-Fi and Bluetooth. Power and programming share a USB connection. That makes it possible to get the first pixels on screen before deciding whether the final project needs a custom enclosure or external sensors.",
+      "The original CYD combines a 320 by 240 LCD, touch input, a microSD slot and an ESP32 with Wi-Fi and Bluetooth. Power and programming share one USB connection, so you can get pixels on screen before deciding whether the project needs a custom enclosure or external sensors.",
       "The repository is a collection of separate experiments. The basic Arduino sketches use TFT_eSPI, while other folders demonstrate LVGL 9, ESP-IDF and Rust. Pick one working example for the board in front of you and keep it as a reference while changing graphics libraries or designing a more complicated interface."
     ],
     "features": [
@@ -283,7 +283,7 @@
       },
       {
         "title": "Independent input tests",
-        "detail": "Basic examples include a light-dependent resistor test. Testing the light sensor separately is useful before making screen brightness depend on ambient conditions."
+        "detail": "Basic examples include a light-dependent resistor test. Test the light sensor on its own before making screen brightness depend on ambient light."
       },
       {
         "title": "Enclosure references",
@@ -292,7 +292,7 @@
     ],
     "howItWorks": [
       "The LCD and resistive touch surface serve different roles. Drawing a target tests the graphics path. Pressing the same target tests whether the input coordinates map to the displayed orientation. A rotated screen can draw correctly while the application still interprets touches along the wrong axis.",
-      "The examples offer different levels of abstraction. A small graphics sketch is a quick way to establish the board configuration, while LVGL provides widgets and event handling for multi-page applications."
+      "The examples work at different levels. A small graphics sketch quickly confirms the board configuration, while LVGL adds widgets and event handling for multi-page applications."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -340,7 +340,7 @@
   "risinek--esp32-wifi-penetration-tool": {
     "tagline": "Risinek’s ESP32 Wi-Fi Penetration Tool is a historical ESP-IDF research project about wireless security. Its documentation helps explain why a network can experience disruption without anyone learning its password.",
     "overview": [
-      "The project covers several distinct events that often get conflated in a wireless incident report. A client can lose its association, a lookalike network can appear nearby, or authentication traffic can be observed. They have different implications for availability and confidentiality. A useful reading exercise is to classify the project’s claims by which property of the network each one concerns.",
+      "The project covers several distinct events that often get conflated in a wireless incident report. A client can lose its association, a lookalike network can appear nearby, or authentication traffic can be observed. They have different implications for availability and confidentiality. As a reading exercise, sort the project’s claims by which property of the network each one concerns.",
       "The original target was a low-cost ESP32 development board. The authors describe a browser interface, embedded components and report formats, and explicitly leave password recovery outside the device’s role. That boundary matters when evaluating claims about what a small radio can demonstrate. An observed authentication exchange is not evidence that someone recovered a secret."
     ],
     "features": [
@@ -404,7 +404,7 @@
   "bitmaker-hub--nerdminer_v2": {
     "tagline": "NerdMiner v2 turns a small ESP32 display into a Bitcoin solo-mining experiment, complete with a desk clock and live network statistics. Its tiny work rate makes the pool’s reporting behavior part of the lesson.",
     "overview": [
-      "The firmware began on an ESP32-S3 and now covers several display boards. A TTGO T-Display S3 is a natural starting point for a desktop build, while an ESP32-2432S028R gives the statistics more room. The enclosure files are worth checking before buying a board because the screen cutout and buttons need to match the physical revision.",
+      "The firmware began on an ESP32-S3 and now covers several display boards. A TTGO T-Display S3 is a natural starting point for a desktop build, while an ESP32-2432S028R gives the statistics more room. Check the enclosure files before buying a board, because the screen cutout and buttons must match the physical revision.",
       "A working miner can appear absent from a conventional pool dashboard. Pools set thresholds for the work they accept and report. A microcontroller produces so little work that the project recommends services which explicitly support NerdMiner, including public-pool.io. Serial logs provide a second way to check activity."
     ],
     "features": [
@@ -423,7 +423,7 @@
     ],
     "howItWorks": [
       "The ESP32 joins Wi-Fi and uses Stratum to communicate with a solo pool. The pool distributes work and evaluates submitted results. A share is evidence of work at a pool-defined threshold, while a valid Bitcoin block has a much more demanding network threshold.",
-      "The screen reports local progress independently of the pool’s public statistics. This makes it possible to compare what the device is doing with what the server considers worth reporting."
+      "The screen reports local progress independently of the pool’s public statistics. You can compare what the device is doing with what the server chooses to report."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -537,8 +537,8 @@
   "luc-github--esp3d": {
     "tagline": "ESP3D puts a network interface beside a 3D printer, CNC controller or sand table. Its firmware can serve a machine-specific web interface and a small recovery page from the same ESP module.",
     "overview": [
-      "Many machines already have a controller that understands motion commands. Adding ESP3D lets the builder keep that electronics stack and provide a browser interface over Wi-Fi. The key choices are the processor family, the communication link to the controller and which features belong in the firmware configuration.",
-      "The source tree includes an Arduino sketch, PlatformIO environments and web assets maintained in submodules. A particularly useful design decision is the separate embedded page. If a filesystem upload goes wrong, the device can still respond with a small interface compiled into the application."
+      "Many machines already have a controller that understands motion commands. ESP3D keeps that electronics stack and adds a browser interface over Wi-Fi. The key choices are the processor family, the communication link to the controller and which features belong in the firmware configuration.",
+      "The source tree includes an Arduino sketch, PlatformIO environments and web assets maintained in submodules. The separate embedded page is a built-in fallback. If a filesystem upload goes wrong, the device can still respond with a small interface compiled into the application."
     ],
     "features": [
       {
@@ -584,7 +584,7 @@
       "Add wireless access to an enclosed sand-table controller.",
       "Develop a custom machine page while retaining a recovery path."
     ],
-    "alternatives": "OctoPrint provides a Linux host and plugin ecosystem. ESP3D is attractive when a small network bridge fits the job and the existing controller already handles machine operation.",
+    "alternatives": "OctoPrint runs on a Linux host with a plugin ecosystem. ESP3D fits when a small network bridge is enough and the existing controller already handles machine operation.",
     "limitations": [
       "The web page can load even when the controller link is misconfigured.",
       "Rebuilding the embedded page requires the documented Node.js and npm versions."
@@ -604,7 +604,7 @@
   "peng-zhihui--peak": {
     "tagline": "Peak is a pocket-size ESP32-PICO-D4 terminal with a square ST7789 screen. Its LVGL port shows how display bandwidth, SD storage and page lifecycles interact on a memory-constrained device.",
     "overview": [
-      "The project starts with a concrete design question. How much processor and memory does it take to animate a 240 by 240 color display smoothly? At two bytes per pixel a complete frame consumes 115,200 bytes. A second buffer, an application stack and cached assets can quickly exhaust the comfortable margin on a small microcontroller.",
+      "How much processor and memory does it take to animate a 240 by 240 color display smoothly? At two bytes per pixel a full frame takes 115,200 bytes. A second buffer, an application stack and cached assets can quickly use up the margin on a small microcontroller.",
       "The author considered the original AT32F403ACGU7 design and an STM32F405RGT6 before choosing the ESP32-PICO-D4. Integrated wireless support and access to Arduino libraries helped drive the choice. The port also documents the less obvious work required to make a graphics framework coexist with SD card access."
     ],
     "features": [
@@ -650,7 +650,7 @@
       "Measure the cost of full-screen animation versus updating small regions.",
       "Study how to move an existing LVGL application between microcontroller families."
     ],
-    "alternatives": "A Cheap Yellow Display offers a ready-made rectangular touch panel. Peak is a useful reference for a smaller square terminal where PCB layout and the graphics abstraction are part of the design work.",
+    "alternatives": "A Cheap Yellow Display gives you a ready-made rectangular touch panel. Peak suits a smaller square terminal where PCB layout and the graphics abstraction are part of the design work.",
     "limitations": [
       "Touch support is described as future work.",
       "The documented HSPI port moves MISO from GPIO12 to GPIO26. Check this against any replacement board."
@@ -680,7 +680,7 @@
       },
       {
         "title": "Floor-plan tracking",
-        "detail": "Companion uses measurements from strategically placed nodes to estimate X and Y coordinates. The guide recommends planning for five to eight or more receivers per floor."
+        "detail": "Companion uses measurements from well-placed nodes to estimate X and Y coordinates. The guide recommends planning for five to eight or more receivers per floor."
       },
       {
         "title": "Network configuration",
@@ -874,7 +874,7 @@
   "ricardoquesada--bluepad32": {
     "tagline": "Bluepad32 lets a robot, console adapter or embedded application receive input directly from Bluetooth gamepads, keyboards and mice. It runs on ESP32 variants and wireless Raspberry Pi Pico boards.",
     "overview": [
-      "A controller host has a different job from a homemade gamepad. It listens to an existing controller and makes its inputs available to the application. Bluepad32 handles that role so a robotics project can use the sticks and triggers of a DualSense instead of requiring a custom transmitter.",
+      "Bluepad32 is a controller host, not a homemade gamepad. It listens to an existing controller and passes its inputs to your application, so a robot can use a DualSense’s sticks and triggers instead of a custom transmitter.",
       "Choose the controller and processor together. The supported platforms include the original ESP32, newer S-series and C-series devices, Pico W and Pico 2 W. Those chips do not all offer the same Bluetooth transports. Confirm the intended controller appears in the compatibility guidance for that target before designing a board around it."
     ],
     "features": [
@@ -884,11 +884,11 @@
       },
       {
         "title": "Companion remapping",
-        "detail": "A cross-platform BLE companion app offers wireless configuration and controller remapping. It can help adapt an installed device to a different physical button layout."
+        "detail": "A cross-platform BLE companion app handles wireless configuration and controller remapping, so an installed device can match a different button layout."
       },
       {
         "title": "Several development paths",
-        "detail": "Arduino examples, an ESP-IDF template and Pico SDK support let builders start in the environment that already drives their application."
+        "detail": "Arduino examples, an ESP-IDF template and Pico SDK support let you start in the environment your application already uses."
       }
     ],
     "howItWorks": [
@@ -1007,8 +1007,8 @@
   "espressif--esp-skainet": {
     "tagline": "Espressif’s ESP-Skainet examples put wake-word detection and a fixed vocabulary of spoken commands on ESP32 hardware. A device can recognize a request locally even when the internet connection is down.",
     "overview": [
-      "There are two decisions in a typical voice-controlled appliance. First, did somebody address the device? Second, which of its supported actions did they request? Skainet provides separate examples for those stages, making it possible to improve microphone placement or wake sensitivity before introducing the command vocabulary.",
-      "Espressif recommends the ESP32-S3 for speech commands because of its acceleration instructions and high-speed octal PSRAM support. The reference designs are useful for another reason. A known microphone and audio path remove several variables when comparing speech models, especially if the eventual product will have a different enclosure."
+      "A voice-controlled appliance makes two decisions. Did somebody address the device? Which of its supported actions did they request? Skainet has separate examples for each stage, so you can tune microphone placement or wake sensitivity before adding the command vocabulary.",
+      "Espressif recommends the ESP32-S3 for speech commands because of its acceleration instructions and high-speed octal PSRAM support. The reference designs also help: a known microphone and audio path remove several variables when comparing speech models, especially if the final product uses a different enclosure."
     ],
     "features": [
       {
@@ -1073,10 +1073,10 @@
     }
   },
   "wangzongming--esp-ai": {
-    "tagline": "ESP-AI connects an ESP32 voice device to a Node.js conversation service. Builders can replace speech recognition, language model and speech synthesis providers independently while keeping the same physical controls.",
+    "tagline": "ESP-AI connects an ESP32 voice device to a Node.js conversation service. You can swap speech recognition, language model and speech synthesis providers independently while keeping the same physical controls.",
     "overview": [
       "A talking robot needs more than a microphone connected to a language model. It must decide when to listen, turn speech into text, handle a reply and play audio while remaining responsive to an interruption. ESP-AI organizes these responsibilities into a client for the hardware and a service that coordinates providers.",
-      "The arrangement is particularly useful when several devices have different jobs. A push-to-talk desk terminal and a voice-activated appliance can share a service while retaining individual settings. That makes it practical to compare activation methods or voices without maintaining a separate server application for every enclosure."
+      "This helps when several devices have different jobs. A push-to-talk desk terminal and a voice-activated appliance can share a service while retaining individual settings. You can compare activation methods or voices without a separate server application for every enclosure."
     ],
     "features": [
       {
@@ -1142,13 +1142,13 @@
   "markqvist--rnode_firmware": {
     "tagline": "RNode firmware turns supported LoRa boards into digital radio interfaces for a computer or another host. The same hardware can carry Reticulum traffic or serve as a KISS-compatible radio modem.",
     "overview": [
-      "A practical way to think about RNode is as the radio adapter in a larger system. A host application decides what information to send, while the board provides the physical link. This gives a builder freedom to change messaging software without replacing a carefully assembled handheld radio or outdoor antenna installation.",
-      "The supported board list deserves a close read before ordering. LilyGO sells T3S3 variants with SX1276, SX1262 and SX1280 families, among others. They can look similar while operating in very different frequency ranges. The board revision, transceiver and antenna must agree with the planned link and local regulations."
+      "Think of RNode as the radio adapter in a larger system. A host application decides what to send, and the board provides the physical link. You can change messaging software without replacing a handheld radio or outdoor antenna installation.",
+      "Read the supported board list closely before ordering. LilyGO sells T3S3 variants with SX1276, SX1262 and SX1280 families, among others. They can look similar while operating in very different frequency ranges. The board revision, transceiver and antenna must agree with the planned link and local regulations."
     ],
     "features": [
       {
         "title": "Guided installation",
-        "detail": "The rnodeconf utility offers an interactive automatic installation path. A linked browser flasher covers many supported device types for builders who prefer a graphical workflow."
+        "detail": "The rnodeconf utility has an interactive automatic installer. A linked browser flasher covers many supported device types if you prefer a graphical workflow."
       },
       {
         "title": "Reticulum interface",
@@ -1208,7 +1208,7 @@
     }
   },
   "skizzophrenic--squachwatch-cyd": {
-    "tagline": "SquachWatch-CYD gives the 2.8-inch Cheap Yellow Display a standalone wireless awareness dashboard. Its illustrated alert cards and optional entertainment modes make it a useful demonstration of both the value and the limits of radio-based identification.",
+    "tagline": "SquachWatch-CYD gives the 2.8-inch Cheap Yellow Display a standalone wireless awareness dashboard. Illustrated alert cards and optional entertainment modes show both the value and the limits of radio-based identification.",
     "overview": [
       "The original hardware is an ESP32-2432S028R powered over USB. Its display presents possible matches to documented wireless device categories, including consumer trackers and recording accessories. The important word is possible. A radio advertisement can suggest a product family without establishing ownership, intent or what the device is doing.",
       "The interface is unusually elaborate for a small ESP32 display. Themes change the presentation, a log lets the owner revisit alerts, and optional media packs add movies and choice-based games. A classroom can use those features to discuss how color, persistence and wording influence the way people interpret an uncertain event."
@@ -1280,7 +1280,7 @@
     "tagline": "ESP32_AdBlocker runs a DNS sinkhole and response cache on a PSRAM-equipped ESP32. It can filter domain lookups for several household devices while forwarding allowed requests to existing DNS servers.",
     "overview": [
       "Instead of installing a browser extension on every device, point one test client at the ESP32 as its DNS resolver. Requests for listed domains are blocked before a connection is made. Ordinary questions go upstream, including less familiar records used for email, service discovery and modern web connections.",
-      "The 4.1 design pays particular attention to what happens when a household wakes up at once. A queue in external RAM holds incoming requests while earlier ones are waiting for replies. The cache keeps recently returned answers and counts down their original lifetimes, reducing repeated work without treating every address as permanent."
+      "Version 4.1 is built for the moment a whole household wakes up at once. A queue in external RAM holds incoming requests while earlier ones are waiting for replies. The cache keeps recently returned answers and counts down their original lifetimes, reducing repeated work without treating every address as permanent."
     ],
     "features": [
       {
@@ -1325,7 +1325,7 @@
       "Study how DNS caching affects repeated page loads.",
       "Test a household blocklist on one client before wider deployment."
     ],
-    "alternatives": "Pi-hole offers a Linux environment and a larger administration ecosystem. This firmware suits a small dedicated resolver when the lists and query workload fit the microcontroller’s memory.",
+    "alternatives": "Pi-hole runs on Linux and has a larger set of admin tools. This firmware suits a small dedicated resolver when the lists and query workload fit the microcontroller’s memory.",
     "limitations": [
       "Browser secure DNS can bypass router settings.",
       "The appliance lacks its own IPv6 address.",
@@ -1347,7 +1347,7 @@
     "tagline": "My-TTGO-Watch brings the hedge interface to ESP32 watches and larger touch devices. It combines phone notifications, wrist gestures and selectable faces with a Linux emulator for interface development.",
     "overview": [
       "The project treats a watch as a collection of small applications. A digital face handles everyday timekeeping, while a quick-action panel controls radios, brightness and volume. A wearer can move between a stopwatch, alarm, calendar and step goal without opening the companion app for every interaction.",
-      "Other functions deliberately involve the phone. Gadgetbridge supplies a companion path for notifications and time synchronization, and the music controls act on playback on the handset. Navigation instructions also come from a companion. Understanding where each function runs prevents a misleading test in which the local clock works but a disconnected watch never receives directions."
+      "Other functions involve the phone on purpose. Gadgetbridge handles notifications and time synchronization, and the music controls act on playback on the handset. Navigation instructions also come from a companion. Know where each function runs, or a test can mislead you: the local clock works but a disconnected watch never receives directions."
     ],
     "features": [
       {
@@ -1415,7 +1415,7 @@
   "xinyuan-lilygo--lilygo-epd47": {
     "tagline": "LilyGO’s EPD47 package drives a 4.7-inch, 960 by 540 e-paper panel from an ESP32-S3. Separate examples cover grayscale, touch, full refresh and sleep-current testing.",
     "overview": [
-      "A battery-powered noticeboard spends most of its life showing an unchanged image. For this application, the time spent connected to Wi-Fi and the current after the board goes to sleep matter as much as how quickly it draws. LilyGO supplies a comprehensive demo with a sleep test alongside smaller graphics examples.",
+      "A battery-powered noticeboard spends most of its life showing an unchanged image. Here, the time spent on Wi-Fi and the current after the board goes to sleep matter as much as drawing speed. LilyGO supplies a full demo with a sleep test alongside smaller graphics examples.",
       "The T5-ePaper-S3 listed on the esp32s3 branch uses an ESP32-S3R8, 16 MB of flash and 8 MB of octal PSRAM. Choose that hardware profile deliberately. Older T5 examples and generic S3 board presets can differ in pin assignments, flash partitions and memory configuration, all of which can complicate display troubleshooting."
     ],
     "features": [
@@ -1485,7 +1485,7 @@
     "tagline": "FrameOS turns a Raspberry Pi or supported ESP32-S3 display into a dedicated calendar, photo frame or dashboard. Scenes render on the device, with optional central management for a collection of screens.",
     "overview": [
       "A meeting-room sign might update once a minute, while a screen showing animation needs many frames per second. FrameOS uses the same scene concept for both. Choose the display around the pace of the content, then decide how much computing power and ongoing management the installation needs.",
-      "The easiest first build uses a supported ESP32-S3 preset and a browser. A Raspberry Pi takes a generic SD image and serves an administration page after startup. Both routes allow a standalone installation, which is useful for a frame that will eventually live somewhere without a dedicated management computer."
+      "The easiest first build uses a supported ESP32-S3 preset and a browser. A Raspberry Pi takes a generic SD image and serves an administration page after startup. Both routes work standalone, so a frame can run where there is no management computer."
     ],
     "features": [
       {
@@ -1494,7 +1494,7 @@
       },
       {
         "title": "Virtual frame",
-        "detail": "A browser or tablet can display scenes without purchasing a panel. This is useful for checking information hierarchy and layout at the intended viewing distance."
+        "detail": "A browser or tablet can display scenes before you buy a panel. Use it to check information hierarchy and layout at the intended viewing distance."
       },
       {
         "title": "Fleet management",
@@ -1503,7 +1503,7 @@
     ],
     "howItWorks": [
       "A scene describes the content a frame should produce. The frame performs rendering locally and sends the result to its configured display. A scene that requests remote information still depends on that source being reachable, even when rendering happens entirely on the device.",
-      "The device preset connects the runtime to a particular board and screen. On the Pi, the administration interface offers a local configuration path. A standalone frame can later move to backend or cloud management without reflashing, which makes a single-frame pilot representative of a larger rollout."
+      "The device preset connects the runtime to a particular board and screen. On the Pi, the administration interface offers local configuration. A standalone frame can later move to backend or cloud management without reflashing, so a one-frame trial carries over to a larger rollout."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1621,7 +1621,7 @@
     "tagline": "The BioAmp EXG Pill is a 25.4 by 10 mm analog front end for biopotential experiments. Its Arduino examples connect signal acquisition to filtering, blink detection and muscle-controlled mechanisms.",
     "overview": [
       "Signals associated with muscle, eye and heart activity are small enough that a microcontroller’s analog input alone is an awkward starting point. The EXG Pill provides the analog conditioning stage. A separate analog-to-digital converter takes measurements, and software determines which part of the recorded waveform is relevant to the experiment.",
-      "The examples make a useful progression from a raw time series to an interactive device. FixedSampling establishes a regular acquisition interval. The individual filter sketches isolate different frequency bands, while the envelope example turns a rapidly changing muscle signal into a slower control value suitable for an LED bar or a servo demonstration."
+      "The examples build from a raw time series to an interactive device. FixedSampling sets a regular acquisition interval. The filter sketches isolate different frequency bands, and the envelope example turns a fast-changing muscle signal into a slower control value for an LED bar or a servo demonstration."
     ],
     "features": [
       {
@@ -1823,8 +1823,8 @@
   "danilogcrf2-oss--esp32synth": {
     "tagline": "ESP32Synth is a fixed-point stereo synthesizer and audio processing library for ESP32 boards. It mixes oscillators, wavetables, sample playback and streams through configurable effects buses.",
     "overview": [
-      "The interesting design question for a small synthesizer is how much audio work fits between successive output deadlines. A simple tone can leave ample time for controls, while a wide stereo patch with several effects and streamed samples may consume most of the available processing time. ESP32Synth exposes those choices through build settings and routing options.",
-      "The library supports Arduino and PlatformIO workflows, with native ESP-IDF configuration also documented. A builder can begin with a single sound source and an external I2S converter, then add modulation or recording once the output is stable. This is a more useful capacity test than assuming every patch will reach the project’s highest advertised voice count."
+      "On a small synthesizer, the question is how much audio work fits between output deadlines. A simple tone can leave ample time for controls, while a wide stereo patch with several effects and streamed samples may consume most of the available processing time. ESP32Synth exposes those choices through build settings and routing options.",
+      "The library supports Arduino and PlatformIO workflows, with native ESP-IDF configuration also documented. You can begin with a single sound source and an external I2S converter, then add modulation or recording once the output is stable. That tests real capacity better than assuming every patch reaches the project’s highest advertised voice count."
     ],
     "features": [
       {
@@ -1842,7 +1842,7 @@
     ],
     "howItWorks": [
       "Fixed-point processing represents audio quantities with scaled integers. The engine evaluates modulation, renders active voices and mixes them into buses before the final stereo stage. At a 48 kHz sample rate the complete system must keep supplying 48,000 sample frames each second, regardless of what the display or controls are doing.",
-      "On a supported dual-core configuration the high-priority SynthTask runs on core 1. Separating audio work from slower activities helps maintain timing, but shared memory and storage traffic still deserve testing with a realistic workload."
+      "On a supported dual-core configuration the high-priority SynthTask runs on core 1. Separating audio work from slower activities helps maintain timing, but shared memory and storage traffic still need testing with a realistic workload."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1870,7 +1870,7 @@
       "Compare stereo panning laws on a small audio board.",
       "Test a sample player that records its own output to SD."
     ],
-    "alternatives": "Mozzi offers another route to microcontroller synthesis. ESP32Synth is especially relevant when the design calls for multiple stereo buses, shared effects and ESP32-specific output choices.",
+    "alternatives": "Mozzi is another route to microcontroller synthesis. ESP32Synth fits designs that need multiple stereo buses, shared effects and ESP32-specific output choices.",
     "limitations": [
       "Maximum polyphony depends on the patch and processor.",
       "Single-core hardware cannot reproduce a dual-core task layout."
@@ -1891,7 +1891,7 @@
     "tagline": "HomePlate turns an Inkplate e-paper board into a Home Assistant dashboard, TRMNL display or guest Wi-Fi sign. Touch pads and MQTT commands switch between these activities without reflashing.",
     "overview": [
       "A hallway display can spend most of its time showing the day’s plans, briefly replace them with a visitor network QR code and then return to its normal view. HomePlate organizes those jobs as activities. The device information screen also gives a quick way to check battery state, address and firmware version during installation.",
-      "For Home Assistant, the board displays a screenshot of a dashboard prepared elsewhere. This is an important design constraint. A layout that depends on scrolling or tapping cards will make a poor static image. Build a dashboard at the panel’s proportions and use large labels that remain readable after grayscale conversion."
+      "For Home Assistant, the board displays a screenshot of a dashboard prepared elsewhere. A layout that depends on scrolling or tapping cards makes a poor static image. Build a dashboard at the panel’s proportions and use large labels that stay readable after grayscale conversion."
     ],
     "features": [
       {
@@ -2027,7 +2027,7 @@
     "tagline": "ESP32-DOOM is Espressif’s historical proof of concept for running the PrBoom engine on a PSRAM-equipped ESP32. It illustrates how a small embedded system divides memory between executable code, runtime data and a large asset archive.",
     "overview": [
       "The useful engineering lesson starts with two similar numbers. The reference board has 4 MiB of flash and 4 MiB of external RAM. Flash holds persistent program and game data, while the extra RAM gives the engine room for allocations during execution. A board advertised with 4 MiB of flash alone satisfies only half of that requirement.",
-      "The port predates the current ESP-IDF workflow and documents a make-based build. It also exposes the compromises behind a successful demonstration. Several original engine features depend on data absent from this port, and even opening a menu can terminate the running program. Evaluate it as a constrained platform experiment when deciding how much time to spend on reproduction."
+      "The port predates the current ESP-IDF workflow and documents a make-based build. It also shows what the demonstration gave up. Several original engine features depend on data absent from this port, and even opening a menu can end the program. Treat it as a constrained platform experiment before spending time on reproduction."
     ],
     "features": [
       {
@@ -2093,8 +2093,8 @@
   "automatous-io--shelly-1-gen4-matter-thread": {
     "tagline": "This third-party firmware gives Shelly 1 Gen4 relays a Matter over Thread connection. Separate builds let the same relay behave as a light, outlet, momentary opener or independent wall switch.",
     "overview": [
-      "The most consequential choice comes before installation. Changing the firmware removes factory keys used for Shelly Cloud and official updates, and the project warns that the warranty is void. Anyone who may want the factory software later needs a verified full-chip backup from that particular device before writing anything.",
-      "The next decision concerns how the home should interpret the relay. A ceiling fixture and an extractor fan might use identical latching behavior, yet a voice command to turn off all lights should affect only one of them. The Light and Outlet builds advertise different Matter device types to capture that distinction."
+      "Decide before you flash. Changing the firmware removes factory keys used for Shelly Cloud and official updates, and the project warns that the warranty is void. If you may want the factory software later, make a verified full-chip backup of that device before writing anything.",
+      "Next, decide how your home should treat the relay. A ceiling fixture and an extractor fan might use identical latching behavior, yet a voice command to turn off all lights should affect only one of them. The Light and Outlet builds advertise different Matter device types for that reason."
     ],
     "features": [
       {
@@ -2139,7 +2139,7 @@
       "Use a wall input to control a different Matter accessory.",
       "Provide a brief contact closure to a compatible gate controller."
     ],
-    "alternatives": "The factory Shelly firmware preserves vendor services and updates. This project is relevant when native Thread operation and explicit Matter endpoint choices justify changing the device permanently.",
+    "alternatives": "The factory Shelly firmware preserves vendor services and updates. Use this project when native Thread and explicit Matter endpoint types are worth changing the device permanently.",
     "limitations": [
       "Factory support and official OTA updates are lost.",
       "The Mini supports fewer builds.",
@@ -2179,7 +2179,7 @@
     ],
     "howItWorks": [
       "The ESP32 module shares its available pins among the integrated peripherals and external headers. Start with the schematic when combining examples, especially if an added sensor needs several GPIOs. A pin exposed on a header can already serve an onboard function.",
-      "Ethernet initialization depends on the external physical-layer chip being ready. Olimex recommends testing a delay after serial startup and before ETH.begin when a restart produces an init phy failed message. This is a useful distinction between a startup sequence problem and an unplugged cable."
+      "Ethernet initialization depends on the external physical-layer chip being ready. Olimex recommends testing a delay after serial startup and before ETH.begin when a restart produces an init phy failed message. That message points to a startup sequence problem, not an unplugged cable."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2228,8 +2228,8 @@
   "simoneluconi--skaftsarv-to-wled": {
     "tagline": "This IKEA SKAFTSÄRV conversion replaces the lamp’s controller with an ESP32-C3 SuperMini running WLED. It keeps the original 30-pixel strip and can retain both physical buttons.",
     "overview": [
-      "The lamp already provides the diffuser, LED strip and housing. The modification concentrates on the small control board hidden inside. Once the three strip wires are identified, WLED can supply color control, effects and integration with Home Assistant without a custom lighting sketch.",
-      "The mechanical work deserves as much planning as the wiring. The shell is lightly glued at both ends, and the original support bracket is firmly bonded. Decide whether to salvage the button board before applying force. Keeping the front controls adds soldering work and changes how much room is needed for wires when the shell closes."
+      "The lamp keeps its diffuser, LED strip and housing. You only replace the small control board inside. Once the three strip wires are identified, WLED can supply color control, effects and integration with Home Assistant without a custom lighting sketch.",
+      "Plan the mechanical work as carefully as the wiring. The shell is lightly glued at both ends, and the original support bracket is firmly bonded. Decide whether to salvage the button board before applying force. Keeping the front controls adds soldering work and changes how much room is needed for wires when the shell closes."
     ],
     "features": [
       {
@@ -2366,7 +2366,7 @@
     "tagline": "smalltv-mod repurposes a GeekMagic SmallTV as a desk display for aircraft, weather, market prices or Home Assistant information. A local web interface controls what appears on its 1.54-inch screen.",
     "overview": [
       "Several devices that look like the same tiny television contain different processors. The original ESP-12F models use an ESP8266, while other versions use an ESP32-C2, ESP8684H or classic ESP32. Identify the hardware before choosing an image because the first installation method can differ even between models that end up running the same application.",
-      "The firmware is especially useful for information that deserves a glance without taking over a computer screen. A ticker can show a sparkline beside a price, a calendar can count down to the next appointment, and a usage meter can show how long remains before a quota resets. Each mode has its own data source and setup requirements."
+      "The firmware suits information you want at a glance without taking over a computer screen. A ticker can show a sparkline beside a price, a calendar can count down to the next appointment, and a usage meter can show how long remains before a quota resets. Each mode has its own data source and setup."
     ],
     "features": [
       {
@@ -2383,8 +2383,8 @@
       }
     ],
     "howItWorks": [
-      "A common codebase is compiled into device-specific images through PlatformIO environments. The firmware serves its own configuration interface after connecting to the local network. Subsequent wireless updates simplify maintenance once the correct build is running.",
-      "Some screens rely on a second process. The Claude usage view receives five-hour and seven-day usage from clawdmeter-daemon on a computer. Public aircraft feeds on the ESP8266 require a relay and firmware 3.14.1 or later. A local clock is therefore a useful first test before introducing external dependencies."
+      "PlatformIO environments compile one codebase into device-specific images. The firmware serves its own configuration page after joining the local network. Once the correct build is running, later updates go over Wi-Fi.",
+      "Some screens rely on a second process. The Claude usage view receives five-hour and seven-day usage from clawdmeter-daemon on a computer. Public aircraft feeds on the ESP8266 require a relay and firmware 3.14.1 or later. Test the local clock first, before adding outside dependencies."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2481,7 +2481,7 @@
       "Schedule cooling through a local automation platform.",
       "Design a discreet printed holder with a clear infrared path."
     ],
-    "alternatives": "A manufacturer Wi-Fi module may expose more model-specific functions. The BC7215 approach is useful where the original infrared remote is available and internal modification is undesirable.",
+    "alternatives": "A manufacturer Wi-Fi module may expose more model-specific functions. The BC7215 approach fits when you have the original infrared remote and don't want to modify the unit internally.",
     "limitations": [
       "Online installation targets ESP32-C3 hardware.",
       "Some remote functions lack Matter or phone-app equivalents.",
@@ -2504,7 +2504,7 @@
   "microbotsio--codecell": {
     "tagline": "CodeCell combines an ESP32 module, optical sensing and LiPo charging on a tiny programmable board. Motion-equipped versions add a nine-axis sensor for wearables and small robots.",
     "overview": [
-      "The product family starts with a useful hardware choice. A proximity-operated light can use the C3 Light without paying for inertial sensing. A wrist gesture controller needs the standard C3 or C6 if it will rely on onboard rotation, acceleration or tap detection. All three share the Arduino library and a USB-C programming and charging workflow.",
+      "Pick the model first. A proximity-operated light can use the C3 Light without paying for inertial sensing. A wrist gesture controller needs the standard C3 or C6 if it will rely on onboard rotation, acceleration or tap detection. All three share the Arduino library and a USB-C programming and charging workflow.",
       "The C6 also changes the wireless and storage options. Its ESP32-C6-MINI-1-H8 provides 8 MB of flash, Wi-Fi 6, Bluetooth Low Energy and Zigbee capability. The C3 models use the 4 MB ESP32-C3-MINI-1-N4. That difference carries through to the board and partition settings in Arduino IDE."
     ],
     "features": [
@@ -2642,7 +2642,7 @@
   "mitufy--opengrid-projects": {
     "tagline": "These openGrid projects generate custom wall accessories in OpenSCAD, from reinforced hooks to under-desk drawers. Shared openConnect geometry lets builders add matching slots to their own designs.",
     "overview": [
-      "The collection is useful when a tool nearly fits a published holder but needs another few millimeters around the handle. A generator lets you change the working dimensions while keeping the attachment geometry consistent. The repository includes rendered examples that show how different parameter choices affect the finished part.",
+      "Use these when a tool nearly fits a published holder but needs a few more millimeters around the handle. A generator changes the working dimensions and keeps the attachment geometry the same. The repository includes rendered examples that show how different parameter choices affect the finished part.",
       "There are several distinct attachment strategies. Some parts use openConnect slots, others use openGrid snaps, and the FrameFit hook addresses narrower applications. Choose the interface already present on the wall before measuring the tool. A beautifully fitted holder with the wrong back is still a failed print."
     ],
     "features": [
@@ -2652,7 +2652,7 @@
       },
       {
         "title": "Reusable slot geometry",
-        "detail": "openconnect_plate.scad produces standard, negative and vase-mode slot patterns. The negative form is useful as geometry to subtract from a custom solid."
+        "detail": "openconnect_plate.scad produces standard, negative and vase-mode slot patterns. Subtract the negative form from a custom solid to cut matching slots."
       },
       {
         "title": "Labels and finish",
@@ -2779,7 +2779,7 @@
     "tagline": "Vibe Hardware coordinates coding-agent work on firmware, KiCad boards and build123d enclosures. A shared product manifest keeps dimensions and revisions consistent across those design tasks.",
     "overview": [
       "Moving a USB connector two millimeters on a PCB can invalidate a finished enclosure. The project records shared dimensions and interface agreements before mechanical and electrical work diverge. A product revision then has a precise record of what should fit together, even when different design steps happen in separate agent sessions.",
-      "The worked examples make these dependencies tangible. Pager Buddy uses light and vibration for a desk notification device. The mic-macropad combines three MX keys and an I2S microphone. Both require decisions about physical interaction, component placement and firmware behavior before a convincing assembly can be built."
+      "Two worked examples show these dependencies. Pager Buddy uses light and vibration for a desk notification device. The mic-macropad combines three MX keys and an I2S microphone. Both need decisions about physical interaction, component placement and firmware behavior before the assembly works."
     ],
     "features": [
       {
@@ -2989,13 +2989,13 @@
   "dmontgomery40--bambu-printer-mcp": {
     "tagline": "bambu-printer-mcp connects an MCP client to Bambu Lab model preparation, slicing and printer operations. It can inspect a sliced 3MF and preview filament assignments before the job reaches a printer.",
     "overview": [
-      "A request to print a model contains several decisions. The geometry must fit, the slicer must generate paths for the correct machine and the material assignment must correspond to a real spool. This server exposes those stages through the Model Context Protocol so an operator can review each decision independently.",
-      "Bambu-specific details matter most on multicolor jobs. Several filaments can appear similar in a slicer while occupying different AMS slots. The server compares requirements in a prepared archive against the current inventory and reports a proposed mapping, giving the operator an opportunity to catch a mismatch before upload."
+      "Printing a model involves several decisions. The geometry must fit, the slicer must generate paths for the right machine and each material must match a real spool. This server exposes those stages through the Model Context Protocol so you can review each one separately.",
+      "Bambu-specific details matter most on multicolor jobs. Two filaments can look alike in a slicer but sit in different AMS slots. The server compares the requirements in a prepared archive with the current inventory and proposes a mapping, so you can catch a mismatch before upload."
     ],
     "features": [
       {
         "title": "Offline inspection",
-        "detail": "The inspection path uses a private read-only snapshot of a sliced 3MF or text G-code file. It provides a way to examine a selected plate without starting the machine."
+        "detail": "The inspection path reads a private read-only snapshot of a sliced 3MF or text G-code file, so you can examine a selected plate without starting the machine."
       },
       {
         "title": "AMS matching",
@@ -3106,7 +3106,7 @@
       "Connect an existing Klipper machine to a custom status display.",
       "Separate a failed web interface from a failed printer service during troubleshooting."
     ],
-    "alternatives": "OctoPrint supplies its own user interface and plugin environment. Moonraker is a natural fit for Klipper installations where several independent clients need the same API.",
+    "alternatives": "OctoPrint supplies its own user interface and plugin environment. Moonraker fits Klipper setups where several independent clients need the same API.",
     "limitations": [
       "Moonraker does not bundle a dashboard.",
       "Other Linux distributions may require installation changes.",
@@ -3197,7 +3197,7 @@
   "carrot-collective--ercf_v3": {
     "tagline": "ERCF v3 selects filament from multiple spools and feeds it through one printer toolhead. The expandable Klipper system combines printed filament blocks, a moving selector and encoder feedback with Happy Hare firmware.",
     "overview": [
-      "A color change begins long before the next strand reaches the nozzle. The outgoing filament has to retreat far enough for the selector to move, and the loose length has to go somewhere without crossing another spool. The project treats rewind or buffering hardware as a central installation choice alongside the number of filament paths.",
+      "A color change begins long before the next strand reaches the nozzle. The outgoing filament has to retreat far enough for the selector to move, and the loose length has to go somewhere without crossing another spool. So the rewind or buffer hardware is as big a choice as the number of filament paths.",
       "Version three refines the earlier Enraged Rabbit Carrot Feeder with more constrained filament blocks, a revised selector carriage and a custom encoder. The design replaces magnetic gates with a filament trap in the blocks. Pre-gate sensors and optional electronics help indicate which paths have material available before a change starts."
     ],
     "features": [
@@ -3271,7 +3271,7 @@
   "typqxq--klipper_toolchanger": {
     "tagline": "Klipper Tool Changer Code gives each removable printer tool its own offsets, cooling fan, extruder and parking behavior. Klipper macros describe the physical motions needed to collect and release a tool.",
     "overview": [
-      "The important distinction in KTCC is between selecting a tool and knowing how a particular machine changes it. A servo latch, stepper lock and motion-operated coupling can all use different sequences. The plugin keeps track of the tool objects, while the builder supplies the movements and locking actions appropriate to the mechanism.",
+      "KTCC separates selecting a tool from how a particular machine changes it. A servo latch, stepper lock and motion-operated coupling can all use different sequences. The plugin tracks the tool objects, and you supply the movements and locking actions for your mechanism.",
       "A tool number can also represent a logical choice within one physical toolhead. The project describes an arrangement where several filament choices share an extruder through an MMU and a later tool number selects another physical extruder. This lets a slicer describe the desired material without reproducing every docking decision."
     ],
     "features": [
@@ -3339,7 +3339,7 @@
   "slic3r--slic3r": {
     "tagline": "Slic3r converts STL, OBJ, AMF and 3MF models into printer toolpaths. Its graphical interface, command line and reusable C++ library support everything from a single tabletop print to automated geometry processing.",
     "overview": [
-      "Born in the RepRap community in 2011, Slic3r helped establish techniques now familiar in desktop printing. Brims, variable layer heights, modifiers and per-object settings let a builder decide where extra material or extra detail is worth the time. Those controls are especially useful when a plate contains parts with very different mechanical requirements.",
+      "Born in the RepRap community in 2011, Slic3r helped establish techniques now familiar in desktop printing. Brims, variable layer heights, modifiers and per-object settings let a builder decide where extra material or extra detail is worth the time. They help when one plate holds parts with very different mechanical requirements.",
       "The project also serves as a geometry utility. It can attempt repairs on non-manifold meshes, export repaired models, convert between formats and generate SVG cross sections. A designer investigating an unexpected hole in a part can inspect the slices before involving a printer at all."
     ],
     "features": [
@@ -3413,7 +3413,7 @@
     "tagline": "MCP 3D Printer Server connects one assistant to several printer families, slicers and local mesh tools. It can inspect an STL, prepare a job and check the selected machine through its existing control software.",
     "overview": [
       "A workshop with a Klipper machine, an older OctoPrint installation and a Bambu printer already has several control interfaces. This project gives Claude, Codex and other Model Context Protocol clients a common place to request status and preparation operations. The individual printers retain their own connection settings and capabilities.",
-      "The local geometry tools make the server useful before a destination printer is chosen. A builder can rotate a downloaded bracket, adjust a particular section or extend its base and then inspect the result. Keep an untouched copy of the original because a mesh edit can change an important mating surface without changing the overall dimensions very much."
+      "The local geometry tools work before you pick a printer. A builder can rotate a downloaded bracket, adjust a particular section or extend its base and then inspect the result. Keep an untouched copy of the original because a mesh edit can change an important mating surface without changing the overall dimensions very much."
     ],
     "features": [
       {
@@ -3430,7 +3430,7 @@
       },
       {
         "title": "Optional Blender connection",
-        "detail": "A Blender MCP bridge provides a route for additional model work when the built-in STL operations are insufficient."
+        "detail": "A Blender MCP bridge handles model work the built-in STL operations can't."
       }
     ],
     "howItWorks": [
@@ -3486,8 +3486,8 @@
   "mfx-inria--curvislicer": {
     "tagline": "CurviSlicer experiments with curved deposition paths on conventional three-axis FDM printers. It changes layers throughout a part to reduce the visible steps on shallow slopes while keeping the upper surface supported.",
     "overview": [
-      "A wing makes the problem easy to see. With flat slices, a shallow surface can become a sequence of wide terraces even at a relatively fine layer height. Adaptive slicing reduces the height near difficult regions, but the individual paths still lie in horizontal planes. CurviSlicer explores what happens when the paths themselves follow the changing surface.",
-      "This is a research implementation with a meaningful mechanical constraint. As the nozzle moves down beside an already printed feature, the heater block, fan duct or carriage may collide with the part. A printer that handles ordinary planar G-code reliably still needs a separate clearance study before trying these trajectories."
+      "A wing makes the problem easy to see. With flat slices, a shallow surface can become a sequence of wide terraces even at a relatively fine layer height. Adaptive slicing reduces the height near difficult regions, but the individual paths still lie in horizontal planes. CurviSlicer makes the paths themselves follow the changing surface.",
+      "This is research code with a real mechanical risk. As the nozzle moves down beside an already printed feature, the heater block, fan duct or carriage may collide with the part. A printer that handles ordinary planar G-code reliably still needs a separate clearance study before trying these trajectories."
     ],
     "features": [
       {
@@ -3622,9 +3622,9 @@
     }
   },
   "atopile--atopile": {
-    "tagline": "atopile describes electronic circuits in declarative .ato files and updates a KiCad board from that source. Builders can reuse circuit modules and express electrical requirements as equations, units and tolerances.",
+    "tagline": "atopile describes electronic circuits in declarative .ato files and updates a KiCad board from that source. You can reuse circuit modules and express electrical requirements as equations, units and tolerances.",
     "overview": [
-      "A voltage divider is easy to draw and surprisingly easy to copy incorrectly. A resistor pair chosen for one input range may be unsuitable in another design even when the schematic looks identical. atopile lets the designer record the relationship that matters and use the compiler to check candidate component values against it.",
+      "A voltage divider is easy to draw and surprisingly easy to copy incorrectly. A resistor pair chosen for one input range may be unsuitable in another design even when the schematic looks identical. atopile lets you record the relationship that matters and have the compiler check candidate component values against it.",
       "The same idea scales to repeated interfaces and small functional blocks. A team can review changes to those blocks in version control, share modules between projects and examine why a component was selected. KiCad remains the place to inspect the resulting physical board and work on placement and routing."
     ],
     "features": [
@@ -3642,7 +3642,7 @@
       }
     ],
     "howItWorks": [
-      "The compiler reads declarations describing modules, connections and assertions. It solves supported constraints, selects parts, runs validation and updates the .kicad_pcb layout file. A build can complete on a computer without the KiCad application installed, which makes it possible to check design logic before opening a board editor.",
+      "The compiler reads declarations describing modules, connections and assertions. It solves supported constraints, selects parts, runs validation and updates the .kicad_pcb layout file. A build can complete on a computer without the KiCad application installed, so you can check design logic before opening a board editor.",
       "Physical layout still introduces requirements that may be absent from the electrical description. A resistor value can satisfy an equation while its package crowds a mounting hole. Review the generated components against the mechanical envelope and manufacturing process before treating the design as complete."
     ],
     "hardwareAndRequirements": {
@@ -3671,7 +3671,7 @@
       "Review resistor selection after changing a supply requirement.",
       "Teach how component tolerance affects an otherwise correct nominal calculation."
     ],
-    "alternatives": "Native KiCad schematic capture offers direct graphical editing. atopile suits teams that want circuit intent and reusable interfaces expressed as reviewable text alongside a KiCad layout.",
+    "alternatives": "Native KiCad schematic capture gives you direct graphical editing. atopile suits teams that want circuit intent and reusable interfaces expressed as reviewable text alongside a KiCad layout.",
     "limitations": [
       "The compiler can check only requirements represented in the design.",
       "A successful build cannot establish thermal performance or mechanical fit.",
@@ -3745,7 +3745,7 @@
       "Compare connector placements before routing a sensor carrier.",
       "Check assembly availability while preparing a prototype run."
     ],
-    "alternatives": "atopile uses declarative circuit modules and KiCad layout. Flamingo offers direct board editing through an agent with a dedicated live viewer and manufacturing export path.",
+    "alternatives": "atopile uses declarative circuit modules and KiCad layout. Flamingo lets an agent edit the board directly, with its own live viewer and manufacturing export.",
     "limitations": [
       "The autorouter requires a working Java runtime.",
       "Inventory can change after export.",
@@ -3928,7 +3928,7 @@
       },
       {
         "title": "Visual feedback",
-        "detail": "Rendered images and engineering drawing previews make it possible to compare several orientations. A side view can reveal a cut depth that is invisible from above."
+        "detail": "Rendered images and engineering drawing previews let you compare several orientations. A side view can reveal a cut depth that is invisible from above."
       },
       {
         "title": "Multiple export paths",
@@ -4058,7 +4058,7 @@
   "eyalm321--jlcpcb-mcp": {
     "tagline": "jlcpcb-mcp searches a local component catalog and retrieves live LCSC pricing, specifications and datasheets. It keeps retail availability separate from the JLCPCB stock that determines whether a board can be assembled.",
     "overview": [
-      "A resistor can be unavailable in a retail store and plentiful on an assembly line. That apparent contradiction is central to the project. LCSC retail and JLCPCB assembly are separate inventories, and selecting a part for a production run requires checking the one that will actually supply the board.",
+      "A resistor can be out of stock at retail and plentiful on an assembly line. LCSC retail and JLCPCB assembly are separate inventories. For a production run, check the one that will actually supply the board.",
       "For a first pass through a bill of materials, the server searches a local SQLite database built from the yaqwsx/jlcparts catalog. A designer can narrow results by package, electrical parameters and assembly category before requesting full details for a few candidates. The live information then helps distinguish an inexpensive catalog entry from a practical purchase at the intended quantity."
     ],
     "features": [

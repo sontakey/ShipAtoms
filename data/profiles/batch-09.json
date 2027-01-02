@@ -65,7 +65,7 @@
   "het-bhavsar--loop0": {
     "tagline": "A screenless wristband stores raw pulse, ECG, motion and skin temperature samples for Bluetooth transfer without an account or subscription. The first band has not been built.",
     "overview": [
-      "The interesting constraint is disconnection. A band that records without a nearby phone needs enough storage to keep samples in order until the next sync."
+      "A band that records without a nearby phone needs enough storage to keep samples in order until the next sync."
     ],
     "features": [
       {

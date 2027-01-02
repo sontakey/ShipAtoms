@@ -3,7 +3,7 @@
     "tagline": "SmartKnob View puts the clicks, stops and push feedback of a rotary control under software control, with a screen in the middle of the dial.",
     "overview": [
       "A volume dial should stop at zero. A scrolling wheel should keep turning. SmartKnob lets the same physical control do both by actively applying torque as the user turns it. A brushless gimbal motor supplies the force, and a magnetic angle sensor tells the controller where the rotor is, even between clicks.",
-      "The View design adds a particularly interesting mechanical problem. The display must stay legible while the surrounding grip spins, and the assembly must register a press without requiring a conventional push switch. The CAD, electronics and firmware belong together here. Small changes to the motor opening or board support can affect several parts of the build at once."
+      "The View design adds a mechanical problem. The display must stay readable while the grip around it spins, and the assembly must sense a press without a conventional push switch. The CAD, electronics and firmware belong together here. Small changes to the motor opening or board support can affect several parts at once."
     ],
     "features": [
       {
@@ -472,7 +472,7 @@
     "tagline": "ESP-WHO combines Espressif camera examples, ESP-DL inference and optional LVGL graphics for on-device face, pedestrian and QR applications.",
     "overview": [
       "The first choice in an ESP-WHO build is the question the camera must answer. Finding a face in a frame, comparing it with enrolled faces and reading a QR code produce very different outputs. Starting with the closest example gives you a working capture path and a meaningful result to inspect before designing an enclosure or custom screen.",
-      "Board support is just as important as the model. A camera application must agree with the sensor wiring, memory arrangement and display interface. The examples carry board support package defaults for that reason. An ESP32-S3-EYE and an ESP32-P4 Function EV Board can both be useful for vision work, but their initialization and available peripherals differ substantially."
+      "Board support is just as important as the model. A camera application must agree with the sensor wiring, memory arrangement and display interface. The examples carry board support package defaults for that reason. An ESP32-S3-EYE and an ESP32-P4 Function EV Board both suit vision work, but their initialization and peripherals differ a lot."
     ],
     "features": [
       {
@@ -485,7 +485,7 @@
       },
       {
         "title": "Separate vision examples",
-        "detail": "Human face detection, recognition, pedestrian detection and QR recognition provide distinct starting points for evaluation."
+        "detail": "Human face detection, recognition, pedestrian detection and QR recognition each have their own example to start from."
       }
     ],
     "howItWorks": [
@@ -735,7 +735,7 @@
     "tagline": "Tiny Engineer turns coding-agent events into physical gestures, an animated OLED face and a bell that signals a finished task.",
     "overview": [
       "A coding assistant may spend several minutes reading files, making edits and waiting for feedback. Tiny Engineer gives those phases different movements. The robot looks around during reads, types when the agent writes and looks up while it thinks or waits. A completion sound gives you a reason to look back at the editor without keeping a terminal in view.",
-      "The build combines a printed body with a control board and plug-in modules. The step-through assembly guide is particularly useful because a servo that moves correctly on the bench can still bind after the shell closes. Test travel with the body loosely assembled and trace the wires around moving joints before seating the last printed part."
+      "The build combines a printed body with a control board and plug-in modules. Follow the step-through assembly guide closely, because a servo that moves correctly on the bench can still bind after the shell closes. Test travel with the body loosely assembled and trace the wires around moving joints before seating the last printed part."
     ],
     "features": [
       {
@@ -748,11 +748,11 @@
       },
       {
         "title": "Button gestures",
-        "detail": "An optional push-button modification can associate a press, double-click or hold with different applications or scripts, giving the robot a second role as a desk control."
+        "detail": "An optional push-button modification can map a press, double-click or hold to different applications or scripts, so the robot doubles as a desk control."
       }
     ],
     "howItWorks": [
-      "The coding assistant runs on the computer. Its integration forwards activity events to the ESP32, which coordinates the servos, display and speaker. This is a useful division for troubleshooting. If the face responds but an arm stays still, inspect the mechanical path and servo connection. If no event produces any response, check the integration and transport first.",
+      "The coding assistant runs on the computer. Its integration forwards activity events to the ESP32, which coordinates the servos, display and speaker. That split helps with troubleshooting. If the face responds but an arm stays still, inspect the mechanical path and servo connection. If no event produces any response, check the integration and transport first.",
       "The push button is a separate modification documented under mods/bell_button. Before assigning scripts, test the three gestures with harmless application launches and decide how long a hold should feel at the desk. The basic robot can still communicate coding activity without that accessory."
     ],
     "hardwareAndRequirements": {
@@ -780,7 +780,7 @@
       "Demonstrate host events and embedded motion in a robotics workshop.",
       "Build a desk shortcut for launching an editor or assistant."
     ],
-    "alternatives": "A desktop notification already signals completion. Tiny Engineer adds visible intermediate activity and gives a printed mechanism a practical job alongside the computer.",
+    "alternatives": "A desktop notification already signals completion. Tiny Engineer also shows what the agent is doing along the way, using a printed mechanism beside the computer.",
     "limitations": [
       "The host integration must support the chosen agent.",
       "Servo motion needs clearance around the body.",
@@ -873,7 +873,7 @@
     "tagline": "Ghost_ESP is an archived ESP32 wireless testing project whose board configurations and change history document how a portable instrument handled displays, controls and memory limits.",
     "overview": [
       "The original maintainer has ended development and explicitly describes this repository as archived. That matters when identifying a device sold with Ghost branding. A newer community build can share the name and still have different menus, hardware assumptions and support arrangements. Record the owner, version and physical board before using documentation from another branch of the family.",
-      "For embedded designers, the archive is particularly revealing about the cost of supporting many inexpensive screens. Its configuration directory distinguishes several Cheap Yellow Display variants, including different USB arrangements and a 2.4-inch version. It also contains configurations for Cardputer and an S3 watch. The exact variant carries more information than a seller’s generic ESP32 touchscreen description."
+      "For embedded designers, the archive shows what it costs to support many inexpensive screens. Its configuration directory distinguishes several Cheap Yellow Display variants, including different USB arrangements and a 2.4-inch version. It also has configurations for Cardputer and an S3 watch. The exact variant tells you more than a seller’s generic ESP32 touchscreen description."
     ],
     "features": [
       {
@@ -890,8 +890,8 @@
       }
     ],
     "howItWorks": [
-      "The archived tree separates application code, reusable components, board configurations and a flash partition table. Screen graphics, network services and device settings all compete for finite memory. Nonvolatile storage keeps preferences across boots, while the application needs working memory for the live interface. A change to persistent settings and a reduction in runtime memory pressure solve different classes of problem.",
-      "The 1.4.7 notes also mention additional recovery attempts for nonvolatile storage. That detail is useful when interpreting an old maintenance log. A device returning to default preferences after a restart raises a different question from a display whose controls have never matched the physical screen."
+      "The archived tree separates application code, reusable components, board configurations and a flash partition table. Screen graphics, network services and device settings all compete for finite memory. Nonvolatile storage keeps preferences across boots, while the application needs working memory for the live interface. A change to persistent settings and a cut in runtime memory use fix different problems.",
+      "The 1.4.7 notes also mention extra recovery attempts for nonvolatile storage. That helps when reading an old maintenance log. A device that returns to default preferences after a restart has a different problem from a display whose controls never matched the physical screen."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -1006,7 +1006,7 @@
     "tagline": "ESP3D-WEBUI packages a machine-specific browser console into a compressed page for compatible printer, CNC and sand-table controllers.",
     "overview": [
       "A Marlin printer and a GRBL router may both accept G-code, but the operator needs different controls and status information. ESP3D-WEBUI treats machine type and firmware dialect as separate build choices. That lets a developer test a printer interface with temperature controls or a CNC interface with motion controls without asking one small controller to serve every possible variant.",
-      "The source project is also useful for shops customizing an existing installation. A local test server can display the selected interface before any files reach a machine. Sample themes, extensions and language resources give changes a defined place to live. Keep a copy of the working compressed page so an interface experiment is easy to reverse."
+      "Shops can also use the source to customize an existing installation. A local test server shows the selected interface before any files reach a machine. Sample themes, extensions and language files show where changes go. Keep a copy of the working compressed page so you can reverse an interface experiment."
     ],
     "features": [
       {
@@ -1050,7 +1050,7 @@
       "Develop a custom sand-table theme against the test server.",
       "Maintain separate browser builds for a GRBL router and Marlin printer."
     ],
-    "alternatives": "OctoPrint offers a separate host and plugin ecosystem. ESP3D-WEBUI targets machines that can already serve a compact interface through compatible embedded software.",
+    "alternatives": "OctoPrint runs on a separate host with its own plugin ecosystem. ESP3D-WEBUI targets machines that can already serve a compact interface through compatible embedded software.",
     "limitations": [
       "Compatibility is version-specific.",
       "The test server cannot verify real machine responses.",
@@ -1138,13 +1138,13 @@
   "dustinwatts--freetouchdeck": {
     "tagline": "FreeTouchDeck turns an ESP32 touchscreen into a Bluetooth macro keypad with labeled buttons for desktop shortcuts.",
     "overview": [
-      "A drawing application, video editor and streaming program can each have dozens of keyboard shortcuts. FreeTouchDeck gives the commands a visible place on a small display and sends the corresponding input to Windows, macOS or Linux over Bluetooth Low Energy. The computer receives keyboard-style events, so an existing application shortcut is a useful starting point for the first button.",
-      "The important setup distinction is between the graphics interface and the host connection. A working screen proves that the ESP32 can draw its buttons. Touch still needs its own controller configuration, and the computer needs to pair with the Bluetooth input device. Testing those three layers separately saves time when a button lights up but nothing happens in the application."
+      "A drawing application, video editor and streaming program can each have dozens of keyboard shortcuts. FreeTouchDeck gives the commands a visible place on a small display and sends the corresponding input to Windows, macOS or Linux over Bluetooth Low Energy. The computer receives keyboard-style events, so base your first button on a shortcut the application already has.",
+      "Set up the screen, touch and host connection as separate steps. A working screen proves that the ESP32 can draw its buttons. Touch still needs its own controller configuration, and the computer needs to pair with the Bluetooth input device. Testing those three layers separately saves time when a button lights up but nothing happens in the application."
     ],
     "features": [
       {
         "title": "Web installation",
-        "detail": "ESP Web Tools provides a prepared installation route through a supported desktop browser. This avoids editing display libraries for a matching standard build."
+        "detail": "ESP Web Tools installs a prepared build from a supported desktop browser. This avoids editing display libraries for a matching standard build."
       },
       {
         "title": "Configurable keys",
@@ -1183,7 +1183,7 @@
       "Give a streaming workstation labeled scene hotkeys.",
       "Create a compact media control panel for a living-room computer."
     ],
-    "alternatives": "A commercial Stream Deck offers a polished desktop integration ecosystem. FreeTouchDeck favors a configurable touchscreen and standard Bluetooth input with builder-selected hardware.",
+    "alternatives": "A commercial Stream Deck has polished desktop integrations. FreeTouchDeck uses a configurable touchscreen and standard Bluetooth input on hardware you choose.",
     "limitations": [
       "The desktop application must understand the shortcut.",
       "Development-branch features may outpace the configurator.",
@@ -1824,7 +1824,7 @@
   "unexpectedmaker--reflowmaster": {
     "tagline": "ReflowMaster is Unexpected Maker’s original SAMD21 toaster-oven reflow controller, with editable electronics, printable enclosure parts and Arduino temperature profiles.",
     "overview": [
-      "A reflow process depends on the temperature history of the solder paste and board. The controller must follow a sequence of heating stages and allow cooling after the solder flows. This project exposes the original controller hardware and firmware together, making it possible to examine where the desired profile comes from and how the oven’s thermal behavior affects the result.",
+      "A reflow process depends on the temperature history of the solder paste and board. The controller must follow a sequence of heating stages and allow cooling after the solder flows. This project publishes the original controller hardware and firmware together, so you can see where the profile comes from and how the oven’s thermal behavior affects the result.",
       "The most expensive assembly mistake may be invisible on the finished board. A blank SAMD21G18 needs an Arduino bootloader before the usual USB programming workflow will work. The author specifically recommends programming the chip before fitting it. Decide how to obtain a prepared part or use the programming adapter before ordering an assembled batch."
     ],
     "features": [
@@ -2838,8 +2838,8 @@
   "rat-os--ratos-configuration": {
     "tagline": "RatOS-configuration preserves the modular Klipper definitions behind earlier RatOS installations. Current development has moved into RatOS-configurator.",
     "overview": [
-      "A printer configuration often spreads one physical feature across several files. A fan may have a board-specific pin alias, a shared control section and a machine-specific speed setting. RatOS organizes those decisions into reusable includes, which makes it possible to support many combinations without keeping a complete independent configuration for every printer.",
-      "This repository is particularly useful when tracing a setting on an existing machine. The README directs all new contributions to the merged configurator project. Before copying an old include into a current installation, check which version generated the active printer.cfg and where it resolves its dependencies. A familiar filename can survive a change in the assumptions around it."
+      "A printer configuration often spreads one physical feature across several files. A fan may have a board-specific pin alias, a shared control section and a machine-specific speed setting. RatOS puts those decisions in reusable includes, so many combinations work without a complete separate configuration for every printer.",
+      "Use this repository to trace a setting on an existing machine. The README directs all new contributions to the merged configurator project. Before copying an old include into a current installation, check which version generated the active printer.cfg and where it resolves its dependencies. A familiar filename can survive a change in the assumptions around it."
     ],
     "features": [
       {
@@ -2977,7 +2977,7 @@
   "marlinfirmware--marlin": {
     "tagline": "Marlin runs the motion planner, heaters, sensors and operator controls directly on a 3D printer’s 8-bit AVR or 32-bit ARM controller.",
     "overview": [
-      "The important part of a Marlin build is the description of the actual printer. Two machines sold under one product name can contain different controller revisions, temperature sensors or stepper drivers. A configuration from the right mechanical model is a useful starting point, but the board markings and fitted components determine whether its electrical assumptions are safe.",
+      "A Marlin build starts with an accurate description of the actual printer. Two machines sold under one product name can contain different controller revisions, temperature sensors or stepper drivers. A configuration from the right mechanical model is a good starting point, but the board markings and fitted components determine whether its electrical assumptions are safe.",
       "The project maintains firmware and example configurations in separate repositories. Use the download page to pair compatible versions. When updating an older printer, retain the original source and a record of calibrated values, then transfer deliberate changes into a matching current example. Copying an old header wholesale can carry obsolete option names and obscure new defaults."
     ],
     "features": [

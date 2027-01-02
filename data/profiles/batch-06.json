@@ -276,7 +276,7 @@
   "huangjunsen0406--py-xiaozhi": {
     "tagline": "py-xiaozhi gives a computer a streaming voice interface with a choice of graphical or terminal controls and tools connected through MCP.",
     "overview": [
-      "A laptop with a microphone can stand in for a dedicated Xiaozhi device. The Python client captures speech, encodes it, maintains a session with a compatible service and plays responses. That makes it possible to work on the assistant side of an embedded project while the final audio electronics are still on the bench.",
+      "A laptop with a microphone can stand in for a dedicated Xiaozhi device. The Python client captures speech, encodes it, keeps a session with a compatible service and plays responses. You can work on the assistant side of an embedded project while the final audio electronics are still on the bench.",
       "The application separates its user interface from communications and audio handling. Install the graphical extras for a desktop window or use the Textual terminal interface on a smaller machine. Both routes expose the same underlying conversation machinery, so a change in transport can be tested independently of a change in presentation."
     ],
     "features": [
@@ -570,7 +570,7 @@
       }
     ],
     "howItWorks": [
-      "Each STM32 drive handles brushless motor commutation locally. The central processor reads inertial measurements and motor state, calculates the correction for the body and leg configuration, then sends torque commands back over CAN. That keeps the Android controller outside the rapid feedback loop. The phone specifies desired motion while the onboard hardware continually works to maintain balance."
+      "Each STM32 drive handles brushless motor commutation locally. The central processor reads inertial measurements and motor state, calculates the correction for the body and leg configuration, then sends torque commands back over CAN. The Android phone only sets the desired motion and stays outside the fast feedback loop."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -802,7 +802,7 @@
       "Estimate the energy used during a dryer cycle by comparing before and after readings.",
       "Spot a heater that continues cycling after its scheduled shutdown."
     ],
-    "alternatives": "A P1 reader can expose multiple registers and directional data when a compatible port exists. Glow is useful when the only accessible measurement is a flashing light.",
+    "alternatives": "A P1 reader can expose multiple registers and directional data when a compatible port exists. Use Glow when the only accessible measurement is a flashing light.",
     "limitations": [
       "The light alone may not distinguish imported and exported energy.",
       "A displaced sensor loses pulses that cannot be reconstructed from later flashes."
@@ -1383,7 +1383,7 @@
   "xinyuan-lilygo--t-embed-cc1101": {
     "tagline": "LILYGO’s T-Embed CC1101 puts a rotary control, color display, sub-GHz radio, NFC and infrared hardware in a rechargeable ESP32-S3 handheld.",
     "overview": [
-      "The vendor repository is particularly useful when a new unit arrives and you want to establish which peripherals work before developing an application. Separate examples exercise the screen, card slot, audio path and contactless reader. Running them individually gives a baseline for diagnosing a larger program that combines several devices.",
+      "When a new unit arrives, use the vendor repository to check which peripherals work before you develop an application. Separate examples exercise the screen, card slot, audio path and contactless reader. Running them one at a time gives a baseline for diagnosing a larger program that combines several devices.",
       "Mechanical drawings and two sets of schematics accompany the firmware. The main schematic describes the handheld while the CC1101 shield drawing and pin illustration explain the radio connections. Check both when allocating spare pins or designing a replacement shell. The STEP model provides a starting point for locating the wheel, screen opening and connectors."
     ],
     "features": [
@@ -1426,7 +1426,7 @@
       "Prototype a handheld infrared controller for workshop equipment.",
       "Design a fitted desk cradle around the supplied STEP geometry."
     ],
-    "alternatives": "An ESP32 development kit with separate breakouts offers more freedom to change wiring. The T-Embed saves enclosure and power integration work when a wheel-driven handheld already fits the application.",
+    "alternatives": "An ESP32 development kit with separate breakouts gives you more freedom to change wiring. The T-Embed saves enclosure and power integration work when a wheel-driven handheld already fits the application.",
     "limitations": [
       "The vendor specifies a maximum charging current of 600 mA for this assembly.",
       "Individual examples do not establish that every peripheral can run concurrently without bus coordination."
@@ -1526,7 +1526,7 @@
     "features": [
       {
         "title": "Dynamic Power Limiter",
-        "detail": "The controller adjusts one or more solar or battery inverters in response to measured demand. This supports installations with a changing balance between generation and consumption."
+        "detail": "The controller adjusts one or more solar or battery inverters to match measured demand as the balance between generation and consumption shifts."
       },
       {
         "title": "Charger telemetry",
@@ -1549,7 +1549,7 @@
         "Device-specific pin assignment and matching firmware image",
         "A correctly installed energy system with independent battery and electrical protection"
       ],
-      "notes": "Check the exact inverter family before interpreting the firmware table. A revision number alone is insufficient identification."
+      "notes": "Check the exact inverter family before reading the firmware table. A revision number alone is not enough to identify it."
     },
     "setupAndUsage": [
       "Inventory the inverter model, firmware version, radio and meter interface using the project documentation.",
@@ -1563,7 +1563,7 @@
       "Collect charger and inverter telemetry in one controller.",
       "Investigate why one inverter ignores temporary output commands."
     ],
-    "alternatives": "Base OpenDTU is a natural choice for straightforward inverter monitoring. The OnBattery fork adds value when meter feedback, battery state and charger telemetry need to influence output together.",
+    "alternatives": "Use base OpenDTU for plain inverter monitoring. Use the OnBattery fork when meter feedback, battery state and charger telemetry need to steer output together.",
     "limitations": [
       "The published compatibility table warns against inverter firmware 2.0.4 for temporary limiting.",
       "Some 4 MB ESP32 installations face OTA update constraints.",
@@ -1884,7 +1884,7 @@
     ],
     "howItWorks": [
       "The S3 reads the RD-03D on UART1 and the FHL-LD19 on UART2. It batches twelve LiDAR subpackets per transmission and sends the radar coordinates separately. The LSM6DSOX supplies orientation information. On the receiving end LVGL and a canvas render the layers. A Wi-Fi connection brings the startup indicator only halfway because the display also waits for sensor data.",
-      "The SLAM mode uses scan matching to estimate how successive views fit together. The author reports occasional reboots under that workload. Establish a stable fixed-position view first, then repeat the same test with scan matching enabled. This gives a useful diagnostic comparison when a display restart might otherwise be confused with a momentary loss of radar tracking."
+      "The SLAM mode uses scan matching to estimate how successive views fit together. The author reports occasional reboots under that workload. Get a stable fixed-position view first, then repeat the same test with scan matching on. That way a display restart is not mistaken for a brief loss of radar tracking."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2139,7 +2139,7 @@
     "tagline": "BMDS turns an Olimex ESP32-P4-PC into a small desktop computer with HDMI, USB input, an SD-backed filesystem and a programmable graphical environment.",
     "overview": [
       "The project expands to Bare Metal Do Stuff. Its model is a self-contained personal computer where you can sit down with a keyboard and write a program on the machine itself. The desktop includes a terminal, file manager and system monitor. The Edit environment runs AngelScript with F5 and opens the result in its own window.",
-      "There is also a route for software built elsewhere. C programs use an SDK on a development computer and run from the card. Ethernet supports package delivery, file transfer and remote terminal access. A machine in a classroom without network access can install its standard programs from a downloaded package archive instead."
+      "You can also run software built elsewhere. C programs use an SDK on a development computer and run from the card. Ethernet supports package delivery, file transfer and remote terminal access. A machine in a classroom without network access can install its standard programs from a downloaded package archive instead."
     ],
     "features": [
       {
@@ -2280,8 +2280,8 @@
   "grieferpig--esp32-s31-p4-linux": {
     "tagline": "This Linux 6.18 LTS port boots a native 32-bit RISC-V system on ESP32-S31 and ESP32-P4 boards using different approaches to virtual memory.",
     "overview": [
-      "The S31 provides Sv32 address translation and supports a dual-core Linux configuration. The P4 presents a different engineering problem. Its flash and external RAM remapper can translate addresses but lacks a conventional Sv32 page-table walker. The project combines the available hardware with software mapping management to provide a Linux environment on that chip.",
-      "Prebuilt images cover several development kits. Generic images deliberately enable only on-chip peripherals, making them a conservative starting point for a custom carrier board. If a peripheral works on a vendor demonstration but disappears under Linux, check the device tree and driver status before assuming that the wiring is at fault."
+      "The S31 provides Sv32 address translation and supports a dual-core Linux configuration. The P4 is harder. Its flash and external RAM remapper can translate addresses but lacks a conventional Sv32 page-table walker. The port pairs that hardware with software-managed mappings to run Linux on the chip.",
+      "Prebuilt images cover several development kits. Generic images deliberately enable only on-chip peripherals, making them a safe starting point for a custom carrier board. If a peripheral works on a vendor demonstration but disappears under Linux, check the device tree and driver status before assuming that the wiring is at fault."
     ],
     "features": [
       {
@@ -2323,7 +2323,7 @@
       "Bring up a custom P4 carrier starting with serial output.",
       "Compare peripheral driver maturity across the two Espressif families."
     ],
-    "alternatives": "BMDS provides a purpose-built desktop on one P4 computer. This port is intended for builders who want a Linux kernel, a Buildroot environment and access to board-level driver development.",
+    "alternatives": "BMDS provides a purpose-built desktop on one P4 computer. Use this port if you want a Linux kernel, a Buildroot environment and access to board-level driver development.",
     "limitations": [
       "The README flags older documentation as outdated.",
       "USB host and gadget support are experimental.",
@@ -2419,7 +2419,7 @@
     "tagline": "ESP32 NUT makes a USB battery backup available to Home Assistant, NAS appliances and other Network UPS Tools clients over the local network.",
     "overview": [
       "A UPS often has a single USB monitoring connector even when it protects a switch, a server and several storage devices. This firmware dedicates a small controller to that connection. Other machines query it over the network and can apply their own shutdown policies without one of the protected computers having to stay online as a USB server.",
-      "The ESP32-S3 version supports Wi-Fi and optional W5500 Ethernet. The ESP32-P4 route uses Ethernet. That choice affects more than installation convenience. During an outage the bridge, access point or switch and the computers receiving status all need enough backup power to keep the notification path working."
+      "The ESP32-S3 version supports Wi-Fi and optional W5500 Ethernet. The ESP32-P4 route uses Ethernet. Either way, during an outage the bridge, the access point or switch and the computers receiving status all need enough backup power to keep notifications flowing."
     ],
     "features": [
       {
@@ -2436,7 +2436,7 @@
       }
     ],
     "howItWorks": [
-      "USB HID reports expose the values supported by the particular backup unit. The firmware translates them into NUT variables and serves them alongside a management page. Web login and NUT permissions are separate concerns. A dashboard can display useful readings even if the client lacks authorization to issue commands. This makes read-only monitoring a sensible first commissioning milestone."
+      "USB HID reports expose the values the particular backup unit supports. The firmware translates them into NUT variables and serves them alongside a management page. Web login and NUT permissions are separate. A dashboard can show readings even if the client can’t issue commands, so get read-only monitoring working first."
     ],
     "hardwareAndRequirements": {
       "supportedHardware": [
@@ -2461,7 +2461,7 @@
       "Display battery charge and line status in Home Assistant.",
       "Track battery replacement dates using a custom NUT variable."
     ],
-    "alternatives": "A Raspberry Pi running standard NUT provides a wider driver environment. The ESP32 bridge suits a verified USB HID unit when a dedicated low-power appliance is preferable.",
+    "alternatives": "A Raspberry Pi running standard NUT supports more drivers. The ESP32 bridge suits a verified USB HID unit when you want a dedicated low-power appliance.",
     "limitations": [
       "Vendor names alone cannot guarantee HID compatibility.",
       "P4 builds require a live Ethernet link.",
@@ -2630,7 +2630,7 @@
     "features": [
       {
         "title": "Command-line generation",
-        "detail": "The gridfinitybox and gridfinitybase programs accept dimensions and feature switches. They work well for producing a single item without maintaining a Python script."
+        "detail": "The gridfinitybox and gridfinitybase programs accept dimensions and feature switches. Use them for a single item when you don't want to keep a Python script."
       },
       {
         "title": "Editable geometry",
@@ -2668,7 +2668,7 @@
       "Design a custom instrument insert against an exported STEP solid.",
       "Build a portable case with stacking features and a transparent lid opening."
     ],
-    "alternatives": "Gridfinity Rebuilt provides a direct OpenSCAD Customizer workflow. cq-gridfinity is particularly useful when the dimensions originate in another Python program or the next design step needs solid CAD geometry.",
+    "alternatives": "Gridfinity Rebuilt provides a direct OpenSCAD Customizer workflow. Use cq-gridfinity when the dimensions come from another Python program or the next design step needs solid CAD geometry.",
     "limitations": [
       "The local Python environment must support CadQuery’s native dependencies.",
       "Generated hinges and catches still depend on real printer clearance.",
@@ -2827,7 +2827,7 @@
   "vorondesign--voron-0": {
     "tagline": "Voron Zero is an enclosed CoreXY printer with a 120 mm cubic build volume, a low-mass direct-drive toolhead and a 24 V bed.",
     "overview": [
-      "The V0.2r1 release packages a small printer as a coordinated set of printed parts, structural drawings, assembly manuals and Klipper configuration examples. The compact envelope makes it useful for replacement brackets, small housings and iterative mechanical tests. It also makes assembly order important because access to fasteners becomes limited once the panels and electronics are installed.",
+      "The V0.2r1 release includes printed parts, structural drawings, assembly manuals and Klipper configuration examples. The small build volume suits replacement brackets, small housings and quick mechanical tests. It also makes assembly order matter, because fasteners get hard to reach once the panels and electronics are installed.",
       "Revision details affect actual fit. The r1 skirts and feet gained 2 mm to clear a 34 mm Z motor with the bottom panel fitted. The rear right foot gained a filament runout sensor. Builders working from an older kit should compare these changes against their hardware before printing a replacement set."
     ],
     "features": [
@@ -2894,8 +2894,8 @@
   "prusa3d--prusa-firmware-buddy": {
     "tagline": "Prusa Firmware Buddy contains the 32-bit ARM printer firmware and build presets for the Original Prusa MINI, newer MK-series machines, XL and CORE One.",
     "overview": [
-      "A shared codebase serves printers with very different mechanics and controller arrangements. A compact MINI and a multi-tool XL have different firmware targets even when a feature appears identical on their screens. The build system lets a developer narrow the work to one printer or compile several configurations to check how a shared change affects them.",
-      "The XL introduces another layer of version coordination. Its main controller can distribute firmware to subordinate boards, called puppies in the source. The tool electronics and modular bed therefore have their own binaries and bootloader requirements. Keeping track of those inputs is essential when reproducing a development build."
+      "One codebase serves printers with very different mechanics and controllers. A compact MINI and a multi-tool XL have different firmware targets even when a feature appears identical on their screens. The build system lets you build one printer or several configurations to check how a shared change affects them.",
+      "The XL adds more versions to track. Its main controller can distribute firmware to subordinate boards, called puppies in the source. The tool electronics and modular bed therefore have their own binaries and bootloader requirements. Record those inputs to reproduce a development build."
     ],
     "features": [
       {
@@ -2904,7 +2904,7 @@
       },
       {
         "title": "CMake development",
-        "detail": "The wrapper drives CMake, allowing developers to integrate the project into a compatible editor and select alternative generators or ARM toolchains."
+        "detail": "The wrapper drives CMake, so you can use the project in a compatible editor and pick other generators or ARM toolchains."
       },
       {
         "title": "Peripheral packaging",
@@ -2954,7 +2954,7 @@
       },
       {
         "q": "Can I test an existing peripheral binary instead of rebuilding it?",
-        "a": "The XL build instructions expose DWARF_BINARY_PATH, MODULARBED_BINARY_PATH and HTCONTROLLER_BINARY_PATH for supplying specific images. Record their exact versions alongside the main build. When comparing two mainboard revisions, holding the subordinate firmware constant makes it much easier to attribute a change in docking or bed behavior to the intended variable."
+        "a": "The XL build instructions expose DWARF_BINARY_PATH, MODULARBED_BINARY_PATH and HTCONTROLLER_BINARY_PATH for supplying specific images. Record their exact versions alongside the main build. When comparing two mainboard revisions, keep the subordinate firmware the same so a change in docking or bed behavior can be traced to the mainboard."
       }
     ],
     "links": {
@@ -3377,7 +3377,7 @@
     "tagline": "OrcaSlicer MCP Skills teaches a local coding assistant how to operate a running OrcaSlicer session, from arranging models to inspecting a sliced plate.",
     "overview": [
       "The repository distributes instructions and reference material for Claude Code, Codex and opencode. OrcaSlicer itself supplies the Model Context Protocol server. Installing the skill teaches the assistant how to use the available operations, while a separate connection to the desktop application gives it a real project to inspect and change.",
-      "A practical first task is a controlled comparison. Keep the printer and filament fixed, duplicate a project and ask for two support strategies on the same model. Review the sliced preview, material estimate and access to the supported faces. That exercise tests more of the integration than a simple connection message while preserving a known starting point."
+      "Start with a controlled comparison. Keep the printer and filament fixed, duplicate a project and ask for two support strategies on the same model. Review the sliced preview, material estimate and access to the supported faces. That tests more of the integration than a simple connection message and keeps a known starting point."
     ],
     "features": [
       {
@@ -3394,7 +3394,7 @@
       }
     ],
     "howItWorks": [
-      "The assistant reads the skill and sends structured requests through the configured MCP connection. The running application owns the active plate, geometry, presets and slicing engine. Results can be inspected or exported after the operation. This distinction is important when troubleshooting because an installed plugin, a reachable server and a valid printer configuration are three separate conditions.",
+      "The assistant reads the skill and sends structured requests through the configured MCP connection. The running application owns the active plate, geometry, presets and slicing engine. Results can be inspected or exported after the operation. When troubleshooting, remember that an installed plugin, a reachable server and a valid printer configuration are three separate conditions.",
       "For a repeatable support comparison, save both the starting plate and the resulting project. Record the selected printer, material and process preset names along with any local overrides. Two slices with identical object positions can still differ substantially when one inherits a changed filament preset. Inspect the interface layers and removal access alongside the estimated material savings."
     ],
     "hardwareAndRequirements": {
@@ -3420,7 +3420,7 @@
       "Prepare repeated model placements for a batch plate.",
       "Record a reproducible sequence for a slicer bug report."
     ],
-    "alternatives": "A command-line slicing script works well for fixed inputs and presets. The MCP workflow is useful when a task needs the current interactive scene, application tools or a sequence of visible edits.",
+    "alternatives": "A command-line slicing script works well for fixed inputs and presets. Use the MCP workflow when a task needs the current interactive scene, application tools or a sequence of visible edits.",
     "limitations": [
       "The skill does not install or start the server.",
       "Desktop application availability is required.",

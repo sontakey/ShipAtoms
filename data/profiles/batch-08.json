@@ -2,7 +2,7 @@
   "mendhak--waveshare-epaper-display": {
     "tagline": "Put a shared calendar, forecasts and optional weather alerts on a framed 7.5-inch e-paper dashboard powered by a Raspberry Pi.",
     "overview": [
-      "A glance at the hallway wall can answer two practical questions before you leave home. What is on the calendar, and will you need a raincoat? This dashboard fits both answers on one e-paper panel.",
+      "This dashboard puts your calendar and the weather forecast on one e-paper panel. A glance at the hallway wall tells you what is on today and whether you need a raincoat.",
       "The author suggests a Pi Zero WH behind a picture frame. Its fitted header saves a soldering step, and the frame leaves the front clear of controls. Check the visible opening against the panel before committing to a mount."
     ],
     "features": [
@@ -16,7 +16,7 @@
       },
       {
         "title": "Shared spaces",
-        "detail": "A privacy mode and configurable layout give you a way to limit what a visitor sees. Check the result with a sample appointment before adding personal events."
+        "detail": "A privacy mode and configurable layout let you limit what a visitor sees. Check the result with a sample appointment before adding personal events."
       }
     ],
     "howItWorks": [
@@ -261,7 +261,7 @@
   "loiccoyle--tinyticker": {
     "tagline": "Turn a Raspberry Pi Zero WH and Waveshare e-paper HAT into a desk chart with a local browser interface for selecting the instrument.",
     "overview": [
-      "A chart that stays in sight can be more useful than another browser tab. Tinyticker pairs a Pi Zero WH with an e-paper HAT and puts the settings in a local web app.",
+      "Tinyticker draws a price chart on an e-paper HAT fitted to a Pi Zero WH. The settings live in a local web app, so the chart stays in sight without another browser tab.",
       "You can change the instrument from a phone or computer on the same network. The display only needs to show the chart, which leaves more space for the plotted history on a small panel."
     ],
     "features": [
@@ -456,7 +456,7 @@
     "tagline": "Display the time as a QR code on an Arduino UNO and Seeed touchscreen by reusing the previous frame and redrawing only changed pixels.",
     "overview": [
       "The display on this UNO clock is meant for a camera. Instead of drawing a row of digits, the sketch encodes the current time in a QR symbol and paints it on a Seeed touchscreen.",
-      "The interesting constraint is the interval between ticks. Generating a new code and repainting a whole screen took too long for seconds, so the author reduced the work in both stages."
+      "Each tick leaves little time. Generating a new code and repainting the whole screen took too long for seconds, so the author cut the work in both stages."
     ],
     "features": [
       {

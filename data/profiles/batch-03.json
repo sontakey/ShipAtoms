@@ -316,7 +316,7 @@
     }
   },
   "7h30th3r0n3--evil-m5project": {
-    "tagline": "Evil-M5Project brings a security lab interface to several ESP32 handhelds. Its board support is useful for comparing keyboards, touchscreens and peripheral layouts in an isolated teaching environment.",
+    "tagline": "Evil-M5Project brings a security lab interface to several ESP32 handhelds. Its board support lets you compare keyboards, touchscreens and peripheral layouts in an isolated teaching environment.",
     "overview": [
       "The original Cardputer form factor puts a keyboard and display in one enclosure. A StickC has far fewer controls, while a Core2 uses a larger touch surface. Supporting these devices in one project raises a practical interface question. How much of a complicated menu can a student navigate and understand using only the controls on the device?",
       "The repository separates board definitions, removable storage assets, optional peripherals and firmware releases. That makes it possible to evaluate the physical design without operating the project’s active security modules. For a classroom review, work from the board inventory and interface illustrations, identify which features require additional hardware and document what students should be able to see on each screen."
@@ -324,7 +324,7 @@
     "features": [
       {
         "title": "Several control surfaces",
-        "detail": "The project describes an onboard interface, a browser interface and a USB serial console. These provide useful examples of how the same handheld can accommodate different input and display constraints."
+        "detail": "The project describes an onboard interface, a browser interface and a USB serial console. They show how one handheld can work within different input and display limits."
       },
       {
         "title": "Board-specific peripherals",
@@ -360,7 +360,7 @@
       "Prepare an equipment checklist for a supervised hardware security course.",
       "Review which interfaces and removable media need access controls on shared lab equipment."
     ],
-    "alternatives": "M5Cardputer’s basic library offers keyboard and screen examples for writing a general handheld application. It is a simpler starting point when the learning goal is button handling, display updates or board identification.",
+    "alternatives": "M5Cardputer’s basic library has keyboard and screen examples for writing a general handheld application. It is a simpler starting point when the learning goal is button handling, display updates or board identification.",
     "limitations": [
       "The project includes active functions that can affect nearby systems and demand explicit authorization.",
       "Physical controls and available peripherals vary considerably across supported devices."
@@ -383,7 +383,7 @@
     "tagline": "FluidNC runs CNC machines on ESP32 controllers and keeps the machine definition in an editable YAML file. A motor or spindle change can often be handled without rebuilding firmware.",
     "overview": [
       "A router conversion usually involves two separate problems. The controller has to interpret the toolpath, and it has to know exactly which physical outputs move an axis or start a spindle. FluidNC keeps much of the familiar Grbl job-sending workflow while moving the machine description into a file the operator can inspect, copy and replace.",
-      "That distinction becomes valuable when a machine carries more than one tool. A laser and a spindle may share the motion system but require very different controls. FluidNC represents motors, stepper drivers and spindles as separate hardware objects. The configuration can describe those relationships explicitly, giving the builder a useful record of the finished wiring."
+      "This matters when a machine carries more than one tool. A laser and a spindle may share the motion system but need very different controls. FluidNC represents motors, stepper drivers and spindles as separate hardware objects. The configuration describes those relationships explicitly, so it doubles as a record of the finished wiring."
     ],
     "features": [
       {
@@ -423,7 +423,7 @@
       "Document two tool types on a shared motion platform.",
       "Maintain a known working configuration while testing a replacement driver board."
     ],
-    "alternatives": "Grbl_ESP32 is the predecessor. FluidNC’s main advantage for a machine that changes frequently is the ability to revise the machine description independently of a firmware build.",
+    "alternatives": "Grbl_ESP32 is the predecessor. For a machine that changes often, FluidNC lets you revise the machine description without a firmware build.",
     "limitations": [
       "Compatibility with everyday Grbl streaming does not guarantee that all settings editors behave identically.",
       "Selecting the wrong stored file can assign outputs to unintended functions."
@@ -446,7 +446,7 @@
     "tagline": "OpenDTU replaces the Hoymiles solar telemetry gateway with an ESP32 and a compatible radio, giving owners local access to microinverter readings.",
     "overview": [
       "The most important choice comes before assembling the gateway. Read the exact model from the inverter paperwork and match it to the supported inverter overview. Different Hoymiles families use different radio links. A working ESP32 web page confirms that the computer side of the gateway is alive, but says very little about whether the radio can communicate with the array.",
-      "A local gateway is particularly useful when comparing panels across a roof. A homeowner can follow a morning shadow across individual inputs or check whether an apparent production drop affects the entire array. Preserve the association between serial numbers and physical locations during installation. That simple record makes later power readings considerably easier to interpret."
+      "A local gateway lets you compare panels across a roof. You can follow a morning shadow across individual inputs or check whether a production drop affects the whole array. During installation, record which serial number sits at which physical location. That makes later power readings much easier to interpret."
     ],
     "features": [
       {
@@ -824,7 +824,7 @@
     "tagline": "sanoTTS generates speech on small processors, including a measured real-time ESP32-S3 implementation. Its browser player lets builders compare voices before designing an audio circuit.",
     "overview": [
       "An appliance that reads a changing temperature or announces the next stop quickly outgrows a collection of prerecorded phrases. A local synthesizer can speak combinations that were never recorded as complete sentences. The practical question on a microcontroller is whether it can produce samples quickly enough to keep the speaker fed while the rest of the application continues running.",
-      "The project publishes unusually useful comparisons here. The optimized ESP32-S3 path reports a real-time factor of 0.383, meaning about 383 milliseconds of computation for a second of speech under the measured conditions. Scalar C on the same board reports 1.58. That difference is large enough to determine whether an application can speak continuously or must prepare audio in advance."
+      "The project publishes timing comparisons. The optimized ESP32-S3 path reports a real-time factor of 0.383: about 383 milliseconds of computation per second of speech under the measured conditions. Scalar C on the same board reports 1.58. That gap decides whether an application can speak continuously or must prepare audio in advance."
     ],
     "features": [
       {
@@ -833,7 +833,7 @@
       },
       {
         "title": "Browser audition",
-        "detail": "WebAssembly and JavaScript provide a way to listen before wiring an amplifier. Test representative names, abbreviations and numbers rather than judging a voice on one sentence."
+        "detail": "The WebAssembly and JavaScript player lets you listen before wiring an amplifier. Test representative names, abbreviations and numbers rather than judging a voice on one sentence."
       }
     ],
     "howItWorks": [
@@ -887,8 +887,8 @@
   "syssi--esphome-jk-bms": {
     "tagline": "This ESPHome component reads Jikong battery management systems over Bluetooth Low Energy or a TTL serial connection and exposes pack and individual cell measurements.",
     "overview": [
-      "A battery pack can show a plausible total voltage while one cell group approaches its limit earlier than the others. Bringing individual readings into Home Assistant lets an owner compare the highest and lowest cells during charge, watch temperatures and look back at the point where a protection event occurred. Keep the original battery management system responsible for protection.",
-      "The project’s compatibility list is especially valuable because the labels JK02_24S and JK02_32S are easy to misread. They identify the layout of a Bluetooth data frame. Even a unit serving a much smaller pack may need the 32S format. Find a report matching the model and hardware revision before choosing a decoder."
+      "A battery pack can show a plausible total voltage while one cell group approaches its limit earlier than the others. With cell readings in Home Assistant you can compare the highest and lowest cells during charge, watch temperatures and look back at the point where a protection event occurred. Keep the original battery management system responsible for protection.",
+      "Check the project’s compatibility list, because the labels JK02_24S and JK02_32S are easy to misread. They identify the layout of a Bluetooth data frame. Even a unit serving a much smaller pack may need the 32S format. Find a report matching the model and hardware revision before choosing a decoder."
     ],
     "features": [
       {
@@ -897,7 +897,7 @@
       },
       {
         "title": "Diagnostic configurations",
-        "detail": "Debug and simulated examples let a builder investigate decoding and dashboard behavior separately. Compare real values with the manufacturer’s display before relying on a graph."
+        "detail": "Debug and simulated examples let you test decoding and dashboard behavior separately. Compare real values with the manufacturer’s display before relying on a graph."
       }
     ],
     "howItWorks": [
@@ -1057,7 +1057,7 @@
       "Observe a headless operating system installation from another room.",
       "Save a short-lived startup error to removable storage."
     ],
-    "alternatives": "PiKVM offers a Raspberry Pi-based approach to external console access. ESP-KVM targets dedicated ESP32-P4 hardware. Ordinary remote desktop remains convenient for daily work once the operating system is running.",
+    "alternatives": "PiKVM does the same job on a Raspberry Pi. ESP-KVM targets dedicated ESP32-P4 hardware. Ordinary remote desktop remains convenient for daily work once the operating system is running.",
     "limitations": [
       "Remote power switching needs an optocoupler or relay and appropriate wiring.",
       "Clipboard and graceful shutdown features depend on target-side software."
@@ -1079,7 +1079,7 @@
   "eried--flipperzero-mayhem": {
     "tagline": "Mayhem adds an ESP32-CAM and expansion hardware to a Flipper Zero. Its camera modes range from a 128 by 64 handheld preview to two-megapixel JPEG capture.",
     "overview": [
-      "A small monochrome display sets a severe limit on what a photographer can see while framing a shot. Mayhem makes that limitation part of the experiment. A low-resolution mode produces a deliberately coarse bitmap for the handheld, while a separate capture path preserves far more detail. Comparing both images of the same printed target reveals which edges survive the reduction.",
+      "A small monochrome display limits what you can see while framing a shot. Mayhem works with that limit. A low-resolution mode produces a coarse bitmap for the handheld, while a separate capture path keeps far more detail. Compare both images of the same printed target to see which edges survive the reduction.",
       "The repository includes PCB material, mechanical parts and Flipper companion applications alongside code for the module. That division matters when buying a used board or assembling one from parts. The connector may fit while the expected application, camera ribbon or optional sensor is missing. Check the board revision and the first-steps guide together before ordering components."
     ],
     "features": [
@@ -1207,17 +1207,17 @@
   "adolanium--hermes-gadget-sdk": {
     "tagline": "Hermes Gadget turns a button, microphone and speaker into a push-to-talk interface for a personal Hermes Agent. A desktop simulator runs the same device core before any hardware is connected.",
     "overview": [
-      "A desk assistant usually needs very little interaction to ask a question, but it needs good feedback while the answer is pending. The gadget gives a physical beginning to the exchange and a face that can indicate what is happening. A short request and a long-running tool call are useful contrasting tests when deciding how the display should behave.",
+      "A desk assistant usually needs very little interaction to ask a question, but it needs good feedback while the answer is pending. A button starts the exchange, and a face shows what is happening. Try both a short request and a long-running tool call when deciding how the display should behave.",
       "The agent stays on the gateway side with its configured memory, skills and tools. This makes the gadget a client for an existing setup. Someone interested in industrial design can work on faces and input timing in the simulator while another person checks whether the gateway actually returns the expected spoken result."
     ],
     "features": [
       {
         "title": "Shared simulator",
-        "detail": "A portable C++17 core drives both firmware and desktop simulation. The included round 466 by 466 profile provides a concrete way to see where captions or facial details approach the circular boundary."
+        "detail": "A portable C++17 core drives both firmware and desktop simulation. The included round 466 by 466 profile shows where captions or facial details approach the circular edge."
       },
       {
         "title": "Several deployment routes",
-        "detail": "A browser installer handles supported embedded boards. The Linux guide gives a separate route for experimenting with a larger host and its available peripherals."
+        "detail": "A browser installer handles supported embedded boards. A separate Linux guide covers trying a larger host and its peripherals."
       }
     ],
     "howItWorks": [
@@ -1252,7 +1252,7 @@
     "alternatives": "An ESPHome voice satellite fits a Home Assistant-centered installation. Hermes Gadget specifically connects to a Hermes Agent and exposes a shared simulator for developers changing the device experience.",
     "limitations": [
       "The gateway must be reachable for agent responses.",
-      "Access to personal tools and memory deserves careful review before putting a microphone in a shared room."
+      "Review access to personal tools and memory before putting a microphone in a shared room."
     ],
     "faqs": [
       {
@@ -1334,7 +1334,7 @@
   "bitluni--esp32lib": {
     "tagline": "Bitluni’s ESP32Lib generates VGA video from an ESP32 and adds drawing, sprite, 3D, audio and controller support to Arduino sketches.",
     "overview": [
-      "A VGA monitor expects continuous horizontal and vertical timing, even when the picture is perfectly still. This changes the design of a graphics sketch. The processor must keep the outgoing picture supplied while application code updates shapes, reads controls or handles a network connection. ESP32Lib offers several drivers that trade memory for the amount of work required during output.",
+      "A VGA monitor expects continuous horizontal and vertical timing, even when the picture is perfectly still. The processor must keep feeding the outgoing picture while application code updates shapes, reads controls or handles a network connection. ESP32Lib has several drivers that trade memory against the work needed during output.",
       "The easiest first picture uses a small color palette. Moving to 14-bit output adds resistor networks that convert several digital levels into each analog color signal. A correct test pattern in the simpler mode establishes that the monitor accepts the timing and that the sync wires are connected before the extra color circuitry enters the picture."
     ],
     "features": [
@@ -1375,7 +1375,7 @@
       "Demonstrate digital-to-analog conversion with a resistor color ladder.",
       "Compare the memory and timing costs of rendering a rotating mesh under different drivers."
     ],
-    "alternatives": "A SPI TFT library such as TFT_eSPI targets a panel with its own display controller. ESP32Lib is suited to driving an external analog monitor where synchronization, frame buffers and color circuitry are part of the experiment.",
+    "alternatives": "A SPI TFT library such as TFT_eSPI targets a panel with its own display controller. Use ESP32Lib to drive an external analog monitor when synchronization, frame buffers and color circuitry are part of the experiment.",
     "limitations": [
       "The README targets ESP32 specifically. Similar names in the wider ESP family do not guarantee matching peripheral behavior.",
       "Wireless activity can interfere with interrupt-fed video."
@@ -1463,7 +1463,7 @@
     "tagline": "Cornelius turns a screen or two-way mirror into a French-speaking household assistant. It recognizes enrolled users, listens for its name and shows visual cards alongside spoken answers.",
     "overview": [
       "The mirror is optional, which makes a normal monitor the best place to begin. Check whether someone standing at a realistic distance can read the next bus departure, hear a reply and understand when a conversation has opened. Once those interactions work, a reflective panel can be added without guessing whether an unreadable card is a software or lighting problem.",
-      "The project makes a useful privacy distinction for a shared room. By default, camera analysis, face processing and wake-word listening stay on the Cornelius server. An open conversation uses OpenAI. Additional vision or image generation choices can change where images go, so review those settings with everyone using the room before enrolling faces or enabling cameras."
+      "In a shared room, know where each kind of data goes. By default, camera analysis, face processing and wake-word listening stay on the Cornelius server. An open conversation uses OpenAI. Additional vision or image generation choices can change where images go, so review those settings with everyone using the room before enrolling faces or enabling cameras."
     ],
     "features": [
       {
@@ -1590,8 +1590,8 @@
   "m5stack--m5cardputer": {
     "tagline": "M5Cardputer is M5Stack’s C++ library for the Cardputer and Cardputer-ADV. It combines the shared M5 device services with keyboard state updates and small, runnable examples.",
     "overview": [
-      "A handheld with a full keyboard raises questions that a single push button rarely does. A key can remain down across many screen refreshes, a modifier can change the next character and several keys can be held together. The example collection separates single presses, multiple presses and text entry so a developer can choose the behavior that matches the application.",
-      "The rest of the device is accessible through the familiar M5Stack environment. A project can begin with text echo on the display, add a small file on the SD card and later add microphone recording. Testing each example by itself establishes what the board can do before a long recording or screen redraw starts competing with keyboard polling."
+      "A handheld with a full keyboard raises questions that a single push button rarely does. A key can remain down across many screen refreshes, a modifier can change the next character and several keys can be held together. The example collection separates single presses, multiple presses and text entry so you can pick the behavior your application needs.",
+      "The rest of the device uses the familiar M5Stack environment. A project can begin with text echo on the display, add a small file on the SD card and later add microphone recording. Test each example alone first, before a long recording or screen redraw competes with keyboard polling."
     ],
     "features": [
       {
@@ -1759,7 +1759,7 @@
       "Capture short clips of a moving mechanical prototype.",
       "Make a standalone touch-operated field camera with a circular preview."
     ],
-    "alternatives": "An ESP32-CAM board offers another compact still-image and web-camera platform. This repository is especially useful when the XIAO expansion connector, round screen and local card workflow are part of the design.",
+    "alternatives": "An ESP32-CAM board offers another compact still-image and web-camera platform. Use this repository when the XIAO expansion connector, round screen and local card workflow are part of the design.",
     "limitations": [
       "The AVI example is a simple sequence of compressed frames with limited recording quality.",
       "The documented face recognition example requires CIF resolution or lower."
@@ -2165,19 +2165,19 @@
     }
   },
   "hiktron--hizmos": {
-    "tagline": "HIZMOS is a beta ESP32-S3 handheld design with an I2C OLED, removable storage and several peripheral buses. Its wiring map makes an instructive study in fitting many modules onto one controller.",
+    "tagline": "HIZMOS is a beta ESP32-S3 handheld design with an I2C OLED, removable storage and several peripheral buses. Its wiring map shows how to fit many modules onto one controller.",
     "overview": [
-      "The project grew out of the cost and availability of commercial handheld electronics tools. Its parts list favors separate modules that a student can identify and replace. That approach helps with teaching because the display, card reader and input hardware can each be checked independently before the complete instrument is assembled.",
-      "The main engineering challenge is pin allocation. Two modules can share a serial clock and data lines when their selection signals are distinct, while another module may use a separate bus altogether. Transcribing the published tree into a connector table is a worthwhile first exercise. Mark every shared wire and compare the result with the exact development board in hand."
+      "The project grew out of the cost and availability of commercial handheld electronics tools. Its parts list favors separate modules that a student can identify and replace, so the display, card reader and input hardware can each be checked before the complete instrument is assembled.",
+      "The main engineering challenge is pin allocation. Two modules can share a serial clock and data lines when their selection signals are distinct, while another module may use a separate bus altogether. Start by copying the published tree into a connector table. Mark every shared wire and compare the result with the exact development board in hand."
     ],
     "features": [
       {
         "title": "Small-screen tools",
-        "detail": "The firmware inventory includes a calculator, timer, flashlight and educational material. These provide benign tests of navigation, text legibility and button handling on the 128 by 64 display."
+        "detail": "The firmware inventory includes a calculator, timer, flashlight and educational material. They are safe tests of navigation, text legibility and button handling on the 128 by 64 display."
       },
       {
         "title": "Storage and status views",
-        "detail": "The settings list includes SD card information, usage and connected-device checks. These are useful milestones before designing a permanent enclosure around a prototype."
+        "detail": "The settings list includes SD card information, usage and connected-device checks. Check them before designing a permanent enclosure around a prototype."
       }
     ],
     "howItWorks": [
@@ -2209,7 +2209,7 @@
       "Lay out a compact handheld case around actual plug and cable dimensions.",
       "Practice identifying a loose storage connector through independent peripheral checks."
     ],
-    "alternatives": "A Flipper Zero is a finished handheld with an established hardware layout. HIZMOS is more appropriate for a student interested in module selection, wiring and the compromises of an evolving prototype.",
+    "alternatives": "A Flipper Zero is a finished handheld with an established hardware layout. HIZMOS suits a student who wants to learn module selection, wiring and the compromises of an evolving prototype.",
     "limitations": [
       "Beta 1.3 is explicitly under development.",
       "Some radio functions can interfere with surrounding equipment. Limit evaluation to authorized, controlled uses."
@@ -2232,7 +2232,7 @@
     "tagline": "Go-Play collects separate emulator ports for the original ESP32-based ODROID-GO. Its source shows how a handheld divides flash, display time and audio work between an emulator and the board.",
     "overview": [
       "The top-level directory is the first important clue to building this project. There are separate gnuboy-go, nesemu-go and smsplusgx-go applications alongside odroid-go-common. Choose the emulator family first and inspect that directory’s build files. The repository root has no general getting-started guide or single universal application target.",
-      "A useful way to study the port is to trace one piece of data from flash to display. The gnuboy application includes distinct components for loading, CPU and memory behavior, the LCD frame buffer and sound. The surrounding ESP32 code supplies storage, scheduling and peripheral access. A small legally distributable diagnostic program gives a controlled way to exercise those paths."
+      "To study the port, trace one piece of data from flash to display. The gnuboy application includes distinct components for loading, CPU and memory behavior, the LCD frame buffer and sound. The surrounding ESP32 code supplies storage, scheduling and peripheral access. A small legally distributable diagnostic program gives a controlled way to exercise those paths."
     ],
     "features": [
       {
@@ -2241,7 +2241,7 @@
       },
       {
         "title": "Explicit flash layout",
-        "detail": "The gnuboy partition file reserves a factory application, a SPIFFS area and a separate 4 MiB data region. This is valuable information when diagnosing why an application starts but finds no usable input."
+        "detail": "The gnuboy partition file reserves a factory application, a SPIFFS area and a separate 4 MiB data region. Check it when an application starts but finds no usable input."
       }
     ],
     "howItWorks": [
@@ -2272,7 +2272,7 @@
       "Compare how three emulator projects structure their ESP-IDF components.",
       "Validate a repaired handheld with a self-authored input and screen diagnostic."
     ],
-    "alternatives": "Desktop RetroArch offers a convenient environment for testing software across emulator cores. Go-Play is valuable when the subject of the experiment is the original handheld’s flash organization and peripheral integration.",
+    "alternatives": "Desktop RetroArch offers a convenient environment for testing software across emulator cores. Use Go-Play when you want to study the original handheld’s flash organization and peripheral integration.",
     "limitations": [
       "The checkout lacks a root README and assumes familiarity with older ESP-IDF tooling.",
       "The gnuboy helper hard-codes /dev/ttyUSB0 and a particular flash offset."
@@ -2400,7 +2400,7 @@
       "Revise an instrument case after a PCB connector moves.",
       "Make a serviceable controller enclosure with a removable lid and threaded inserts."
     ],
-    "alternatives": "FreeCAD offers interactive sketches and assemblies for sculpted parts. YAPP is particularly efficient for rectangular electronics cases where most design changes can be expressed as dimensions and lists of cutouts.",
+    "alternatives": "FreeCAD offers interactive sketches and assemblies for sculpted parts. YAPP is faster for rectangular electronics cases where most changes are dimensions and lists of cutouts.",
     "limitations": [
       "Printed clearance depends on material and printer calibration.",
       "The generator cannot infer cable bend radius or underside component height from a board outline."
@@ -2423,7 +2423,7 @@
     "tagline": "Gridfinity Extended generates bins, baseplates and specialty organizers in OpenSCAD. It lets builders keep a common drawer grid while changing compartments, labels and retention features.",
     "overview": [
       "A drawer of small fasteners rarely divides neatly into identical cups. Long screws want an uninterrupted pocket, washers benefit from shallow compartments and a frequently replaced part needs an obvious label. The project recreates the Gridfinity system as editable scripts so those different interiors can share a compatible base geometry.",
-      "Start with the drawer and the items, then choose the generator. A baseplate establishes the available positions and how the array stays put. The basic cup script controls the container, and a separate removable-wall design is useful when an inventory changes regularly. Keeping those choices separate makes a later rearrangement much less expensive than reprinting a complete tray."
+      "Start with the drawer and the items, then choose the generator. A baseplate establishes the available positions and how the array stays put. The basic cup script controls the container, and a separate removable-wall design is useful when an inventory changes regularly. Because they stay separate, a later rearrangement costs far less than reprinting a whole tray."
     ],
     "features": [
       {
@@ -2432,7 +2432,7 @@
       },
       {
         "title": "Saved local configurations",
-        "detail": "The local OpenSCAD workflow lets a builder retain a set of Customizer values. The repository also includes JSON presets, demonstrations and rendered examples for comparing available features."
+        "detail": "In local OpenSCAD you can save a set of Customizer values. The repository also includes JSON presets, demonstrations and rendered examples for comparing available features."
       }
     ],
     "howItWorks": [
@@ -2464,7 +2464,7 @@
       "Build removable compartments for changing electronics inventory.",
       "Fit a weighted base under frequently handled bench tools."
     ],
-    "alternatives": "Fixed Gridfinity STL collections are quick for a standard bin. Gridfinity Extended is useful when a drawer needs several related sizes and the ability to regenerate a part from saved parameters.",
+    "alternatives": "Fixed Gridfinity STL collections are quick for a standard bin. Use Gridfinity Extended when a drawer needs several related sizes and parts you can regenerate from saved parameters.",
     "limitations": [
       "The scripts rely on features that may be absent in an older stable OpenSCAD release.",
       "Magnet pockets and stacking interfaces still require a physical tolerance check."
@@ -2476,7 +2476,7 @@
       },
       {
         "q": "Can I change compartments without replacing the baseplate?",
-        "a": "Yes, if the replacement bin keeps a compatible footprint. The removable-wall script is worth considering for frequent changes to the same bin."
+        "a": "Yes, if the replacement bin keeps a compatible footprint. Consider the removable-wall script if you often change the same bin."
       }
     ],
     "links": {
@@ -2551,7 +2551,7 @@
     "tagline": "build123d describes mechanical parts in Python using the Open Cascade geometry kernel. It keeps curves, faces and solids available for further operations before exporting a manufacturing file.",
     "overview": [
       "A family of motor brackets makes a good case for code-based CAD. The hole spacing changes with the motor, the plate thickness follows the available stock and the mounting slots need to stay centered as the dimensions change. A Python function can express those relationships once and generate each variant from a short table of measurements.",
-      "The project offers two modeling styles over the same geometry. Algebra Mode makes intermediate objects explicit, which is useful when one shape is reused in several places. Builder Mode groups operations in a context that collects the evolving sketch or part. Compare the same example in both styles before deciding how to organize a larger design."
+      "build123d has two modeling styles over the same geometry. Algebra Mode makes intermediate objects explicit, which is useful when one shape is reused in several places. Builder Mode groups operations in a context that collects the evolving sketch or part. Compare the same example in both styles before deciding how to organize a larger design."
     ],
     "features": [
       {
@@ -2592,7 +2592,7 @@
       "Design a laser-cut profile and a matching printed spacer from shared measurements.",
       "Build a fixture around an imported STEP component."
     ],
-    "alternatives": "CadQuery shares Open Cascade ancestry and offers a different modeling interface. OpenSCAD is familiar for constructive solid geometry. build123d is particularly useful when Python control flow and direct access to faces and edges matter.",
+    "alternatives": "CadQuery shares Open Cascade ancestry and offers a different modeling interface. OpenSCAD is familiar for constructive solid geometry. Pick build123d when you need Python control flow and direct access to faces and edges.",
     "limitations": [
       "A parameter change can alter topology and invalidate a previous selection.",
       "A valid solid still needs process-specific checks for tool clearance, wall thickness and tolerances."
@@ -2678,7 +2678,7 @@
   "rat-os--ratos": {
     "tagline": "RatOS packages Klipper, Moonraker and Mainsail into a Raspberry Pi image for 3D printers. Generated configuration and a separate personal file help keep machine setup understandable as hardware changes.",
     "overview": [
-      "A new printer needs several software layers before its first move. The host has to communicate with the motion controller, the web interface needs a service to talk to and the configuration has to describe the actual motors, sensors and build volume. RatOS brings those pieces together and provides a starting configuration for supported combinations.",
+      "A new printer needs several software layers before its first move. The host has to talk to the motion controller, the web interface needs a service behind it and the configuration has to describe the actual motors, sensors and build volume. RatOS bundles those pieces and gives you a starting configuration for supported combinations.",
       "The important file after initial setup is printer.cfg. The official configuration guide places an include for RatOS.cfg near the top and leaves room for personal settings. Reading that boundary before editing saves time later. A builder can keep a short record of the changes that distinguish this particular printer from the generated starting point."
     ],
     "features": [
@@ -2720,7 +2720,7 @@
       "Document custom filament detection without losing the generated base setup.",
       "Develop and test a repeatable host image for several similar workshop machines."
     ],
-    "alternatives": "KIAUH supports assembling a Klipper environment from selected services. MainsailOS provides another prepared host image. RatOS is especially useful when its machine configuration and calibration guides match the printer being built.",
+    "alternatives": "KIAUH supports assembling a Klipper environment from selected services. MainsailOS provides another prepared host image. RatOS fits best when its machine configuration and calibration guides match the printer you are building.",
     "limitations": [
       "A preconfigured host cannot confirm the physical wiring or driver orientation.",
       "Optional features can require additional sensors and machine-specific calibration."
@@ -2742,7 +2742,7 @@
   "prusa3d--prusa-link": {
     "tagline": "PrusaLink connects older 8-bit Original Prusa printers to a local web interface and optionally to Prusa Connect. A Raspberry Pi or USB-connected Linux computer supplies the network services.",
     "overview": [
-      "An MK3S+ can remain mechanically useful long after a workshop moves to network print submission. PrusaLink adds file management and job control while keeping the printer’s existing firmware and front panel. The local interface is particularly useful on a workshop network where an operator wants to send a sliced file from a desktop and check progress from another device.",
+      "An MK3S+ can remain mechanically useful long after a workshop moves to network print submission. PrusaLink adds file management and job control while keeping the printer’s existing firmware and front panel. On a workshop network, you can send a sliced file from a desktop and check progress from another device.",
       "Multi-material installations need an extra compatibility check. The printer firmware accepts a specific matching MMU firmware version. If the printer rejects that pairing, it can keep the accessory disabled and appear to PrusaLink as a normal single-material machine. Investigate the printer display before spending time adjusting network discovery."
     ],
     "features": [
@@ -2870,7 +2870,7 @@
     "tagline": "Fluidd gives Klipper printers a browser dashboard for jobs, temperatures, files and machine controls. One installation can present several printers and adapt its layout to a phone, tablet or desktop.",
     "overview": [
       "A screen beside a printer serves a different purpose from a laptop used for commissioning. At the machine, the operator may want a large status panel and immediate access to pause controls. At a desk, temperature history, a camera and the configuration editor may deserve more space. Fluidd lets the operator move panels to suit those tasks.",
-      "A second useful distinction is between the browser interface and the printer connection. Fluidd can load successfully while the selected printer remains unavailable. The page, Moonraker service and Klipper controller each have their own configuration. Checking them in that order helps avoid reinstalling the dashboard to fix a disconnected controller."
+      "The browser interface and the printer connection are separate. Fluidd can load while the selected printer stays unavailable. The page, Moonraker service and Klipper controller each have their own configuration. Check them in that order so you don't reinstall the dashboard to fix a disconnected controller."
     ],
     "features": [
       {
@@ -3102,7 +3102,7 @@
       "Split an oversized housing to fit a smaller print area.",
       "Generate reproducible jobs from a collection of models through the command-line interface."
     ],
-    "alternatives": "OrcaSlicer is another strong option for filament workflows. PrusaSlicer is especially convenient when the same workshop needs supported FDM and masked resin preparation or uses Prusa Connect.",
+    "alternatives": "OrcaSlicer is another option for filament workflows. PrusaSlicer suits a workshop that prepares both supported FDM and masked resin jobs or uses Prusa Connect.",
     "limitations": [
       "A printer profile cannot compensate for incorrect physical calibration.",
       "An exported machine job is less useful for later edits than the saved slicer project."
@@ -3122,15 +3122,15 @@
     }
   },
   "snapmaker--orcaslicer": {
-    "tagline": "Snapmaker Orca adapts OrcaSlicer’s filament printing workflow to Snapmaker hardware. Its resources distinguish printer variants, tool configurations and upgrade kits that can otherwise look almost identical.",
+    "tagline": "Snapmaker Orca is OrcaSlicer’s filament slicer adapted to Snapmaker hardware. Its presets tell apart printer variants, tool configurations and upgrade kits that can look almost identical.",
     "overview": [
-      "The most important choice when opening a project is the machine preset. The repository includes distinct A250 resources for standard, dual and kit combinations. A printer may have kept its original frame while gaining a new toolhead or mechanical upgrade. Check what is physically installed today before carrying forward a profile saved when the machine was new.",
-      "A good migration test is a small object with a straight wall, a hole and a short overhang. Slice it with the known working setup and the proposed new profile. Compare orientation, extrusion paths, cooling and estimated time. Large differences deserve investigation before a long multicolor print, especially if the imported project brings settings from a different Orca derivative."
+      "Start with the machine preset. The repository includes distinct A250 resources for standard, dual and kit combinations. A printer may have kept its original frame while gaining a new toolhead or mechanical upgrade. Check what is installed today before reusing a profile saved when the machine was new.",
+      "A good migration test is a small object with a straight wall, a hole and a short overhang. Slice it with the known working setup and the proposed new profile. Compare orientation, extrusion paths, cooling and estimated time. Look into large differences before a long multicolor print, especially if the imported project brings settings from a different Orca derivative."
     ],
     "features": [
       {
         "title": "Machine-specific resources",
-        "detail": "The Snapmaker profile tree includes bed models, textures and variant covers. These give the operator visual cues for checking that a project belongs to the intended machine family."
+        "detail": "The Snapmaker profile tree includes bed models, textures and variant covers. They help you confirm that a project belongs to the intended machine family."
       },
       {
         "title": "Process controls",
@@ -3165,7 +3165,7 @@
       "Compare layer strategies on a curved enclosure without changing the original CAD.",
       "Check the placement of several parts against a specific Snapmaker bed."
     ],
-    "alternatives": "Upstream OrcaSlicer offers a broader community workflow. Snapmaker Orca is worth evaluating when matching the vendor’s machine resources matters. Snapmaker Luban also addresses other fabrication operations in the Snapmaker ecosystem.",
+    "alternatives": "Upstream OrcaSlicer has a larger community. Pick Snapmaker Orca when you want the vendor’s own machine resources. Snapmaker Luban covers the other fabrication work in the Snapmaker ecosystem.",
     "limitations": [
       "Shared ancestry does not ensure identical presets across slicer versions.",
       "Settings exposed in the source can depend on machine support and the installed release."
@@ -3380,7 +3380,7 @@
   "seeed-studio--kicad-mcp-server": {
     "tagline": "Seeed Studio’s KiCad MCP Server lets an AI assistant trace schematic connections, inspect routed boards and invoke KiCad’s rule checks. Its deepest PCB analysis depends on the Python environment used to start it.",
     "overview": [
-      "A firmware developer trying to identify a sensor interrupt needs more than a component list. The useful answer connects a particular sensor pin to a named net, follows that net through any hierarchical sheets and identifies the receiving microcontroller pin. The server provides schematic and netlist tools for building that chain of evidence before assigning a GPIO in firmware.",
+      "A firmware developer trying to identify a sensor interrupt needs more than a component list. The answer connects a particular sensor pin to a named net, follows that net through any hierarchical sheets and finds the receiving microcontroller pin. The server’s schematic and netlist tools build that chain of evidence before you assign a GPIO in firmware.",
       "The PCB adds a second set of questions. A connection may exist in the schematic but still need review for its route, via count or physical footprint. The project uses KiCad’s pcbnew interface for detailed board information and the standalone command-line program for electrical and design rule checks. Those capabilities have different installation requirements."
     ],
     "features": [
@@ -3390,7 +3390,7 @@
       },
       {
         "title": "Headless checks",
-        "detail": "The server can call kicad-cli for schematic electrical rule checks and PCB design rule checks. Reports can be reviewed alongside a design revision without navigating the desktop menus."
+        "detail": "The server can call kicad-cli for schematic electrical rule checks and PCB design rule checks. You can review the reports against a design revision without opening the desktop menus."
       }
     ],
     "howItWorks": [
@@ -3422,7 +3422,7 @@
       "Compare routed lengths and via counts after a PCB revision.",
       "Prepare a reviewed GPIO table for firmware bring-up."
     ],
-    "alternatives": "KiCad’s own editors and command-line tools remain the basis for visual review and rule checking. This server adds conversational access across those sources, particularly useful when firmware and board design work overlap.",
+    "alternatives": "KiCad’s own editors and command-line tools remain the basis for visual review and rule checking. This server lets you ask questions across those sources, which helps when firmware and board design work overlap.",
     "limitations": [
       "System Python without pcbnew provides limited PCB analysis.",
       "Generated code and routing observations require engineering review against the actual part datasheets."
@@ -3444,8 +3444,8 @@
   "groundplane-studio--fusion-electronics-mcp": {
     "tagline": "Fusion Electronics MCP connects an AI client to an open Autodesk Fusion Electronics design. It checks edits by reading the design back and keeps individual operations reversible in Fusion.",
     "overview": [
-      "Moving a connector is a deceptively good test of a PCB automation tool. The footprint has to reach its intended position and orientation, the schematic relationship must remain intact and the connector body must clear the enclosure. This project makes the first part inspectable through readback and undo. The remaining electrical and mechanical decisions still belong to the designer.",
-      "The repository’s dual CRPS power-supply backplane example illustrates a wider workflow covering schematic blocks, component placement, routing and fabrication preparation. A builder can take a smaller step first, such as reviewing the orientation of a single header on a copy of an existing board. Inspect the result in Fusion before proceeding to copper work."
+      "Moving a connector is a good test of a PCB automation tool. The footprint has to reach its intended position and orientation, the schematic relationship must remain intact and the connector body must clear the enclosure. This project makes the first part inspectable through readback and undo. The electrical and mechanical decisions still belong to the designer.",
+      "The repository’s dual CRPS power-supply backplane example shows the full workflow: schematic blocks, component placement, routing and fabrication preparation. Start smaller, such as reviewing the orientation of a single header on a copy of an existing board. Inspect the result in Fusion before moving on to copper work."
     ],
     "features": [
       {
@@ -3486,7 +3486,7 @@
       "Create a reusable library entry with its mechanical STEP model.",
       "Prepare a placement and routing review before generating JLCPCB manufacturing outputs."
     ],
-    "alternatives": "A KiCad-focused MCP server is appropriate for native KiCad projects. This integration matters when Fusion is the working editor and the designer wants edits visible in its undo history and mechanical context.",
+    "alternatives": "For native KiCad projects, use a KiCad MCP server. Use this one when Fusion is your working editor and you want edits to show in its undo history and mechanical context.",
     "limitations": [
       "Whole-board automatic routing remains under development.",
       "The dialog watchdog and focus guard are documented as Windows-only.",
@@ -3509,8 +3509,8 @@
   "yaqwsx--jlcparts": {
     "tagline": "JLCParts brings parametric filtering and quantity-based price sorting to the components offered for JLCPCB assembly. It loads a searchable catalog into the browser so comparisons can happen locally.",
     "overview": [
-      "Choosing a capacitor for an assembled board is more involved than finding the right nominal capacitance. The footprint may already be fixed, the working voltage limits acceptable ratings and the total quantity depends on how many identical positions appear on every board. JLCParts lets the designer narrow a category using component attributes before comparing the cost at the intended volume.",
-      "The catalog is especially useful early in layout. A tempting part that lacks practical alternatives in its package can turn a routine reorder into a PCB revision. Collect several acceptable manufacturer numbers while there is still room to change a footprint. Check each candidate’s datasheet, assembly availability and supplier identifier before freezing the bill of materials."
+      "Choosing a capacitor for an assembled board takes more than finding the right nominal capacitance. The footprint may already be fixed, the working voltage limits acceptable ratings and the total quantity depends on how many identical positions appear on every board. JLCParts lets you narrow a category by component attributes, then compare the cost at the intended volume.",
+      "Use the catalog early in layout. A tempting part that lacks practical alternatives in its package can turn a routine reorder into a PCB revision. Collect several acceptable manufacturer numbers while there is still room to change a footprint. Check each candidate’s datasheet, assembly availability and supplier identifier before freezing the bill of materials."
     ],
     "features": [
       {
@@ -3551,7 +3551,7 @@
       "Compare resistor costs for a board that uses dozens of identical values.",
       "Investigate inconsistent unit formatting in a specific component category."
     ],
-    "alternatives": "The JLCPCB ordering interface is the final authority for assembly availability. JLCParts is useful for exploring alternatives before uploading a BOM. DigiKey’s catalog covers a wider purchasing channel with different stocking constraints.",
+    "alternatives": "The JLCPCB ordering interface is the final authority for assembly availability. Use JLCParts to explore alternatives before uploading a BOM. DigiKey’s catalog covers a wider purchasing channel with different stocking constraints.",
     "limitations": [
       "The initial library download can be slow and clearing browser storage removes the local cache.",
       "Normalized properties may omit conditions that affect electrical performance."
@@ -3574,7 +3574,7 @@
   "heypcb--simulators": {
     "tagline": "HeyPCB publishes containerized microcontroller simulators with pinned upstream sources and firmware smoke tests. The images let developers compare observable GPIO and serial behavior across reproducible builds.",
     "overview": [
-      "A firmware log saying an LED changed state is only half a test. The code may have updated a variable while driving the wrong pin. HeyPCB’s smoke test compares messages from the firmware with transitions observed by the simulated machine. That is a useful pattern for embedded continuous integration because the test measures an effect outside the application’s own reporting.",
+      "A firmware log saying an LED changed state is only half a test. The code may have updated a variable while driving the wrong pin. HeyPCB’s smoke test compares messages from the firmware with transitions observed by the simulated machine. That suits embedded continuous integration, because the test checks an effect outside the application’s own reporting.",
       "The repository separates the simulators by target. The ESP32-C3 uses a RISC-V CPU, the classic ESP32 uses Xtensa LX6 and the S3 uses Xtensa LX7. The images include different machine definitions and patches. Selecting an image by the exact firmware target matters more than the common ESP32 name on a development board."
     ],
     "features": [
@@ -3616,7 +3616,7 @@
       "Test that a simulated button transition produces only one event.",
       "Compare a simulator update against a pinned starter probe on two host architectures."
     ],
-    "alternatives": "A physical hardware test fixture observes real voltages and timing. HeyPCB’s images complement it with reproducible software checks that can run on build machines without attached boards.",
+    "alternatives": "A physical hardware test fixture observes real voltages and timing. HeyPCB’s images add repeatable software checks that run on build machines with no boards attached.",
     "limitations": [
       "Simulated clock measurements are distinct from host elapsed time.",
       "Passing the starter probe covers only the modeled paths exercised by that test."
@@ -3636,9 +3636,9 @@
     }
   },
   "contextform--freecad-mcp": {
-    "tagline": "FreeCAD MCP connects Claude to a running FreeCAD session through an AI Copilot workbench and Python bridge. Builders can request modeling operations and inspect the resulting objects in the desktop editor.",
+    "tagline": "FreeCAD MCP connects Claude to a running FreeCAD session through an AI Copilot workbench and Python bridge. You ask for modeling operations and check the resulting objects in the desktop editor.",
     "overview": [
-      "The project demonstration builds a house from walls, openings and a roof. A more manageable first exercise is a single rectangular panel with one opening. Ask for dimensions in millimeters and identify the reference corner. Then inspect the result in FreeCAD before adding the next feature. This establishes how the assistant interprets coordinate directions and object placement.",
+      "The project demonstration builds a house from walls, openings and a roof. A more manageable first exercise is a single rectangular panel with one opening. Ask for dimensions in millimeters and identify the reference corner. Then inspect the result in FreeCAD before adding the next feature. This shows you how the assistant reads coordinate directions and object placement.",
       "The installation has two distinct sides. A workbench runs inside FreeCAD and provides the application connection. The external client launches a Python bridge through the Model Context Protocol. Having the workbench visible in FreeCAD does not establish that a particular desktop client has the correct path to the bridge or the Python package it needs."
     ],
     "features": [
@@ -3652,7 +3652,7 @@
       }
     ],
     "howItWorks": [
-      "When FreeCAD starts, the installed AI Copilot service starts with it. The client communicates through working_bridge.py, which connects the requested operations to the running application. This arrangement makes the local desktop session part of the workflow even when instructions originate in a terminal.",
+      "When FreeCAD starts, the installed AI Copilot service starts with it. The client communicates through working_bridge.py, which connects the requested operations to the running application. So the local desktop session stays part of the workflow even when instructions come from a terminal.",
       "Claude Desktop uses an explicit server configuration with the absolute path to the bridge. The Python interpreter in that entry needs the MCP dependency. If the connection check fails, inspect the workbench installation and the external process independently before repeating the whole setup."
     ],
     "hardwareAndRequirements": {
@@ -3680,7 +3680,7 @@
       "Generate several mounting blocks with consistent reference coordinates.",
       "Teach coordinate placement by comparing a written request with the visible CAD result."
     ],
-    "alternatives": "A standalone build123d script is convenient for repeatable geometry generated without a desktop session. FreeCAD MCP is useful when the operator wants to review and continue editing objects in an open graphical CAD application.",
+    "alternatives": "A standalone build123d script is convenient for repeatable geometry generated without a desktop session. Use FreeCAD MCP when you want to review and keep editing objects in an open graphical CAD application.",
     "limitations": [
       "The service depends on a running FreeCAD session.",
       "The automatic setup targets Claude Code and leaves a manual configuration step for Claude Desktop."
@@ -3767,7 +3767,7 @@
     "tagline": "LeRobot connects robot hardware, recorded demonstrations and learning policies through Python and PyTorch. A shared dataset format lets teams inspect what a robot saw and did before training a controller.",
     "overview": [
       "A robot learning to place a block needs more than a video of a successful attempt. The training data must relate what each camera saw to the robot state and the action taken at the same point in time. LeRobot organizes these observations and actions into episodes that can be replayed, inspected and used by different learning methods.",
-      "The project supports compact arms such as the SO-101 alongside mobile platforms and larger robots. Its common interface makes it easier to reuse collection and evaluation code. The meaning of an action still depends on the mechanism. A gripper position, joint angle or base velocity needs the correct units, limits and calibration before a policy can safely command it."
+      "The project supports compact arms such as the SO-101 alongside mobile platforms and larger robots. One common interface lets you reuse collection and evaluation code. The meaning of an action still depends on the mechanism. A gripper position, joint angle or base velocity needs the correct units, limits and calibration before a policy can safely command it."
     ],
     "features": [
       {
@@ -3776,7 +3776,7 @@
       },
       {
         "title": "Several learning approaches",
-        "detail": "The project documents imitation learning methods including ACT, Diffusion and VQ-BeT. A fixed collection of demonstrations makes it possible to compare methods on the same task and camera views."
+        "detail": "The project documents imitation learning methods including ACT, Diffusion and VQ-BeT. A fixed collection of demonstrations lets you compare methods on the same task and camera views."
       }
     ],
     "howItWorks": [
@@ -3808,7 +3808,7 @@
       "Compare two imitation learning policies against a fixed held-out task setup.",
       "Review failed grasps by aligning camera frames with recorded gripper commands."
     ],
-    "alternatives": "ROS 2 provides broad robotics middleware for connecting systems. LeRobot focuses on the demonstration, dataset, policy and evaluation workflow and can be useful when learning from recorded behavior is the central goal.",
+    "alternatives": "ROS 2 is general robotics middleware for connecting systems. LeRobot covers the demonstration, dataset, policy and evaluation workflow. Use it when learning from recorded behavior is the central goal.",
     "limitations": [
       "Calibration errors and camera shifts can undermine a policy trained on otherwise clean demonstrations.",
       "Compute, memory and inference latency requirements vary substantially by model."
