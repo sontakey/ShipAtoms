@@ -14,4 +14,4 @@ Every current and future page uses short, scannable, plain copy in a human voice
 - No AI tells, em dashes or emojis.
 - Keep credits, source links, dated prices and safety steps.
 
-`npm run check` runs scripts/copy-style.mjs against data/copy-style-baseline.json. Don't add violations. After fixing old copy, run `npm run copy:baseline` and commit the lower caps.
+`npm run check` runs scripts/copy-style.mjs, and any violation fails it. There is no baseline. The only exceptions are the narrow VERBATIM and NOT_RENDERED lists documented in docs/copy-style.md.

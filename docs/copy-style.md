@@ -57,14 +57,9 @@ Emojis are checked separately by `npm run unicode`.
 
 Example prompts in blog posts (lines that start with `> `) are text readers copy into a tool, like code. They skip the 60-word rule but are still checked for em dashes and AI tells. Fenced code in Markdown is not checked.
 
-Existing violations are capped per file and per rule in `data/copy-style-baseline.json`. The check fails when:
+Any violation fails the check. There is no baseline or allowance: fix the copy before you commit. The only exceptions are the two narrow lists below, for verbatim third-party text and for records no page renders.
 
-- a file goes over its cap, or a new file has any violation; or
-- a file drops below its cap. Run `npm run copy:baseline` to lower the caps, then commit the baseline with your copy change.
-
-`npm run copy:baseline` only lowers caps. It refuses to run while any file is over its cap, so a regression can't be written into the baseline. Never edit the baseline by hand to raise a number.
-
-`npm run copy:report` prints the remaining violations per directory. Use `node scripts/copy-style.mjs` output to find the file and line of each new hit.
+`npm run copy:report` prints violations per directory. The check prints the file and line of every hit.
 
 
 ### Verbatim third-party text

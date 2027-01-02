@@ -34,7 +34,6 @@
     "verify:integrity": "node scripts/verify-integrity.mjs",
     "flash:sync": "node scripts/sync-flash-hub.mjs",
     "flash:promote": "node --import tsx scripts/promote-flash.mjs",
-    "copy:baseline": "node scripts/copy-style.mjs --update",
     "copy:report": "node scripts/copy-style.mjs --report"
   },
   "dependencies": {

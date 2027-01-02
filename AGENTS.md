@@ -12,7 +12,7 @@ Every current and future page uses short, scannable, plain copy in a human voice
 - No AI tells such as delve, seamless, elevate, unleash, game-changer or "not just X but Y". No em dashes. No emojis.
 - Keep every credit, source link, dated price and safety step when you shorten copy.
 
-`npm run check` enforces this with scripts/copy-style.mjs and the per-file caps in data/copy-style-baseline.json. New copy must not add violations. When you fix old copy, run `npm run copy:baseline` and commit the lower caps. Never raise a cap.
+`npm run check` enforces this with scripts/copy-style.mjs. Any violation fails the check; there is no baseline. The only exceptions are the narrow VERBATIM (exact third-party quotes and titles) and NOT_RENDERED (records no page shows) lists in that script, documented in docs/copy-style.md. Don't add to them for ShipAtoms' own copy.
 
 ## Hardware models and images
 

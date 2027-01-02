@@ -1,14 +1,11 @@
-// Copy style ratchet. See docs/copy-style.md.
+// Copy style check. See docs/copy-style.md.
 //
 // Scans page copy in app/, components/, data/ and lib/ for AI-tell phrases,
-// paragraphs over 60 words and em dashes. Existing violations are capped per
-// file and per rule in data/copy-style-baseline.json. A file may never go above
-// its cap, and new files start at zero. When a file improves, the cap must be
-// lowered with `npm run copy:baseline`, which never raises a cap.
+// paragraphs over 60 words and em dashes. Any violation fails `npm run check`.
+// The only exceptions are the narrow VERBATIM and NOT_RENDERED lists below.
 //
-//   node scripts/copy-style.mjs            check against the baseline
-//   node scripts/copy-style.mjs --update   lower caps to the current counts
-//   node scripts/copy-style.mjs --report   print totals per directory and rule
+//   node scripts/copy-style.mjs            fail on any violation
+//   node scripts/copy-style.mjs --report   also print totals per directory and rule
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -18,7 +15,6 @@ import { fileURLToPath } from "node:url";
 const { parse } = createRequire(import.meta.url)("next/dist/compiled/babel/parser");
 
 export const ROOTS = ["app", "components", "data", "lib"];
-export const BASELINE = "data/copy-style-baseline.json";
 export const MAX_WORDS = 60;
 export const RULES = ["ai-tell", "long-paragraph", "em-dash"];
 
@@ -209,7 +205,7 @@ export function listFiles(root = ".") {
     for (const e of fs.readdirSync(path.join(root, dir), { withFileTypes: true })) {
       const rel = path.posix.join(dir, e.name);
       if (e.isDirectory()) { if (!["node_modules", ".next"].includes(e.name)) walk(rel); continue; }
-      if (!/\.(tsx?|jsx?|mjs|json|md)$/.test(e.name) || /\.test\.|\.d\.ts$/.test(e.name) || rel === BASELINE) continue;
+      if (!/\.(tsx?|jsx?|mjs|json|md)$/.test(e.name) || /\.test\.|\.d\.ts$/.test(e.name)) continue;
       files.push(rel);
     }
   };
@@ -229,55 +225,16 @@ export function scan(root = ".") {
   return result;
 }
 
-const compact = (counts) => Object.fromEntries(RULES.filter((r) => counts?.[r]).map((r) => [r, counts[r]]));
-
-/** Compare a scan with the baseline. Returns lists of over-cap and stale entries. */
-export function compare(current, baseline) {
-  const over = [], stale = [];
-  for (const [file, { counts, hits }] of Object.entries(current))
-    for (const rule of RULES) {
-      const cap = baseline[file]?.[rule] ?? 0;
-      if (counts[rule] > cap) over.push({ file, rule, count: counts[rule], cap, hits: hits.filter((h) => h.rule === rule) });
-    }
-  for (const [file, caps] of Object.entries(baseline))
-    for (const [rule, cap] of Object.entries(caps)) {
-      const count = current[file]?.counts[rule] ?? 0;
-      if (count < cap) stale.push({ file, rule, count, cap });
-    }
-  return { over, stale };
-}
-
-/** Lower caps to current counts. Never raises a cap and drops fixed entries. */
-export function ratchet(current, baseline) {
-  const next = {};
-  for (const [file, caps] of Object.entries(baseline)) {
-    const lowered = {};
-    for (const [rule, cap] of Object.entries(caps)) lowered[rule] = Math.min(cap, current[file]?.counts[rule] ?? 0);
-    if (Object.keys(compact(lowered)).length) next[file] = compact(lowered);
-  }
-  return Object.fromEntries(Object.entries(next).sort(([a], [b]) => a.localeCompare(b)));
-}
-
-export const total = (baseline) => {
+/** Totals per rule across a scan. */
+export const total = (current) => {
   const t = Object.fromEntries(RULES.map((r) => [r, 0]));
-  for (const caps of Object.values(baseline)) for (const r of RULES) t[r] += caps[r] ?? 0;
+  for (const { counts } of Object.values(current)) for (const r of RULES) t[r] += counts[r];
   return t;
 };
 
 function main() {
   const args = process.argv.slice(2);
   const current = scan(".");
-  const baselinePath = BASELINE;
-  if (args.includes("--init")) {
-    // One-time seeding. Refuses to run over an existing baseline.
-    if (fs.existsSync(baselinePath)) { console.error(baselinePath + " exists. Use --update to lower caps."); process.exit(1); }
-    const seed = Object.fromEntries(Object.entries(current).map(([f, r]) => [f, compact(r.counts)]).sort(([a], [b]) => a.localeCompare(b)));
-    fs.writeFileSync(baselinePath, JSON.stringify(seed, null, 1) + "\n");
-    console.log("Seeded", baselinePath, total(seed));
-    return;
-  }
-  const baseline = JSON.parse(fs.readFileSync(baselinePath, "utf8"));
-  const { over, stale } = compare(current, baseline);
   if (args.includes("--report")) {
     const byDir = {};
     for (const [f, r] of Object.entries(current)) {
@@ -288,26 +245,13 @@ function main() {
     }
     console.table(byDir);
   }
-  if (over.length) {
-    console.error("Copy style: new violations (see docs/copy-style.md).");
-    for (const o of over) {
-      console.error(`\n${o.file}: ${o.rule} ${o.count} > allowed ${o.cap}`);
-      for (const h of o.hits) console.error(`  ${o.file}:${h.line} [${h.note}] ${h.text.slice(0, 140)}`);
-    }
+  const bad = Object.entries(current);
+  if (bad.length) {
+    console.error("Copy style: violations found (see docs/copy-style.md).", total(current));
+    for (const [f, r] of bad) for (const h of r.hits) console.error(`  ${f}:${h.line} [${h.rule}: ${h.note}] ${h.text.slice(0, 140)}`);
     process.exit(1);
   }
-  if (args.includes("--update")) {
-    const next = ratchet(current, baseline);
-    fs.writeFileSync(baselinePath, JSON.stringify(next, null, 1) + "\n");
-    console.log("Lowered copy style baseline:", total(baseline), "->", total(next));
-    return;
-  }
-  if (stale.length) {
-    console.error("Copy style improved. Lower the baseline with `npm run copy:baseline` and commit it:");
-    for (const s of stale) console.error(`  ${s.file}: ${s.rule} ${s.count} < ${s.cap}`);
-    process.exit(1);
-  }
-  console.log("Copy style within baseline", total(baseline));
+  console.log("Copy style clean: no violations in", listFiles(".").length, "files");
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) main();
