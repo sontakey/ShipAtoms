@@ -355,5 +355,91 @@
     "what": "NeuTTS is a family of small text-to-speech models that generate spoken audio on the user's own device. Its NeuTTS Mini 1 model supports nine languages and can stream speech without a graphics processor. The developer lists Raspberry Pi 5 among the ARM Linux devices that meet its Python runtime requirements.",
     "hack": "Generate the same short status message with two built-in voices and record how long each takes. Use those measurements to decide how early a voice gadget should begin preparing a spoken reply.",
     "aliases": ["NeuTTS"]
+  },
+  {
+    "repo": "Brisk4t/TinyASR-Mosaico",
+    "name": "TinyASR-Mosaico",
+    "category": "Voice",
+    "device": null,
+    "related": "/esp32-projects",
+    "what": "TinyASR-Mosaico runs a compressed version of Telegram's speech recognition model on the ESP-Mosaico development board. The board turns English speech into text without sending audio to a server, processing about five seconds at a time.",
+    "hack": "Build the same recognition engine on your computer and transcribe a 16 kHz mono recording. Compare the transcript with your recording to find words the compressed model misses.",
+    "aliases": [
+      "TinyASR-Mosaico"
+    ]
+  },
+  {
+    "repo": "kantiai/kanti-tts",
+    "name": "Kanti Tiny",
+    "category": "Audio",
+    "device": null,
+    "related": "/collections/voice-assistants",
+    "what": "Kanti Tiny turns English text into speech offline. Its trained voice and C engine take up 251 KB on an ESP32-S3, and the project includes builds for several ESP32 chips as well as desktop computers.",
+    "hack": "Build Kanti on a computer and generate a WAV file from a sentence containing a time, a price and a measurement. Change the words and listen to how the voice reads each version.",
+    "aliases": [
+      "Kanti TTS",
+      "Kanti Tiny"
+    ]
+  },
+  {
+    "repo": "horstai/boardglass",
+    "name": "Boardglass",
+    "category": "Design tools",
+    "device": null,
+    "related": "/esp32-projects",
+    "what": "Boardglass mirrors ESP32 displays to a Mac, where you can tap, swipe and track frame rates. Coding agents can use its MCP server to flash firmware, take screenshots and check their changes. It requires macOS 14 or newer.",
+    "hack": "Start the built-in demo on a Mac without connecting a board. Ask your coding agent to open the timer and measure the frame rate while swiping.",
+    "aliases": [
+      "Boardglass"
+    ]
+  },
+  {
+    "repo": "NVIDIA/warp",
+    "name": "NVIDIA Warp",
+    "category": "Simulation",
+    "device": null,
+    "related": "/physical-ai",
+    "what": "NVIDIA Warp compiles Python functions into code for physics simulations, robotics and machine learning on CPUs or GPUs. Its differentiable kernels let developers include simulated physics when training models with PyTorch, JAX or Paddle.",
+    "hack": "Follow the quick start simulation of one million particles under gravity. Change the starting positions and run it again to see how the particles move.",
+    "aliases": [
+      "NVIDIA Warp"
+    ],
+    "guide": "https://nvidia.github.io/warp/stable/"
+  },
+  {
+    "repo": "Corrado-70/AI-Robot-Manipulator",
+    "name": "AI Robot Manipulator",
+    "category": "Robotics",
+    "device": null,
+    "related": "/physical-ai",
+    "what": "AI Robot Manipulator lets you give spoken instructions to an SO-101 robot arm. An overhead depth camera identifies objects and locates them, and a language model plans the moves. The arm's result is checked with the same camera.",
+    "hack": "Use the project simulator to try moving the arm before setting up the physical hardware. The simulator and calibration tools work without a language model API key.",
+    "aliases": [
+      "Corrado-70/AI-Robot-Manipulator"
+    ]
+  },
+  {
+    "repo": "jamro/tiny-engineer",
+    "name": "Tiny Engineer",
+    "category": "Robotics",
+    "device": null,
+    "related": "/esp32-projects",
+    "what": "Tiny Engineer is a desktop robot that acts out what an AI coding agent is doing. It looks around when the agent reads files, imitates typing when code is written and rings a bell when the task finishes. The build uses an ESP32, servos, an OLED screen and a 3D-printed body.",
+    "hack": "Open the online 3D build guide at tinyengineer.dev and follow how the ESP32, servos and screen plug into the main control board before printing the body.",
+    "aliases": [
+      "tiny-engineer"
+    ]
+  },
+  {
+    "repo": "Lumi-Family/lumi-voice",
+    "name": "Lumi Voice",
+    "category": "Voice",
+    "device": null,
+    "related": "/collections/voice-assistants",
+    "what": "Lumi Voice is a do-it-yourself Home Assistant voice assistant with a screen that shows an animated face. An antenna light changes color as Lumi listens, waits for a reply and answers. The project includes a printable enclosure.",
+    "hack": "Connect a finished Lumi to Home Assistant and ask it to set a short timer. Watch the face and lights change between listening, answering and waiting.",
+    "aliases": [
+      "Lumi Voice"
+    ]
   }
 ]

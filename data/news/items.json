@@ -1,5 +1,43 @@
 [
   {
+    "id": "nucode-nu-54v-dk",
+    "publishedAt": "2027-01-02T04:55:39Z",
+    "title": "NUCODE brings Arduino support to its nRF54L15 wireless development board",
+    "category": "Boards",
+    "kind": "Hardware release",
+    "summary": "NUCODE's NU-54V DK evaluates Nordic's nRF54L15 wireless chip and runs an open-source Arduino package built on Zephyr, with Bluetooth LE, Thread, Zigbee and Matter connectivity.",
+    "source": "CNX Software",
+    "credit": "Jean-Luc Aufranc",
+    "url": "https://www.cnx-software.com/2027/01/02/nucode-nu-54v-dk-nrf54l15-board-is-supported-by-an-open-source-zephyr-based-arduino-core/",
+    "pick": false
+  },
+  {
+    "id": "localizedtech-smart-candle",
+    "publishedAt": "2027-01-02T09:00:59Z",
+    "title": "An open-source LED tea light connects to Home Assistant",
+    "category": "Smart home",
+    "kind": "Maker build",
+    "summary": "Localized Tech released the MIT-licensed design for an ESPHome tea light that connects over Thread, using AI agents to develop its firmware, electronics and enclosure.",
+    "source": "Hackaday",
+    "credit": "Jeremy Geppert",
+    "url": "https://hackaday.com/2027/01/02/open-source-diy-smart-candle/",
+    "repo": "LocalizedTech/rgb-candle",
+    "pick": false
+  },
+  {
+    "id": "scott-baker-z180-mainframe",
+    "publishedAt": "2027-01-02T06:00:28Z",
+    "title": "Scott Baker's open-source mini-mainframe runs CP/M on eight processors",
+    "category": "Embedded hardware",
+    "kind": "Maker build",
+    "summary": "Scott Baker connected eight Zilog Z180 processor boards through a shared backplane so they can share memory, storage and serial ports while running CP/M.",
+    "source": "Hackaday",
+    "credit": "Tyler August",
+    "url": "https://hackaday.com/2027/01/01/eight-bits-eight-cpus-one-mini-mainframe/",
+    "repo": "sbelectronics/mainframe",
+    "pick": false
+  },
+  {
     "id": "inmachines-oisk-metal-printer",
     "publishedAt": "2026-12-31T01:38:38Z",
     "title": "InMachines releases the open-source OISK metal 3D printer",

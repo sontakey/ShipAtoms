@@ -1,5 +1,652 @@
 [
   {
+    "date": "2027-01-02",
+    "method": "interest-v2",
+    "cutoff": "2027-01-02T13:44:53.416Z",
+    "items": [
+      {
+        "repo": "kantiai/kanti-tts",
+        "name": "Kanti Tiny",
+        "category": "Audio",
+        "device": null,
+        "related": "/collections/voice-assistants",
+        "what": "Kanti Tiny turns English text into speech offline. Its trained voice and C engine take up 251 KB on an ESP32-S3, and the project includes builds for several ESP32 chips as well as desktop computers.",
+        "hack": "Build Kanti on a computer and generate a WAV file from a sentence containing a time, a price and a measurement. Change the words and listen to how the voice reads each version.",
+        "project": null,
+        "evidence": [
+          {
+            "source": "Hacker News",
+            "url": "https://news.ycombinator.com/item?id=51104266",
+            "at": "2027-01-02T13:44:42.056Z",
+            "detail": "257 points",
+            "points": 3,
+            "publishedAt": "2026-12-29T14:34:56Z"
+          },
+          {
+            "source": "X",
+            "url": "https://x.com/bilalahmad_72/status/2139236998493954412",
+            "at": "2027-01-02T13:43:07.154Z",
+            "detail": "0 likes",
+            "points": 0,
+            "publishedAt": "2027-01-02T05:47:00.000Z"
+          },
+          {
+            "source": "GitHub",
+            "url": "https://api.github.com/repos/kantiai/kanti-tts/events?per_page=100&page=1",
+            "at": "2027-01-02T13:45:54.206Z",
+            "detail": "96 public star events in 48 hours (2 pages checked)",
+            "points": 3
+          }
+        ],
+        "cumulative": 490,
+        "totalAt": "2027-01-02T13:45:52.253Z",
+        "starEvents": 96,
+        "repeat": false,
+        "score": 6
+      },
+      {
+        "repo": "NVIDIA/warp",
+        "name": "NVIDIA Warp",
+        "category": "Simulation",
+        "device": null,
+        "related": "/physical-ai",
+        "what": "NVIDIA Warp compiles Python functions into code for physics simulations, robotics and machine learning on CPUs or GPUs. Its differentiable kernels let developers include simulated physics when training models with PyTorch, JAX or Paddle.",
+        "hack": "Follow the quick start simulation of one million particles under gravity. Change the starting positions and run it again to see how the particles move.",
+        "guide": "https://nvidia.github.io/warp/stable/",
+        "project": null,
+        "evidence": [
+          {
+            "source": "GitHub",
+            "url": "https://github.com/trending?since=weekly",
+            "at": "2027-01-02T13:44:40.937Z",
+            "detail": "weekly Trending listing",
+            "points": 4
+          },
+          {
+            "source": "GitHub",
+            "url": "https://api.github.com/repos/NVIDIA/warp/events?per_page=100&page=1",
+            "at": "2027-01-02T13:45:56.998Z",
+            "detail": "60 public star events in 48 hours (1 page checked)",
+            "points": 0
+          }
+        ],
+        "cumulative": 9136,
+        "totalAt": "2027-01-02T13:45:55.994Z",
+        "starEvents": 60,
+        "repeat": false,
+        "score": 4
+      },
+      {
+        "repo": "78/xiaozhi-esp32",
+        "name": "XiaoZhi",
+        "category": "Voice",
+        "device": "m5stack-cores3",
+        "what": "A voice assistant streams audio from a small board to a conversational service. The board captures sound while a remote service handles conversation. That split makes the gap between asking a question and hearing a reply easier to investigate.",
+        "hack": "Trace a spoken request through the protocol diagrams. Mark where recording stops and where the first reply can play.",
+        "related": "/products/m5stack-cores3",
+        "project": "78--xiaozhi-esp32",
+        "evidence": [
+          {
+            "source": "GitHub",
+            "url": "https://api.github.com/repos/78/xiaozhi-esp32/events?per_page=100&page=1",
+            "at": "2027-01-02T13:44:55.963Z",
+            "detail": "61 public star events in 48 hours (1 page checked)",
+            "points": 3
+          }
+        ],
+        "cumulative": 35627,
+        "totalAt": "2027-01-02T13:44:54.633Z",
+        "starEvents": 61,
+        "repeat": false,
+        "score": 3
+      },
+      {
+        "repo": "NikeSong/desk-harness",
+        "name": "Desk Harness",
+        "category": "Robotics",
+        "device": null,
+        "related": "/physical-ai",
+        "what": "Desk Harness lets people give instructions in everyday language to an SO-101 desktop robot arm. A language model examines camera images and chooses tools, while the surrounding software locates objects and plans movements. The project supports a MuJoCo simulation and defines the same interface for a physical arm, and its documentation is mainly in Chinese.",
+        "hack": "Start with the simulated SO-101 arm and ask it to move one object to another part of the desk. Read the action log to see how the model chooses between locating, picking and placing.",
+        "project": null,
+        "evidence": [
+          {
+            "source": "GitHub",
+            "url": "https://api.github.com/repos/NikeSong/desk-harness/events?per_page=100&page=1",
+            "at": "2027-01-02T13:45:49.078Z",
+            "detail": "48 public star events in 48 hours (1 page checked)",
+            "points": 3
+          }
+        ],
+        "cumulative": 571,
+        "totalAt": "2027-01-02T13:45:48.428Z",
+        "starEvents": 48,
+        "repeat": false,
+        "score": 3
+      },
+      {
+        "repo": "wrong-nebula/sculta",
+        "name": "Sculta",
+        "category": "CAD",
+        "device": null,
+        "related": "/directory/body",
+        "what": "Sculta is a 3D modeling engine that AI assistants can control with short scripts or through an MCP server. It builds solid parts, checks the resulting geometry for gaps and broken edges, and can render a preview. The engine runs without Blender or a graphics processor.",
+        "hack": "Create a small mounting plate with two holes and record the reported dimensions and volume. Change the spacing between the holes and check that the plate remains a closed solid.",
+        "project": null,
+        "evidence": [
+          {
+            "source": "X",
+            "url": "https://x.com/bilalahmad_72/status/2138870835960017253",
+            "at": "2027-01-02T13:43:07.154Z",
+            "detail": "0 likes",
+            "points": 0,
+            "publishedAt": "2027-01-01T05:32:00.000Z"
+          },
+          {
+            "source": "GitHub",
+            "url": "https://api.github.com/repos/wrong-nebula/sculta/events?per_page=100&page=1",
+            "at": "2027-01-02T13:45:47.976Z",
+            "detail": "At least 281 public star events in 48 hours (3 pages checked)",
+            "points": 4
+          }
+        ],
+        "cumulative": 44100,
+        "totalAt": "2027-01-02T13:45:45.128Z",
+        "starEvents": 281,
+        "repeat": true,
+        "score": 2
+      }
+    ],
+    "checks": [
+      {
+        "source": "Catalog",
+        "url": "https://shipatoms.com/directory",
+        "status": "867 projects screened",
+        "at": "2027-01-02T13:44:39.099Z"
+      },
+      {
+        "source": "GitHub daily",
+        "url": "https://github.com/trending?since=daily",
+        "status": "15 leads",
+        "at": "2027-01-02T13:44:40.765Z"
+      },
+      {
+        "source": "GitHub weekly",
+        "url": "https://github.com/trending?since=weekly",
+        "status": "13 leads",
+        "at": "2027-01-02T13:44:40.937Z"
+      },
+      {
+        "source": "Hacker News",
+        "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=100&numericFilters=created_at_i%3E1798292679&query=robotics",
+        "status": "22 leads",
+        "at": "2027-01-02T13:44:41.414Z"
+      },
+      {
+        "source": "Hacker News",
+        "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=100&numericFilters=created_at_i%3E1798292679&query=ESP32",
+        "status": "19 leads",
+        "at": "2027-01-02T13:44:42.056Z"
+      },
+      {
+        "source": "Hacker News",
+        "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=100&numericFilters=created_at_i%3E1798292679&query=Raspberry%20Pi",
+        "status": "9 leads",
+        "at": "2027-01-02T13:44:42.467Z"
+      },
+      {
+        "source": "Hacker News",
+        "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=100&numericFilters=created_at_i%3E1798292679&query=CAD",
+        "status": "100 leads",
+        "at": "2027-01-02T13:44:42.960Z"
+      },
+      {
+        "source": "Hacker News",
+        "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=100&numericFilters=created_at_i%3E1798292679&query=PCB",
+        "status": "100 leads",
+        "at": "2027-01-02T13:44:43.544Z"
+      },
+      {
+        "source": "Hacker News",
+        "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=100&numericFilters=created_at_i%3E1798292679&query=edge%20AI",
+        "status": "11 leads",
+        "at": "2027-01-02T13:44:44.131Z"
+      },
+      {
+        "source": "Hacker News",
+        "url": "https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=100&numericFilters=created_at_i%3E1798292679&query=Jetson",
+        "status": "2 leads",
+        "at": "2027-01-02T13:44:44.428Z"
+      },
+      {
+        "source": "Product Hunt",
+        "url": "https://www.producthunt.com/feed",
+        "status": "46 leads",
+        "at": "2027-01-02T13:44:44.465Z"
+      },
+      {
+        "source": "Reddit",
+        "url": "https://www.reddit.com/r/esp32/top/.json?t=week&limit=50",
+        "status": "Unavailable · HTTP 403",
+        "at": "2027-01-02T13:44:44.968Z"
+      },
+      {
+        "source": "Reddit RSS",
+        "url": "https://www.reddit.com/r/esp32/top/.rss?t=week",
+        "status": "Unavailable · HTTP 404",
+        "at": "2027-01-02T13:44:45.538Z"
+      },
+      {
+        "source": "Reddit",
+        "url": "https://www.reddit.com/r/robotics/top/.json?t=week&limit=50",
+        "status": "Unavailable · HTTP 403",
+        "at": "2027-01-02T13:44:46.003Z"
+      },
+      {
+        "source": "Reddit RSS",
+        "url": "https://www.reddit.com/r/robotics/top/.rss?t=week",
+        "status": "Unavailable · HTTP 429",
+        "at": "2027-01-02T13:44:46.139Z"
+      },
+      {
+        "source": "Reddit",
+        "url": "https://www.reddit.com/r/raspberry_pi/top/.json?t=week&limit=50",
+        "status": "Unavailable · HTTP 403",
+        "at": "2027-01-02T13:44:46.835Z"
+      },
+      {
+        "source": "Reddit RSS",
+        "url": "https://www.reddit.com/r/raspberry_pi/top/.rss?t=week",
+        "status": "Unavailable · HTTP 429",
+        "at": "2027-01-02T13:44:46.966Z"
+      },
+      {
+        "source": "Reddit",
+        "url": "https://www.reddit.com/r/PrintedCircuitBoard/top/.json?t=week&limit=50",
+        "status": "Unavailable · HTTP 403",
+        "at": "2027-01-02T13:44:47.401Z"
+      },
+      {
+        "source": "Reddit RSS",
+        "url": "https://www.reddit.com/r/PrintedCircuitBoard/top/.rss?t=week",
+        "status": "Unavailable · HTTP 429",
+        "at": "2027-01-02T13:44:47.799Z"
+      },
+      {
+        "source": "Reddit",
+        "url": "https://www.reddit.com/r/LocalLLaMA/top/.json?t=week&limit=50",
+        "status": "Unavailable · HTTP 403",
+        "at": "2027-01-02T13:44:48.007Z"
+      },
+      {
+        "source": "Reddit RSS",
+        "url": "https://www.reddit.com/r/LocalLLaMA/top/.rss?t=week",
+        "status": "Unavailable · HTTP 429",
+        "at": "2027-01-02T13:44:48.145Z"
+      },
+      {
+        "source": "GitHub search",
+        "url": "https://api.github.com/search/repositories?per_page=30&sort=updated&q=ESP32%20AI%20pushed%3A%3E%3D2026-12-26",
+        "status": "30 leads",
+        "at": "2027-01-02T13:44:49.086Z"
+      },
+      {
+        "source": "GitHub search",
+        "url": "https://api.github.com/search/repositories?per_page=30&sort=updated&q=robotics%20AI%20pushed%3A%3E%3D2026-12-26",
+        "status": "30 leads",
+        "at": "2027-01-02T13:44:49.773Z"
+      },
+      {
+        "source": "GitHub search",
+        "url": "https://api.github.com/search/repositories?per_page=30&sort=updated&q=edge%20inference%20pushed%3A%3E%3D2026-12-26",
+        "status": "30 leads",
+        "at": "2027-01-02T13:44:50.643Z"
+      },
+      {
+        "source": "GitHub search",
+        "url": "https://api.github.com/search/repositories?per_page=30&sort=updated&q=CAD%20agent%20pushed%3A%3E%3D2026-12-26",
+        "status": "Unavailable · HTTP 403",
+        "at": "2027-01-02T13:44:50.711Z"
+      },
+      {
+        "source": "GitHub search",
+        "url": "https://api.github.com/search/repositories?per_page=30&sort=updated&q=PCB%20AI%20pushed%3A%3E%3D2026-12-26",
+        "status": "30 leads",
+        "at": "2027-01-02T13:44:51.610Z"
+      },
+      {
+        "source": "GitHub search",
+        "url": "https://api.github.com/search/repositories?per_page=30&sort=updated&q=Raspberry%20Pi%20AI%20pushed%3A%3E%3D2026-12-26",
+        "status": "30 leads",
+        "at": "2027-01-02T13:44:52.364Z"
+      },
+      {
+        "source": "GitHub search",
+        "url": "https://api.github.com/search/repositories?per_page=30&sort=updated&q=Jetson%20vision%20pushed%3A%3E%3D2026-12-26",
+        "status": "30 leads",
+        "at": "2027-01-02T13:44:53.276Z"
+      },
+      {
+        "source": "X",
+        "url": "https://x.com/",
+        "status": "14 supplied leads",
+        "at": "2027-01-02T13:44:53.279Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/78/xiaozhi-esp32",
+        "status": "XiaoZhi · 61 public star events in 48 hours (1 page checked) · 35627 cumulative stars",
+        "at": "2027-01-02T13:44:55.963Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/stack-chan/stack-chan",
+        "status": "Stack-chan · 3 public star events in 48 hours (1 page checked) · 1990 cumulative stars",
+        "at": "2027-01-02T13:44:57.607Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/pollen-robotics/microduck",
+        "status": "Microduck · 30 public star events in 48 hours (1 page checked) · 14841 cumulative stars",
+        "at": "2027-01-02T13:44:59.189Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/pollen-robotics/reachy_mini",
+        "status": "Reachy Mini · 5 public star events in 48 hours (1 page checked) · 1763 cumulative stars",
+        "at": "2027-01-02T13:45:00.687Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/apirrone/Open_Duck_Mini",
+        "status": "Open Duck Mini · 9 public star events in 48 hours (1 page checked) · 4986 cumulative stars",
+        "at": "2027-01-02T13:45:02.291Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/espressif/esp-claw",
+        "status": "ESP-Claw · 13 public star events in 48 hours (1 page checked) · 2520 cumulative stars",
+        "at": "2027-01-02T13:45:03.831Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/espressif/esp-dl",
+        "status": "ESP-DL · 0 public star events in 48 hours (1 page checked) · 1275 cumulative stars",
+        "at": "2027-01-02T13:45:05.156Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/ruvnet/RuView",
+        "status": "RuView · 165 public star events in 48 hours (2 pages checked) · 111109 cumulative stars",
+        "at": "2027-01-02T13:45:07.692Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/espressif/esp-sr",
+        "status": "ESP-SR · 3 public star events in 48 hours (1 page checked) · 1642 cumulative stars",
+        "at": "2027-01-02T13:45:09.142Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/tangency-labs/solidcraft",
+        "status": "SolidCraft · 4 public star events in 48 hours (2 pages checked) · 23995 cumulative stars",
+        "at": "2027-01-02T13:45:11.640Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/Pan-Chera/Multi-Agent-CAD",
+        "status": "Multi-Agent CAD · 2 public star events in 48 hours (1 page checked) · 1156 cumulative stars",
+        "at": "2027-01-02T13:45:12.855Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/Open-Power-Electronics/OpenPE",
+        "status": "OpenPE · 0 public star events in 48 hours (1 page checked) · 632 cumulative stars",
+        "at": "2027-01-02T13:45:14.369Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/Nexa-Language/SLIM-ARC",
+        "status": "SLIM-ARC · 1 public star events in 48 hours (1 page checked) · 39 cumulative stars",
+        "at": "2027-01-02T13:45:15.381Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/zynthian/zynthian-ui",
+        "status": "Zynthian · 0 public star events in 48 hours (1 page checked) · 218 cumulative stars",
+        "at": "2027-01-02T13:45:16.709Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/raullenchai/esp32-thinks",
+        "status": "ESP32-Thinks · 4 public star events in 48 hours (1 page checked) · 297 cumulative stars",
+        "at": "2027-01-02T13:45:17.793Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/thingsapart/pcbdc",
+        "status": "PCB/DC · 0 public star events in 48 hours (1 page checked) · 1 cumulative stars",
+        "at": "2027-01-02T13:45:18.662Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/Gamer92000/echo-dot-assist",
+        "status": "Echo Dot Assist · 163 public star events in 48 hours (3 pages checked) · 5002 cumulative stars",
+        "at": "2027-01-02T13:45:22.960Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/unitreerobotics/unitree_dex5s_pen_spin",
+        "status": "Unitree Dex5-S Pen Spin · 15 public star events in 48 hours (1 page checked) · 128 cumulative stars",
+        "at": "2027-01-02T13:45:24.373Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/jon-lange/clank-bot",
+        "status": "Clank · 3 public star events in 48 hours (1 page checked) · 95 cumulative stars",
+        "at": "2027-01-02T13:45:25.563Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/mgwalkerjr95/logic-boole-16",
+        "status": "Logic Boole 16 · 12 public star events in 48 hours (1 page checked) · 88 cumulative stars",
+        "at": "2027-01-02T13:45:26.870Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/TimeLincoln/desk-knob",
+        "status": "Desk Knob · 1 public star events in 48 hours (1 page checked) · 22 cumulative stars",
+        "at": "2027-01-02T13:45:28.173Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/Keven-Crick/hardwire",
+        "status": "Hardwire · 9 public star events in 48 hours (1 page checked) · 306 cumulative stars",
+        "at": "2027-01-02T13:45:29.392Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/pzfreo/build123d-mcp",
+        "status": "build123d-mcp · 7 public star events in 48 hours (1 page checked) · 231 cumulative stars",
+        "at": "2027-01-02T13:45:30.765Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/Ampixa/sanoTTS",
+        "status": "sanoTTS · 18 public star events in 48 hours (1 page checked) · 1316 cumulative stars",
+        "at": "2027-01-02T13:45:32.942Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/AYproject/XIAO-Robot-Lab",
+        "status": "XIAO Robot Lab · 6 public star events in 48 hours (1 page checked) · 177 cumulative stars",
+        "at": "2027-01-02T13:45:34.303Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/lucialuka/DroneLab",
+        "status": "DroneLab · 1 public star events in 48 hours (1 page checked) · 159 cumulative stars",
+        "at": "2027-01-02T13:45:35.610Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/lean-retarget/lean-retarget",
+        "status": "LeanRetarget · 2 public star events in 48 hours (1 page checked) · 140 cumulative stars",
+        "at": "2027-01-02T13:45:36.957Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/LibrePCB/LibrePCB",
+        "status": "LibrePCB · 3 public star events in 48 hours (1 page checked) · 3125 cumulative stars",
+        "at": "2027-01-02T13:45:38.267Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/afterlight-engineering/open-maker",
+        "status": "Open Maker · 18 public star events in 48 hours (1 page checked) · 352 cumulative stars",
+        "at": "2027-01-02T13:45:39.772Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/zhoushoujianwork/easyeda-agent",
+        "status": "easyeda-agent · 24 public star events in 48 hours (1 page checked) · 1781 cumulative stars",
+        "at": "2027-01-02T13:45:41.103Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/hridaya423/kelvin",
+        "status": "Kelvin · 41 public star events in 48 hours (2 pages checked) · 1844 cumulative stars",
+        "at": "2027-01-02T13:45:43.521Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/open3dbuilds/open3dbuilds",
+        "status": "open3dbuilds · 46 public star events in 48 hours (1 page checked) · 132 cumulative stars",
+        "at": "2027-01-02T13:45:44.752Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/wrong-nebula/sculta",
+        "status": "Sculta · At least 281 public star events in 48 hours (3 pages checked) · 44100 cumulative stars",
+        "at": "2027-01-02T13:45:47.976Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/NikeSong/desk-harness",
+        "status": "Desk Harness · 48 public star events in 48 hours (1 page checked) · 571 cumulative stars",
+        "at": "2027-01-02T13:45:49.078Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/neuphonic/neutts",
+        "status": "NeuTTS · 90 public star events in 48 hours (1 page checked) · 7045 cumulative stars",
+        "at": "2027-01-02T13:45:50.359Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/Brisk4t/TinyASR-Mosaico",
+        "status": "TinyASR-Mosaico · 9 public star events in 48 hours (2 pages checked) · 9 cumulative stars",
+        "at": "2027-01-02T13:45:51.734Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/kantiai/kanti-tts",
+        "status": "Kanti Tiny · 96 public star events in 48 hours (2 pages checked) · 490 cumulative stars",
+        "at": "2027-01-02T13:45:54.206Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/horstai/boardglass",
+        "status": "Boardglass · 0 public star events in 48 hours (2 pages checked) · 0 cumulative stars",
+        "at": "2027-01-02T13:45:55.544Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/NVIDIA/warp",
+        "status": "NVIDIA Warp · 60 public star events in 48 hours (1 page checked) · 9136 cumulative stars",
+        "at": "2027-01-02T13:45:56.998Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/Corrado-70/AI-Robot-Manipulator",
+        "status": "AI Robot Manipulator · 0 public star events in 48 hours (2 pages checked) · 0 cumulative stars",
+        "at": "2027-01-02T13:45:58.168Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/jamro/tiny-engineer",
+        "status": "Tiny Engineer · 7 public star events in 48 hours (1 page checked) · 1369 cumulative stars",
+        "at": "2027-01-02T13:45:59.569Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/Lumi-Family/lumi-voice",
+        "status": "Lumi Voice · 1 public star events in 48 hours (1 page checked) · 40 cumulative stars",
+        "at": "2027-01-02T13:46:01.188Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/mikehatch/KlipperMCP",
+        "status": "KlipperMCP · 0 public star events in 48 hours (1 page checked) · 10 cumulative stars",
+        "at": "2027-01-02T13:46:02.067Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/MaxEllis/orcaslicer-mcp",
+        "status": "orcaslicer-mcp · 2 public star events in 48 hours (1 page checked) · 161 cumulative stars",
+        "at": "2027-01-02T13:46:03.351Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/MaxEllis/OrcaSlicer",
+        "status": "OrcaSlicer · 0 public star events in 48 hours (1 page checked) · 36 cumulative stars",
+        "at": "2027-01-02T13:46:07.967Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/OrcaSlicer/orcaslicer-mcp-skills",
+        "status": "orcaslicer-mcp-skills · 1 public star events in 48 hours (1 page checked) · 21 cumulative stars",
+        "at": "2027-01-02T13:46:09.096Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/DMontgomery40/mcp-3D-printer-server",
+        "status": "mcp-3D-printer-server · 1 public star events in 48 hours (1 page checked) · 294 cumulative stars",
+        "at": "2027-01-02T13:46:10.501Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/codeofaxel/Kiln",
+        "status": "Kiln · 2 public star events in 48 hours (1 page checked) · 347 cumulative stars",
+        "at": "2027-01-02T13:46:15.809Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/ThinkArtWork/Print3D",
+        "status": "Print3D · 1 public star events in 48 hours (1 page checked) · 24 cumulative stars",
+        "at": "2027-01-02T13:46:42.560Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/TheSpaghettiDetective/obico-server",
+        "status": "obico-server · 2 public star events in 48 hours (1 page checked) · 1977 cumulative stars",
+        "at": "2027-01-02T13:46:44.383Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/QuinnDamerell/OctoPrint-OctoEverywhere",
+        "status": "OctoPrint-OctoEverywhere · 0 public star events in 48 hours (1 page checked) · 317 cumulative stars",
+        "at": "2027-01-02T13:46:46.180Z"
+      },
+      {
+        "source": "GitHub",
+        "url": "https://github.com/mixelpixx/KiCAD-MCP-Server",
+        "status": "KiCAD-MCP-Server · 18 public star events in 48 hours (1 page checked) · 4237 cumulative stars",
+        "at": "2027-01-02T13:46:47.765Z"
+      }
+    ]
+  },
+  {
     "date": "2027-01-01",
     "method": "interest-v2",
     "cutoff": "2027-01-01T13:39:26.848Z",
