@@ -377,7 +377,7 @@ test("malformed and out-of-range inputs fail before geometry or memory allocatio
     { x: 110 },
     { template: -1 },
     { thin: 1.2 },
-    { sample: 9 },
+    { sample: 12 },
     { width: 200.1 },
     { height: 2e7 },
     { lines: "A".repeat(241) },

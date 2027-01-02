@@ -8,6 +8,8 @@ import {
   board,
   masks,
   presets,
+  starterPresets,
+  starterPosters,
   samples,
   slugs,
   templates,
@@ -66,7 +68,7 @@ function Preset({
   select: () => void;
 }) {
   const [active, set] = useState(false);
-  const d = presets[index],
+  const d = starterPresets[index],
     name = samples[d.sample];
   const spec = useMemo(
     () => (active ? boardToSpec(board(d)) : null),
@@ -91,12 +93,12 @@ function Preset({
           mode="card"
           spec={spec}
           active={active}
-          posterSrc={"/pcb-art/cards/" + slugs[index] + "-small.webp"}
+          posterSrc={"/pcb-art/cards/" + starterPosters[index] + "-small.webp"}
           posterAlt=""
         />
       </span>
       <span className="pcbTileLabel">
-        {name} <small>{templates[index]}</small>
+        {name} <small>{templates[d.template]}</small>
       </span>
       {selected && (
         <span className="pcbSelected">
@@ -173,14 +175,14 @@ export function ArtPanel({
       )}
       <h3>Remix a starter</h3>
       <div className="pcbGallery">
-        {presets.map((d, i) => (
+        {starterPresets.map((d, i) => (
           <Preset
             key={i}
             index={i}
             selected={
               !draft.art &&
               draft.design.sample === d.sample &&
-              draft.design.template === i
+              draft.design.template === d.template
             }
             select={() => {
               replace({ design: d });

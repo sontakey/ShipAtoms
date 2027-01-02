@@ -1,6 +1,7 @@
 // Original engraving plates. Draw once on the same 0.20 mm grid as the CAM
 // writer. Vary brightness within a layer so moving a cutoff reveals fine detail.
 import type { Design, Point } from "./design";
+import { landmarkPlate } from "./landmarks";
 
 const tau = Math.PI * 2;
 const copper = 178,
@@ -864,6 +865,7 @@ function nocturne(p: Plate) {
 
 const prints = [afterglow, luna, helios, current, nocturne];
 export function engraving(d: Design, W: number, H: number) {
+  if (d.sample >= 9) return landmarkPlate(d, W, H);
   const draw = prints[d.sample - 4];
   if (!draw) return;
   const [w, h] = [

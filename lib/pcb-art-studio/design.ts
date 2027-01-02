@@ -1,4 +1,5 @@
 import { engraving } from "./engravings";
+import { landmarkSamples, landmarkPosters } from "./landmarks";
 import { signature } from "./signature";
 import QRCode from "qrcode";
 export const templates = [
@@ -18,6 +19,7 @@ export const samples = [
   "Helios",
   "Undercurrent",
   "Nocturne",
+  ...landmarkSamples,
 ];
 export const masks = {
   Black: "#191e22",
@@ -83,6 +85,15 @@ export const presets: Design[] = templates.map((_, template) => ({
   windows: template === 4,
   light: template === 4,
 }));
+// Landmark starters sit on the wall-art template at the board's real size.
+export const landmarkPresets: Design[] = [
+  { ...initial, template: 3, sample: 9, thin: 1.6, width: 99, height: 140, mask: "Blue", finish: "ENIG Gold" },
+  { ...initial, template: 3, sample: 10, thin: 1.6, width: 99, height: 99, mask: "Black", finish: "ENIG Gold" },
+  { ...initial, template: 3, sample: 11, thin: 1.6, width: 99, height: 99, mask: "Black", finish: "ENIG Gold" },
+];
+export const starterPresets: Design[] = [...presets, ...landmarkPresets];
+export const starterPosters = [...slugs, ...landmarkPosters];
+
 export type Point = [number, number];
 export const pitch = 0.2;
 const tabOffset = 4.8,
@@ -143,7 +154,8 @@ export function geometry(d: Design) {
       for (let i = 0; i < 6; i++)
         drill(9 + (i % 2) * 2.54, 13 + Math.floor(i / 2) * 2.54, 0.5, 0, true);
   }
-  if (d.template === 3)
+  // Landmark starters are full-bleed art boards, so they skip the wall-art mounting holes.
+  if (d.template === 3 && d.sample < 9)
     for (const x of [6.5, w - 6.5]) for (const y of [6.5, h - 6.5]) drill(x, y);
   // Breakaway tabs are represented by two rows of non-plated perforations.
   // Keep the drills inside the router path and reserve the whole tab for CAM.
