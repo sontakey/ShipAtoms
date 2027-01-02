@@ -1834,3 +1834,9 @@ button.file-download {
 }
 #convert:has(.ohm-results) .seg { margin-bottom: 0; }
 #convert:has(.ohm-results) .seg button { white-space: nowrap; }
+
+.memberLink { font-size: 14px; white-space: nowrap; }
+.memberSave { display: inline-flex; align-items: center; padding: 7px 12px; border: 1px solid #92bca6; background:#e0f5e8; color:#154c39; font:500 13px var(--mono); cursor:pointer; border-radius:5px; white-space:nowrap; }
+.memberSave:disabled { opacity:.55; }
+.studioMember { position:absolute; top:76px; left:20px; z-index:3; }
+@media(max-width:640px){.memberLink{font-size:12px}.studioMember{top:58px;left:12px}}

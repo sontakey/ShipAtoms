@@ -1,3 +1,4 @@
+import { MemberSave } from "@/components/MemberSave";
 import { accountsBySlug } from "@/lib/source";
 import { Avatar } from "@/components/Avatar";
 import { ownerAvatar } from "@/lib/ownerAvatars";
@@ -112,6 +113,7 @@ export default async function Guide({ params }: Props) {
       >
         {g.archived && <p>Archived repository</p>}
         <div className="lead-actions">
+          <MemberSave project={"d:" + href.slice(13)} />
           <ActionLink primary href={repo}>
             View on GitHub
           </ActionLink>

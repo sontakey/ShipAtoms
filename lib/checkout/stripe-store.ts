@@ -90,6 +90,16 @@ export class StripeStore implements CheckoutStore {
   private sent: OutboxEntry[] = [];
   constructor(readonly stripe: Stripe) {}
 
+  async memberOrders(email: string) {
+    if (!email) return [];
+    const orders = [];
+    for await (const session of this.stripe.checkout.sessions.list({status: "complete", limit: 100})) {
+      if (!ours(session) || !paid(session) || (session.customer_details?.email ?? session.customer_email)?.trim().toLowerCase() !== email) continue;
+      const {id, status, shipment, createdAt} = this.orderFrom(session);
+      orders.push({id, status, shipment, createdAt});
+    }
+    return orders;
+  }
   private async paidSessions() {
     const out: Session[] = [];
     for await (const s of this.stripe.checkout.sessions.list({ status: "complete", limit: 100 }))

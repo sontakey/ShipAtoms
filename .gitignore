@@ -19,3 +19,4 @@ __pycache__/
 
 # Local checkout store (orders, test data)
 .data/
+/verification-shots/membership/

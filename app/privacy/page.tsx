@@ -22,6 +22,7 @@ export default function Privacy() {
       <SectionNav label="Privacy policy">
         <a href="#analytics">Analytics</a>
         <a href="#hosting">Hosting</a>
+        <a href="#membership">Membership</a>
         <a href="#newsletter">Newsletter</a>
         <a href="#submissions">Build submissions</a>
         <a href="#mcp">MCP server</a>
@@ -75,6 +76,11 @@ export default function Privacy() {
         and the requested URL, to deliver pages and keep the service secure.
       </p>
 
+      <SectionHeading id="membership">Free accounts</SectionHeading>
+      <p>Clerk handles sign-in and uses cookies to keep you signed in. We keep your saved design links, projects, followed boards and preferences in your private Clerk profile. A separate sa_member cookie helps us show the account link.</p>
+      <p>If you sign in to save something, your tab holds that design link or project name until you reach Account or close the tab. We ignore pending saves after 30 minutes.</p>
+      <p>When checkout is open, we match your verified primary email to Stripe orders, including guest orders. If you request Field Notes, we send your address to Resend. Confirm by email to join the list.</p>
+      <p>To delete your account and saves, open your profile in Account, choose Manage account, then Security and Delete account. Order records stay separate. Use the unsubscribe link in any issue to stop Field Notes.</p>
       <SectionHeading id="newsletter">Field Notes newsletter</SectionHeading>
       <p>
         If you subscribe to ShipAtoms Field Notes, we ask for your email

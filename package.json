@@ -26,7 +26,7 @@
     "perf": "node scripts/lighthouse.mjs",
     "responsive": "node scripts/responsive.mjs",
     "mcp": "node --import tsx scripts/planner-mcp.ts",
-    "test": "node --import tsx --test scripts/pcb-art-studio.test.ts scripts/workbench.test.ts scripts/pillars.test.ts scripts/engineering.test.ts scripts/picks.test.ts scripts/news.test.ts scripts/seo.test.ts scripts/loops.test.ts scripts/programmatic.test.ts scripts/growth.test.ts scripts/flash.test.ts scripts/build-logs.test.ts scripts/finder.test.ts scripts/lessons.test.ts scripts/planner.test.ts scripts/research.test.ts scripts/hacker.test.ts scripts/purchase.test.ts scripts/unified.test.ts scripts/integrity.test.ts scripts/project-motion.test.ts scripts/check-pages.test.mjs scripts/daily.test.mjs scripts/category-score.test.mjs scripts/demos.test.mjs scripts/owner-avatars.test.mjs scripts/copy-style.test.mjs scripts/checkout.test.ts scripts/checkout-render.test.ts",
+    "test": "node --import tsx --test scripts/membership.test.ts scripts/pcb-art-studio.test.ts scripts/workbench.test.ts scripts/pillars.test.ts scripts/engineering.test.ts scripts/picks.test.ts scripts/news.test.ts scripts/seo.test.ts scripts/loops.test.ts scripts/programmatic.test.ts scripts/growth.test.ts scripts/flash.test.ts scripts/build-logs.test.ts scripts/finder.test.ts scripts/lessons.test.ts scripts/planner.test.ts scripts/research.test.ts scripts/hacker.test.ts scripts/purchase.test.ts scripts/unified.test.ts scripts/integrity.test.ts scripts/project-motion.test.ts scripts/check-pages.test.mjs scripts/daily.test.mjs scripts/category-score.test.mjs scripts/demos.test.mjs scripts/owner-avatars.test.mjs scripts/copy-style.test.mjs scripts/checkout.test.ts scripts/checkout-render.test.ts",
     "motion:report": "node --import tsx scripts/motion/report.ts",
     "motion:gallery": "node scripts/motion/gallery.mjs",
     "motion:check": "node scripts/motion/illustrate.mjs check",
@@ -38,6 +38,7 @@
   },
   "dependencies": {
     "@base-ui/react": "1.10.0",
+    "@clerk/nextjs": "^7.15.3",
     "@fontsource/ibm-plex-mono": "^6.0.0",
     "@modelcontextprotocol/sdk": "^1.32.3",
     "esptool-js": "0.8.1",

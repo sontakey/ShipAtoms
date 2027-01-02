@@ -1,4 +1,5 @@
 "use client";
+import { MemberSave } from "./MemberSave";
 import { useEffect, useRef, useState } from "react";
 import { track } from "@/lib/analytics";
 import { ActionButton, ActionLink } from "./ShellKit";
@@ -213,6 +214,7 @@ export default function PcbShareSheet({
                 Copy link
               </ActionButton>
             </div>
+            {draft.art && <MemberSave design={code} />}
             {code.length > 42 && (
               <div className="pcbShort">
                 <small>

@@ -41,6 +41,15 @@ const appRoutes = JSON.parse(readFileSync(".next/app-path-routes-manifest.json",
 for (const [key, path] of Object.entries(appRoutes)) {
   if (!key.endsWith("/page") || path.startsWith("/_")) continue;
   if (["/newsletter/confirmed", "/newsletter/unsubscribed"].includes(path)) continue;
+  if (["/account", "/sign-in/[[...sign-in]]", "/sign-up/[[...sign-up]]"].includes(path)) {
+    const root = "/" + path.split("/")[1];
+    assert.ok((routes.headers ?? []).some(rule =>
+      rule.source === root + "/:path*" &&
+      rule.headers.some(h => /^x-robots-tag$/i.test(h.key) && h.value === "noindex")
+    ), root + " requires noindex");
+    assert.ok(!indexed.has(root), root + " stays out of the sitemap");
+    continue;
+  }
   // Shared snapshots may contain personal artwork. Keep the actual studio
   // indexed, and require an explicit noindex response for its dynamic copies.
   if (path === "/tools/pcb-art-studio/s/[code]") {

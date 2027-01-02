@@ -21,6 +21,7 @@ type Widget = {
   remove: (id: string) => void;
 };
 export default function Signup({
+  memberEmail,
   source,
   sample,
   closing = false,
@@ -28,6 +29,7 @@ export default function Signup({
   legacy = false,
   mock = false,
 }: {
+  memberEmail?: string;
   source: string;
   sample?: string;
   closing?: boolean;
@@ -99,7 +101,7 @@ export default function Signup({
   const [subscriber, setSubscriber] = useState(false);
   const result = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
-    setSubscriber(document.cookie.split("; ").includes("sa_sub=1"));
+    setSubscriber(!memberEmail && document.cookie.split("; ").includes("sa_sub=1"));
   }, []);
   useEffect(() => {
     if (done) result.current?.focus({ preventScroll: true });
@@ -190,7 +192,7 @@ export default function Signup({
               <label htmlFor={id + "-email"}>Email address</label>
               <form
                 method="post"
-                action={legacy ? "/api/subscribe" : "/api/newsletter"}
+                action={memberEmail ? "/api/account" : legacy ? "/api/subscribe" : "/api/newsletter"}
                 aria-busy={busy}
                 onSubmit={async (e) => {
                   e.preventDefault();
@@ -205,13 +207,14 @@ export default function Signup({
                   track("submit");
                   try {
                     const response = await fetch(
-                      legacy ? "/api/subscribe" : "/api/newsletter",
+                      memberEmail ? "/api/account" : legacy ? "/api/subscribe" : "/api/newsletter",
                       {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify({
                           ref: new URLSearchParams(location.search).get("ref"),
                           email: fields.get("email"),
+                          kind: memberEmail ? "newsletter" : undefined,
                           website: fields.get("website"),
                           consent: true,
                           source,
@@ -263,7 +266,8 @@ export default function Signup({
                   required
                   maxLength={254}
                   id={id + "-email"}
-                  readOnly={busy}
+                  defaultValue={memberEmail}
+                  readOnly={busy || !!memberEmail}
                   autoComplete="email"
                   placeholder="you@example.com"
                   aria-describedby={id}

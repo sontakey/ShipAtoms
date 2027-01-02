@@ -26,6 +26,8 @@ const cart = [
   "items",
 ] as const;
 export const events = {
+  sign_up: ["Account created", "method"],
+  login: ["Signed in", "method"],
   studio_template_select: ["Select PCB template", "template"],
   studio_export: [
     "Download artwork",

@@ -1,9 +1,11 @@
+import {memberMode} from "./lib/member-mode";
 import shareImages from "./data/share-images.json";
 import type { NextConfig } from "next";
 const config: NextConfig = {
+  env: { NEXT_PUBLIC_SA_MEMBERS: String(memberMode() !== "off"), NEXT_PUBLIC_SA_MEMBERS_DEMO: String(memberMode() === "demo") },
   async headers() {
     return [
-      ...["/api/context/:path*", "/tools/pcb-art-studio/s/:code", "/pcb-art/checkout/:path*", "/api/checkout/:path*", "/models/microduck/ATTRIBUTION.txt", "/models/showcase/ATTRIBUTION.txt"].map(source => ({
+      ...["/account/:path*", "/sign-in/:path*", "/sign-up/:path*", "/api/account/:path*", "/api/context/:path*", "/tools/pcb-art-studio/s/:code", "/pcb-art/checkout/:path*", "/api/checkout/:path*", "/models/microduck/ATTRIBUTION.txt", "/models/showcase/ATTRIBUTION.txt"].map(source => ({
         source, headers: [{ key: "X-Robots-Tag", value: "noindex" }],
       })),
       {

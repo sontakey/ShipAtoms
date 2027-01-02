@@ -1,6 +1,7 @@
 "use client";
 import { Icon } from "./Icon";
 import { useState, useEffect, useRef, type ComponentProps } from "react";
+import { MemberLink } from "./MemberSave";
 import { Command, openSearch, searchIntent } from "./Command";
 
 type Item = [
@@ -416,6 +417,7 @@ export default function Navigation() {
           <a href="/tools">Tools</a>
         </nav>
         <div className="row gap-3">
+          <MemberLink />
           <a
             className="search"
             {...searchIntent}

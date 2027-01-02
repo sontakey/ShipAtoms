@@ -1,4 +1,5 @@
 "use client";
+import { MemberSave } from "@/components/MemberSave";
 import {
   useCallback,
   useEffect,
@@ -717,6 +718,11 @@ export default function Studio({
               </ActionButton>
             </div>
           </div>
+          {!draft.art && !uploadLink && (
+            <div className="studioMember">
+              <MemberSave design={encodeDesign(d)} disabled={stale} />
+            </div>
+          )}
           <CameraRail
             history={historyTools}
             zoom={[zoomIn, zoomOut]}

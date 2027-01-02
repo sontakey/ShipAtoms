@@ -1,0 +1,135 @@
+main:has(.membership) .nl-tail {
+  display: none;
+}
+.membership {
+  padding-bottom: 80px;
+}
+.memberGrid,
+.memberEntry {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 32px;
+  margin: 24px auto;
+  align-items: start;
+}
+.memberEntry {
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 430px);
+  align-items: center;
+  min-height: 55vh;
+}
+.memberGrid nav {
+  display: block;
+  gap: 0;
+  color: var(--text);
+  position: sticky;
+  top: 90px;
+}
+.memberGrid nav a {
+  display: block;
+  border-left: 3px solid var(--line);
+  padding: 10px 14px;
+  border-radius: 0;
+}
+.memberGrid nav a[aria-current] {
+  border-color: var(--green);
+  color: var(--green);
+  background: var(--tint);
+}
+.memberGrid fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.membership :is(.memberGrid section, .memberEntry > section) {
+  padding: 24px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  margin-bottom: 16px;
+  scroll-margin-top: 115px;
+}
+.membership h2 {
+  font-size: 26px;
+  margin-bottom: 16px;
+}
+.membership h3 {
+  font-size: 21px;
+  margin: 24px 0 10px;
+}
+.membership small {
+  color: var(--dim);
+  font: 12px var(--mono);
+}
+.memberRow,
+.memberIdentity,
+.memberChoices {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+}
+.memberRow {
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.memberRow > :first-child {
+  flex: 1;
+}
+.memberIdentity {
+  justify-content: flex-end;
+}
+.memberChoices {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.membership button[data-kind],
+.memberIdentity > button {
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--green);
+}
+.memberChoices button {
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+.memberChoices button[aria-pressed="true"] {
+  background: var(--tint);
+  border-color: var(--green);
+  box-shadow: inset 3px 0 var(--green);
+}
+.memberGrid p[role="status"]:not(:empty) {
+  position: sticky;
+  top: 100px;
+  background: var(--panel);
+  padding: 10px;
+  z-index: 2;
+}
+@media (max-width: 760px) {
+  .memberEntry,
+  .memberGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .memberGrid nav {
+    display: flex;
+    overflow: auto;
+    top: var(--mobile-header-height, 64px);
+    background: var(--void);
+    z-index: 2;
+  }
+  .memberGrid nav a {
+    padding: 12px 8px;
+    font-size: 13px;
+  }
+  .membership .memberGrid section {
+    padding: 16px;
+  }
+  .memberRow {
+    gap: 8px;
+    font-size: 14px;
+  }
+  .membership h2 {
+    font-size: 22px;
+  }
+}
