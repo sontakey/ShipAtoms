@@ -1,19 +1,19 @@
-export default `Use AI agents for hardware design to draft changes and assemble evidence. Keep the requirements and the tests under separate control. A repeatable check should stop a bad revision automatically, and a person should decide whether the remaining uncertainty is acceptable before any files leave the workshop.
+export default `Use AI agents for hardware design to draft changes and gather evidence. Keep the requirements and tests out of their reach. A repeatable check should stop a bad revision, and a person should accept the remaining risk before any files leave the workshop.
 
 ! [KiCad 9](@cli) can signal a failed rule check to a script. With the violation option enabled, a return code of 5 means it found violations and 0 means it found none.
 ! [JLCPCB’s assembly instructions](@bom) call for component values, reference designators and footprints in the bill of materials. Its [placement file](@place) describes where those parts go.
 
 ## fault | One edit that should stop a release
 
-Imagine a small desk counter with a button on the front. Each press increments a number on the display. The original button goes out of stock. An assistant looking for a replacement finds a switch that fits the same pads on the board but has a shorter stem. The circuit still connects, the cost comes down and the board clears every copper spacing rule. Will the plastic key on the front reach the switch?
+A desk counter’s button switch goes out of stock. An assistant finds a cheaper one that fits the same pads and passes every spacing rule, but has a shorter stem. Will the plastic key still reach it?
 
-This hypothetical change is a good audition for an agent. Give it the two drawings and the current design. Look for a request to check travel with the lid installed. Then withhold one of the drawings. A useful assistant leaves a specific question open. One that fills the blank from the previous part has just made the review harder.
+That is a good test for an agent. With both drawings, it should ask to check travel with the lid on. With one drawing missing, it should leave the question open, not guess.
 
-[Greg Isenberg proposes six workshop roles](@greg) for hardware agents. Start with one assistant and six kinds of output. Split off a role when it needs different permissions or someone else needs to review its work. If every assistant can change what counts as a pass, adding more reviewers won’t protect you.
+[Greg Isenberg proposes six workshop roles](@greg) for hardware agents. Start with one assistant producing six kinds of output. Split off a role when it needs different permissions or a different reviewer. If every agent can redefine a pass, more reviewers won’t help.
 
 ## roles | What can each agent change?
 
-Treat permissions as limits on files, services and credentials. A sentence asking an agent to stay out of the purchasing account is a poor substitute for keeping the account disconnected. Give each task a working copy of the approved inputs and a destination for proposals.
+Enforce permissions with files and credentials, not instructions. Keep the purchasing account disconnected. Give each task a copy of approved inputs and a folder for proposals.
 
 | Role | May write | Required before the next step |
 | Design | Proposed CAD and circuit changes | Before and after drawings showing changed dimensions and adjoining parts |
@@ -23,51 +23,51 @@ Treat permissions as limits on files, services and credentials. A sentence askin
 | Cost | A cost sheet for the proposed quantities | Dated assumptions for scrap, packing, labor and delivery |
 | Order | A local draft package | File list, recipient, quantity and a separate approval record |
 
-For the counter, the designer needs a side view through the button. The person sourcing the switch needs its drawing and the pattern of pads on the board. Neither needs the customer’s address. The order role can assemble an archive without permission to upload it. Give the reviewer access to the original drawings and the reports produced by the checks.
+The designer needs a side view through the button. The sourcer needs the switch drawing. Neither needs the customer’s address, and the order role can build an archive but not upload it.
 
-Compare [AI tools for printed circuit boards](/blog/ai-pcb-design-tools) by what a reviewer can inspect. [Seeed Studio’s KiCad MCP server](@seeed) lets an assistant trace connections in a design. Ask which input the switch reaches, then compare the answer with the original wiring table. Our [KiCad MCP guide](/blog/kicad-mcp) explains how to test that connection between the assistant and the editor.
+Judge [AI tools for printed circuit boards](/blog/ai-pcb-design-tools) by what a reviewer can inspect. With [Seeed Studio’s KiCad MCP server](@seeed), ask which input the switch reaches and compare with the wiring table. Our [KiCad MCP guide](/blog/kicad-mcp) shows how to test it.
 
 ## authority | Where does the expected answer come from?
 
-Write the acceptance conditions before asking for a patch. In this example a resting key must leave the switch released, an ordinary press must register once, and the key must return when a finger lifts. Set mechanical limits using the switch drawing, the housing dimensions and the agreed feel of the assembled product.
+Write acceptance conditions before asking for a patch. Here: the switch rests released, a press registers once, and the key returns. Take limits from the switch drawing and housing.
 
-Keep the original pin map, approved manufacturer part numbers (MPNs), supplier rules and test fixtures in a location the drafting task cannot change. A reviewer can update them through a separate decision. If a replacement requires more travel, the request should say which requirement would change and which old test would fail.
+Keep the pin map, approved manufacturer part numbers (MPNs), supplier rules and test fixtures where the drafting agent can’t edit them. A change request must name the requirement it changes.
 
-Suppose a script reads the current circuit and writes a list of expected connections, then compares that list with the same circuit. If two wires are swapped in the design, both lists will contain the same mistake. The [worked adapter board](/blog/prompt-to-pcb-design#fault) shows how an independent wiring table catches the mistake.
+Don’t let a script derive expected connections from the same circuit it checks. Swapped wires would then appear in both lists. The [worked adapter board](/blog/prompt-to-pcb-design#fault) shows an independent wiring table catching that.
 
 ## gate | Make a clean report mean something precise
 
-At the Bits stage, keep the electronics, housing and firmware for each revision together. If you use [atopile](@ato) or [tscircuit](@tsrepo) to describe circuits in code, ask the assistant to show the changed lines and a drawing. Can you find the same switch in both?
+At the Bits stage, keep each revision’s electronics, housing and firmware together. With [atopile](@ato) or [tscircuit](@tsrepo), ask for the changed lines and a drawing, and find the switch in both.
 
-For the case, [CadQuery](@cad) can export a solid model. In a [build123d](@b123doc) project, dimensions can be variables in a Python program. Give the stem height a name and make two versions with the lid in exactly the same position. The extra gap should be visible when you compare the two versions.
+[CadQuery](@cad) exports solid models, and [build123d](@b123doc) keeps dimensions as Python variables. Make stem height a variable and compare both versions with the lid fixed.
 
-At the DFM Gate, check whether the design is ready to make. For a KiCad board, run the electrical rule check on the circuit diagram and the design rule check on the layout. The electrical check (ERC) can flag wiring problems. The layout check (DRC) covers details such as the gaps between copper tracks. [KiCad’s command-line guide](@cli) describes how to make violations stop an automated job. Record which warnings count and which rules you excluded.
+At the DFM Gate, run KiCad’s electrical rule check (ERC) for wiring and design rule check (DRC) for layout gaps. [KiCad’s command-line guide](@cli) shows how to make violations stop a job. Record which rules you excluded.
 
-Before trusting the automation, use a disposable copy with a deliberate clearance violation. Confirm the expected rule appears and the release stops. Remove a required input and run again. A missing report, a crashed checker and a clean report should lead to three different messages. Only the clean one should advance.
+Prove the gate on a throwaway copy with a deliberate violation, then with a missing input. A missing report, a crashed checker and a clean report should give three different messages. Only the clean one advances.
 
-Now check the parts list. [LCSC](@lcsc) lists tactile switches, the kind that click when pressed. Have the assistant put each candidate’s exact manufacturer part number next to the approved one. Ask for the drawing that gives the stem height. Stock availability alone can’t settle the choice.
+[LCSC](@lcsc) lists tactile switches, the kind that click. Have the assistant list each candidate’s part number beside the approved one, with its stem height drawing.
 
-SW1 is the label for the first switch on this board. Find SW1 once in the list of parts to fit and once in the file telling the assembly machine where to put them. Even if the labels match, a new part number reopens the fit check.
+SW1 is this board’s first switch. Find it once in the bill of materials and once in the placement file. Even if the labels match, a new part number reopens the fit check.
 
 ## travel | A calculation the circuit editor can’t do for you
 
-Here’s a hypothetical check for the desk counter. Suppose the key can travel 1.4 mm before it hits the case. The air gap above the original switch can be as large as 0.4 mm. The switch drawing allows up to 0.8 mm of travel before it registers. That leaves 0.2 mm of travel in the tightest case under these assumptions.
+A made-up check for the counter. The key travels 1.4 mm before it hits the case. The gap above the original switch can reach 0.4 mm, and the switch needs up to 0.8 mm to register. That leaves 0.2 mm in the tightest case.
 
-A stem 0.5 mm shorter increases the largest gap to 0.9 mm. Now the key may need 1.7 mm of movement and the case allows 1.4 mm. The proposed substitution fails by 0.3 mm. Save that calculation with the part change. The next sourcing pass can rule out the same stem before anyone edits the board.
+A stem 0.5 mm shorter raises the largest gap to 0.9 mm. The key may then need 1.7 mm, but the case allows 1.4 mm. The substitution fails by 0.3 mm. Save that math with the part change so the next sourcing pass skips that stem.
 
-Do the opposite check for the tallest stem. Can the lid hold the switch down at rest? Can a hard press push the stem farther than the manufacturer allows? Review force limits too. Then build a sample and observe the switch signal and display together. Two counts from one press suggest a different problem from a key that never reaches the stem. For connected products, specify [what an agent can observe after a press](/blog/agent-native-hardware).
+Check the tallest stem too: the lid must not hold the switch down, and a hard press must not overtravel it. Then build a sample and watch the switch signal and display together. For connected products, define [what an agent can observe after a press](/blog/agent-native-hardware).
 
 ## handoff | Who decides what gets made?
 
-At the Atoms stage, [KiBot](@kibot) can generate manufacturing files from a KiCad project. Start in an empty folder so last week’s files can’t slip into the order. Include the board layers and drills, placement data, bill of materials, enclosure export and firmware identifier as appropriate. Attach the reviewer’s decision to this exact list. A later substitution or regenerated file reopens the affected checks.
+At the Atoms stage, [KiBot](@kibot) generates manufacturing files from a KiCad project. Build into an empty folder so old files can’t slip in. Tie the reviewer’s approval to that exact file list, and reopen checks if anything changes.
 
-Ask a person to compare the archive with the supplier preview and authorize the recipient, quantity and payment separately. [Reviewing a JLCPCB order](/blog/how-to-order-pcb-from-jlcpcb) covers that last inspection. For [custom print orders](/blog/print-on-demand-3d-printing), include the buyer’s confirmed dimensions and the version of the generator as well.
+A person compares the archive with the supplier preview and approves payment separately, as in [reviewing a JLCPCB order](/blog/how-to-order-pcb-from-jlcpcb). For [custom print orders](/blog/print-on-demand-3d-printing), include the buyer’s confirmed dimensions and generator version.
 
-If you’re following the [first-build walkthrough](/blog/what-is-vibe-manufacturing), add just one rule this week. Pick the mistake you’d most regret repeating and make a known bad example stop the next build. For [a hardware startup](/blog/ai-hardware-startup-after-cheap-design), being able to show why you refused a cheaper switch is valuable when the same offer comes back six months later.
+On the [first-build walkthrough](/blog/what-is-vibe-manufacturing), add one rule: make your worst past mistake stop the build. For [a hardware startup](/blog/ai-hardware-startup-after-cheap-design), a record of why you refused a cheaper switch pays off when the offer returns six months later.
 
 ## faq | Frequently asked questions
 
-? Do I need six AI agents for a hardware project? | No. One assistant can draft several artifacts. Split roles when access, review ownership or the cost of sharing context makes it useful.
-? Can another AI agent approve the design? | A second agent can find discrepancies. Keep the acceptance criteria independent, run repeatable checks and assign unresolved engineering decisions to a qualified person.
-? Does a clean board layout check mean the board works? | It means the checker found no reportable violations under the chosen settings. Compare connectivity with the intended circuit and test the assembled product.
+? Do I need six AI agents for a hardware project? | No. One assistant can draft several outputs. Split roles when access, review ownership or context cost make it worthwhile.
+? Can another AI agent approve the design? | A second agent can find discrepancies. Keep acceptance criteria independent, run repeatable checks and leave open engineering decisions to a qualified person.
+? Does a clean board layout check mean the board works? | It means the checker found no violations under your settings. Compare connectivity with the intended circuit and test the assembled product.
 ? When should an order be put on hold? | Pause if a report is missing, an exception is unexplained, a part number changes or the files differ from the approved package.`

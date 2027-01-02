@@ -94,8 +94,8 @@ const isParagraph = (s) => isProse(s) && /[\p{L}\d)][.!?](\s|$)/u.test(s);
 /** Split a file into copy units: { text, line, paragraph }. */
 export function units(file, source) {
   const out = [];
-  // Markdown-style copy: each FAQ, table, list, callout, quote or heading line is its own unit.
-  const LINE_BLOCK = /^\s*(\? |\||[-*] |> |! |#{1,6} )/;
+  // Markdown-style copy: each FAQ, table, bullet or numbered list, callout, quote or heading line is its own unit.
+  const LINE_BLOCK = /^\s*(\? |\||[-*] |\d+\. |> |! |#{1,6} )/;
   const push = (text, line, paragraph = true) => {
     for (const part of String(text).split(/\n\s*\n/)) {
       const lines = part.split("\n");

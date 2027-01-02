@@ -81,51 +81,6 @@
  "lib/ai-categories.ts": {
   "long-paragraph": 2
  },
- "lib/blog/agent.ts": {
-  "long-paragraph": 7
- },
- "lib/blog/benchmarks.ts": {
-  "long-paragraph": 11
- },
- "lib/blog/cad.ts": {
-  "long-paragraph": 13
- },
- "lib/blog/deck.ts": {
-  "long-paragraph": 25
- },
- "lib/blog/demand.ts": {
-  "long-paragraph": 4
- },
- "lib/blog/device.ts": {
-  "long-paragraph": 3
- },
- "lib/blog/dfm.ts": {
-  "long-paragraph": 2
- },
- "lib/blog/espboard.ts": {
-  "long-paragraph": 2
- },
- "lib/blog/home.ts": {
-  "long-paragraph": 20
- },
- "lib/blog/idea.ts": {
-  "long-paragraph": 13
- },
- "lib/blog/picase.ts": {
-  "long-paragraph": 2
- },
- "lib/blog/proof.ts": {
-  "long-paragraph": 1
- },
- "lib/blog/release.ts": {
-  "long-paragraph": 4
- },
- "lib/blog/repair.ts": {
-  "long-paragraph": 9
- },
- "lib/blog/shell.ts": {
-  "long-paragraph": 9
- },
  "lib/build-logs.ts": {
   "long-paragraph": 4
  },

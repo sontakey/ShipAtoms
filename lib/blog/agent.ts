@@ -1,34 +1,34 @@
-export default `A KiCad MCP server gives an AI assistant a set of tools for working with circuit files. Start by letting it read a disposable schematic and report which pins connect. Compare the answer with a known wiring map. Grant write access separately, and keep manufacturing uploads and payment under human control.
+export default `A KiCad MCP server gives an AI assistant tools for working with circuit files. Start small: let it read a disposable schematic and report which pins connect, then check the answer against a wiring map you drew yourself. Grant write access separately. Keep manufacturing uploads and payment under human control.
 
-! [Seeed Studio’s server](@seeed) supports basic analysis on KiCad 8 or newer and specifies KiCad 10 for board generation. Check the specific tools you need against the installed version.
-! With the violations flag enabled, [KiCad 9’s command line](@cli) returns 5 for reported ERC or DRC violations and 0 for a clean check. A command that failed to run needs its own investigation.
+! [Seeed Studio’s server](@seeed) supports basic analysis on KiCad 8 or newer and specifies KiCad 10 for board generation. Check the tools you need against your installed version.
+! With the violations flag on, [KiCad 9’s command line](@cli) returns 5 when ERC or DRC reports violations and 0 for a clean check. A command that failed to run is a separate problem.
 
 ## meaning | What does MCP add to KiCad?
 
-Imagine asking a coding assistant to find every connection to a socket before you move it. If you give it a screenshot, you have to decide how much of the drawing to include. A wire might continue on another sheet. With a suitable tool the assistant can ask for the connections by name and return the pin identifiers you need to check.
+Say you need every connection to a socket before you move it. A screenshot can miss a wire that continues on another sheet. With the right tool, the assistant asks for the connections by name and returns pins you can check.
 
-MCP stands for Model Context Protocol. Its [tools specification](@mcp) describes how a client discovers operations and calls them with structured arguments. Think of the client as the application where you type. A server offers a menu of operations. Each tool on that menu has a name and an input format. The assistant can propose an operation. The client and the permissions of the running process determine what actually happens.
+MCP stands for Model Context Protocol. Its [tools specification](@mcp) defines how a client, the app where you type, finds a server’s named tools and calls them. The assistant proposes a call. The client and the process permissions decide what runs.
 
-The distinction matters when someone says an assistant “supports KiCad.” Opening the board on your screen, reading a saved schematic and generating a fresh project are different jobs. If the server only sees a file, a change sitting unsaved in the editor may be absent from the answer. Save a copy and agree on its name before testing.
+“Supports KiCad” can mean driving the open editor, reading saved files or generating a project. A file reader misses unsaved edits, so save a named copy before you test.
 
 ## choose | Which KiCad MCP server should you try first?
 
-Start with a question you can grade. [Seeed Studio’s repository](@seeed) documents component and net listing, traces from an exported netlist and rule checks through the KiCad command line. A net is a set of points meant to be electrically connected. A netlist records those connections in a form another tool can inspect.
+Start with a question you can grade. [Seeed Studio’s repository](@seeed) lists components and nets, traces an exported netlist and runs rule checks through the KiCad command line. A net is a set of points meant to be connected. A netlist is the file that records them.
 
-There are multiple independent implementations. Compare the [Seeed Studio catalog entry](/projects/seeed-studio--kicad-mcp-server) with [mixelpixx’s entry](/projects/mixelpixx--kicad-mcp-server) and read the [second project’s setup instructions](@mix). Match the repository owner as well as the name. Configuration meant for one project is a poor place to guess how another behaves.
+Several independent servers share the name. Compare the [Seeed Studio entry](/projects/seeed-studio--kicad-mcp-server) with [mixelpixx’s entry](/projects/mixelpixx--kicad-mcp-server) and its [setup instructions](@mix). Match the repository owner, not just the name, and don’t reuse one project’s config for another.
 
 | Server | KiCad target | Read and write access | License |
 | [Seeed Studio](@seeed) | 8+ for analysis, 10 with standard libraries for generation | Reads saved files and runs the CLI. Experimental tools generate schematics and route small boards. | MIT, separate terms for some ST data |
 | [mixelpixx](@mix) | 9 and 10 | Python bindings read and edit designs, including placement and routing. Live editor IPC is experimental. | MIT |
 | [KiCad MCP Pro](https://github.com/oaslananka/kicad-mcp-pro) | [10.0.x primary, 8.x limited to file reads and migration](https://github.com/oaslananka/kicad-mcp-pro/blob/HEAD/compatibility.yaml) | File and CLI review by default. Controlled edits require the build profile and write mode. | AGPL-3.0-only |
 
-IPC means communication with a running application. For a repeatable first review, choose a saved file so you can reopen the exact input after the chat.
+IPC means talking to a running app. For a repeatable first review, use a saved file you can reopen later.
 
-[fabPlane](/software/fabplane--fabdesk) ships two servers. Its desktop release includes fabplane-mcp for designing and checking boards; start it with --mode review for read-only inspection. The separate @fabplane/cli package runs fabplane mcp for parts lists, carts and inventory, and fabplane mcp --desktop adds a bridge to the desktop app.
+[fabPlane](/software/fabplane--fabdesk) ships two servers. The desktop app includes fabplane-mcp for designing and checking boards; --mode review makes it read-only. The @fabplane/cli package runs fabplane mcp for parts lists, carts and inventory, and fabplane mcp --desktop bridges to the desktop app.
 
 ## setup | Connect Seeed Studio to Claude Code or Codex
 
-Use [Seeed’s source install](@seeed) in a fresh Python 3.10+ environment with KiCad 9 on PATH for this analysis exercise. Run these commands in a terminal. Keep the checkout in place because the install is editable.
+Use [Seeed’s source install](@seeed) in a fresh Python 3.10+ environment with KiCad 9 on PATH. Keep the checkout in place, because the install is editable.
 
 ~~~
 git clone https://github.com/Seeed-Studio/kicad-mcp-server.git
@@ -38,7 +38,7 @@ kicad-cli version
 python -c "import sys, kicad_mcp_server; print(sys.executable)"
 ~~~
 
-In your disposable board directory, run just the registration line for your client. Replace /absolute/path/to/python with the last command’s output, keeping the quotes. The client launches the local Python module and exchanges messages over standard input and output.
+In your disposable board folder, run the line for your client. Replace /absolute/path/to/python with the last command’s output and keep the quotes. The client launches the module over standard input and output.
 
 [Claude Code registration](https://code.claude.com/docs/en/mcp)
 
@@ -52,7 +52,7 @@ claude mcp add --transport stdio kicad -- "/absolute/path/to/python" -m kicad_mc
 codex mcp add kicad -- "/absolute/path/to/python" -m kicad_mcp_server
 ~~~
 
-Restart the client and look for list_schematic_components in its tools. Try the adapter prompt below before authorizing writes.
+Restart the client and look for list_schematic_components in its tools. Try the adapter prompt below before you allow writes.
 
 | Connection symptom | Check first | Next step |
 | Server exits at launch | Repeat the Python import above with the configured executable | Correct the interpreter path and restart the client |
@@ -60,7 +60,7 @@ Restart the client and look for list_schematic_components in its tools. Try the 
 | Full board analysis fails | Can the selected Python import pcbnew? | Use the KiCad-compatible interpreter described by [Seeed](@seeed) |
 | Nets look unchanged | Compare the saved file path and export time | Save and regenerate the netlist from that copy |
 
-Write down the installed KiCad version, server revision, client and project copy. Check the setup instructions for dependencies on KiCad’s Python environment. Seeed distinguishes the environment for full PCB analysis from access to the command line. Test the smallest operation first. Reinstalling an entire editor because an assistant cannot find a file makes diagnosis harder.
+Note the KiCad version, server revision, client and project copy. Full PCB analysis needs KiCad’s Python; rule checks need only the command line. Test the smallest operation first.
 
 | Question | Smallest useful permission | Evidence to ask for |
 | Which connector symbols are present? | Read the saved schematic | References and values with the input path |
@@ -71,26 +71,28 @@ Write down the installed KiCad version, server revision, client and project copy
 
 ## test | How do you test a server without risking a board?
 
-Use the unpowered adapter from the [first PCB walkthrough](/blog/prompt-to-pcb-design). Two connectors are enough. Draw a line on paper for each intended connection and keep this answer sheet out of the prompt. Label both ends, including the connector reference. A bare “pin one” is ambiguous as soon as you have two connectors.
+Use the unpowered two-connector adapter from the [first PCB walkthrough](/blog/prompt-to-pcb-design). On paper, draw each intended connection and label both ends with the connector reference, since “pin one” is ambiguous with two connectors. Keep this answer sheet out of the prompt.
 
-Work in a fresh folder with no customer files, credentials or factory access. Restrict the process to that folder using the controls you have available. A sentence asking for read-only behavior is a useful instruction to the assistant. It cannot restrict what the server process can open. If you cannot enforce the boundary, use a non-sensitive example in an isolated environment or stay with the editor.
+Work in a fresh folder with no customer files, credentials or factory access. Asking for read-only behavior doesn’t stop the server opening files, so enforce the limit or use a harmless example in an isolated environment.
 
-Try this request with just the listing operations enabled.
+Try this request with only the listing tools enabled.
 
 > Inspect the saved adapter schematic. Return the component references and the names of the nets you can actually read. Identify the input file. If you cannot see pin endpoints, say so. Stop before exporting or changing anything.
 
-[Seeed’s examples](https://github.com/Seeed-Studio/kicad-mcp-server/blob/HEAD/docs/USAGE.md) call the listing tools list_schematic_components and list_schematic_nets. Check the client’s activity log. Did it invoke a listing tool? Did the response identify the intended copy? Keep an answer that says “endpoints unavailable” separate from one that says “no connections.” They call for very different next steps.
+[Seeed’s examples](https://github.com/Seeed-Studio/kicad-mcp-server/blob/HEAD/docs/USAGE.md) call the listing tools list_schematic_components and list_schematic_nets. Check the client’s activity log: did it call a listing tool, and did it read the right copy? “Endpoints unavailable” and “no connections” are different answers with different next steps.
 
-Now supply a matching netlist or authorize a fresh export into the test folder. Ask for each pin on one connector and the far end of its net. Compare every row to the paper map. Repeat after swapping two connections in a second copy, saving it and regenerating the netlist. If you get the original answer twice, check for a stale export before blaming the model.
+Next, supply a matching netlist or allow a fresh export into the test folder. Ask for each pin on one connector and the far end of its net. Compare every row to the paper map.
+
+Then swap two connections in a second copy, save it and regenerate the netlist. If the answer doesn’t change, check for a stale export before blaming the model.
 
 ## adapter | Build a two-connector adapter in KiCad 9
 
-This illustrative exercise uses the [KiCad editor workflow](https://docs.kicad.org/9.0/en/getting_started_in_kicad/getting_started_in_kicad.html). Keep the server in a review role.
+This practice exercise follows the [KiCad editor workflow](https://docs.kicad.org/9.0/en/getting_started_in_kicad/getting_started_in_kicad.html). Keep the server in a review role.
 
 1. Create an adapter project. Draw two two-pin connectors, J1 and J2. Wire pin 1 to pin 1 and pin 2 to pin 2. Label the nets A and B, assign matching footprints and save.
-2. Export the netlist with the command below. Have the assistant trace A and B. Compare all four endpoints with the drawing and run the schematic electrical check below before layout.
+2. Export the netlist with the command below. Have the assistant trace A and B, compare all four endpoints with your drawing and run the schematic check from the next section.
 3. Choose Tools → Update PCB from Schematic. Draw a closed outline on Edge.Cuts. Place the connectors on opposite edges and inspect pin 1 from the mating side.
-4. Route each connection along its guide line. Save the board and run the independent checks below. Inspect any remaining unrouted connections before exporting.
+4. Route each connection along its guide line. Save the board, run the checks below and inspect any unrouted connections before exporting.
 
 ~~~
 kicad-cli sch export netlist --output adapter.net adapter.kicad_sch
@@ -98,48 +100,52 @@ kicad-cli sch export netlist --output adapter.net adapter.kicad_sch
 
 ## checks | Can an AI assistant verify its own PCB edits?
 
-A good review uses evidence the design author cannot silently redefine. Keep your intended pin map outside the working copy. Run the checks yourself against the saved candidate and keep the raw reports. These are example commands for KiCad 9, run from the disposable directory using the filenames shown.
+Use evidence the design author can’t quietly redefine. Keep your pin map outside the working copy, run these KiCad 9 checks yourself on the saved candidate and keep the raw reports.
 
 ~~~
 kicad-cli sch erc --exit-code-violations -o adapter-erc.rpt adapter.kicad_sch
 kicad-cli pcb drc --exit-code-violations -o adapter-drc.rpt adapter.kicad_pcb
 ~~~
 
-Inspect the result of each command separately. [KiCad’s CLI manual](@cli) describes the flags and severity filters. Check the rule settings and any exclusions in the change set. A warning that disappears because a rule changed deserves a review of that rule.
+[KiCad’s CLI manual](@cli) explains the flags and severity filters. Check the change set for edited rules or exclusions. A warning that vanished because a rule changed needs a look.
 
-[ERC and DRC](/glossary/erc-drc) answer different questions about electrical rules and board geometry. A perfectly spaced trace can connect the wrong contacts if the drawing specifies the wrong net. Keep the deliberately swapped copy as a test of your review. The paper comparison should reject it even if the automated reports look fine.
+[ERC and DRC](/glossary/erc-drc) check electrical rules and board geometry. Neither catches a well-spaced trace on the wrong net. Your paper map should reject the swapped copy even when both reports pass.
 
-For a proposed edit, diff the source and inspect the rendered board. Ask where the plug goes and which way the cable leaves. A connector can be electrically plausible and impossible to reach after assembly. The [AI PCB tools comparison](/blog/ai-pcb-design-tools) covers what routing benchmarks actually measure.
+For a proposed edit, diff the source and look at the rendered board. Check where the plug goes and which way the cable leaves. A connector can be electrically fine and unreachable after assembly. The [AI PCB tools comparison](/blog/ai-pcb-design-tools) covers what routing benchmarks actually measure.
 
 ## outputs | Inspect Gerbers and a bill of materials
 
-After review, use [KiCad 9’s export commands](@cli) on the same revision. Use an empty output folder for the Gerbers so older plots cannot mask a missing layer.
+After review, run [KiCad 9’s export commands](@cli) on the same revision. Plot Gerbers into an empty folder so old plots can’t hide a missing layer.
 
 ~~~
 kicad-cli pcb export gerbers --output plots/ adapter.kicad_pcb
 kicad-cli sch export bom --output adapter.csv adapter.kicad_sch
 ~~~
 
-Open the plots in Gerber Viewer. Check the outline, pad openings and copper against the connector orientation. Find J1 and J2 in the CSV and compare their values and footprints. These are practice outputs. Drills require a separate export and a fabricator may require additional files.
+Open the plots in Gerber Viewer and check the outline, pad openings and copper against the connector orientation. In the CSV, compare the values and footprints of J1 and J2. These are practice outputs: drills need a separate export, and a fabricator may ask for more files.
 
 ## permissions | What changes when you connect a fab or a 3D printer?
 
-A local report and a supplier quote can look identical in a chat transcript. Inspect the destination before approving a call. A quote may require sending geometry outside your computer. A local operation can still change a preset you rely on for tomorrow’s print.
+In a chat, a local report and a supplier quote look alike. Check the destination before you approve a call: a quote may send geometry off your computer, and a local call can overwrite a preset.
 
 | Interface | Documented action | Where to pause |
 | [PrusaSlicer 3.0.0-beta1](@prusa) | Change presets, slice and inspect a preview | Before saving over a profile or exporting machine instructions |
 | [OSH Cut](@osh) | Check metal parts and build a priced cart | Before disclosing any part file |
 | [Slant 3D](@slant) | Quote an STL and provide a checkout path | Before upload, then again at checkout |
 
-The PrusaSlicer beta release notes say the server starts disabled, accepts local connections only and requires an API key by default. Check the notes for your version before relying on those defaults. Keep credentials out of project notes. Use a separate test profile and inspect the slice preview before you consider any physical run.
+PrusaSlicer’s beta notes say its server starts disabled, accepts only local connections and requires an API key by default. Confirm this for your version. Keep credentials out of project notes, use a test profile and check the slice preview before any physical run.
 
-A [fab MCP](/glossary/fab-mcp) can put an external service one decision away from a local design. Review the [factory interface guide](/guides/fab-mcps-and-apis) before choosing a server from the [fab MCP directory](/fab-mcps). Ask who receives the geometry and whether you have permission to share it. A cart is already further along than an estimate on paper. Keep payment details outside the agent’s workspace. For [a device an agent can operate](/blog/agent-native-hardware#permissions), set a separate limit on the physical action itself.
+A [fab MCP](/glossary/fab-mcp) puts an outside service one decision away from your design. Read the [factory interface guide](/guides/fab-mcps-and-apis) before picking a server from the [fab MCP directory](/fab-mcps). Ask who receives the geometry and whether you may share it.
+
+A cart is closer to an order than an estimate is. Keep payment details out of the agent’s workspace. For [a device an agent can operate](/blog/agent-native-hardware#permissions), set a separate limit on the physical action.
 
 ## handoff | What should a hardware agent leave for the next person?
 
-Keep a small handoff note beside the review reports. Include the source revision, the last netlist export and the exact operations you approved. If several tools share the job, assign [a separate output to each design role](/blog/ai-agents-for-hardware-design#roles). Name the remaining disagreement in plain language. “J2 pin one appears on the wrong end when viewed from the cable side” tells the reviewer where to look.
+Leave a short note beside the review reports: the source revision, the last netlist export and the exact operations you approved. If several tools share the job, give [each design role a separate output](/blog/ai-agents-for-hardware-design#roles).
 
-For a first trial, judge the tool by how quickly another person can reproduce the answer after closing the chat. If they can open the same drawing, follow a named net and spot the swapped pair, you have a useful review aid. If the only surviving evidence is a confident paragraph, repeat the exercise with a narrower question.
+State any open disagreement plainly. “J2 pin one appears on the wrong end when viewed from the cable side” tells the reviewer where to look.
+
+Judge a trial by whether someone else can reproduce the answer after the chat closes. If they can follow a named net and spot the swapped pair, the tool helps. If only a confident paragraph survives, ask a narrower question.
 
 ## faq | Frequently asked questions
 
@@ -149,7 +155,7 @@ For a first trial, judge the tool by how quickly another person can reproduce th
 ? Can I use KiCad MCP with Codex? | Yes. Register the Seeed Python module as a [local stdio server in Codex](https://developers.openai.com/codex/mcp/).
 ? Is KiCad MCP free? | [mixelpixx](@mix) publishes its server under MIT. Check model and client charges separately.
 ? Can I use a KiCad MCP server with Claude? | Yes. [Claude Code](https://code.claude.com/docs/en/mcp) can launch the Seeed module over stdio. Review the operations it exposes and start with a sample project.
-? Is a KiCad plugin required for MCP? | It depends on the implementation and operation. Check whether the tool reads files, runs KiCad’s command line or needs access to the running editor.
-? Does a local MCP server keep my design private? | Local execution alone cannot establish that. Check what the client sends to its model provider and whether individual tools contact external services.
+? Is a KiCad plugin required for MCP? | It depends on the server. Check whether each tool reads files, runs KiCad’s command line or needs the running editor.
+? Does a local MCP server keep my design private? | Not on its own. Check what the client sends to its model provider and whether any tool contacts outside services.
 ? Should an assistant order the board after DRC passes? | No. Review connectivity against the intended circuit, inspect the exact manufacturing files and have a person approve the recipient, order and payment.`
 

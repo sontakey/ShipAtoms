@@ -127,3 +127,9 @@ test("example prompt lines skip only the length rule", () => {
   assert.equal(check("a.ts", "export default `> Draft a seamless board — with two headers.`;").counts["em-dash"], 1);
   assert.equal(check("a.ts", "export default `> Draft a seamless board with two headers.`;").counts["ai-tell"], 1);
 });
+
+test("numbered list lines are scored on their own", () => {
+  const steps = Array.from({ length: 5 }, (_, i) => `${i + 1}. Step ${i} checks one plain thing about the printed part before you go on.`).join("\n");
+  assert.equal(check("a.ts", "export default `" + steps + "`;").counts["long-paragraph"], 0);
+  assert.equal(check("a.ts", "export default `1. " + long + "`;").counts["long-paragraph"], 1);
+});
