@@ -1,3 +1,4 @@
+import { saveError, sameOriginJson } from "@/lib/member-security";
 import { resolveDraft, storedCode } from "@/lib/pcb-art-studio/storage";
 import { POST as subscribe } from "@/app/api/newsletter/route";
 import { clerkClient } from "@clerk/nextjs/server";
@@ -9,14 +10,7 @@ import { platforms } from "@/lib/platforms";
 export async function POST(req: Request) {
   const fail = (message: string, status = 400) =>
     Response.json({ message }, { status });
-  if (
-    !["http://", "https://"].some(
-      (scheme) =>
-        req.headers.get("origin") === scheme + req.headers.get("host"),
-    ) ||
-    req.headers.get("content-type") !== "application/json"
-  )
-    return fail("Invalid request.", 403);
+  if (!sameOriginJson(req)) return fail("Invalid request.", 403);
   const account = await identity();
   if (!account) return fail("Sign in first.", 401);
   const { user, member } = account;
@@ -53,18 +47,16 @@ export async function POST(req: Request) {
       new Set(platforms.map((p) => p.slug)),
       uploadedName,
     );
-    budget({
-      privateMetadata: { ...user?.privateMetadata, shipatoms: next },
-      publicMetadata: user?.publicMetadata,
-      unsafeMetadata: user?.unsafeMetadata,
-    });
-  } catch (error) {
-    return fail(
-      error instanceof Error &&
-        /^(Storage full|Limit reached)/.test(error.message)
-        ? error.message
-        : "Check your selection.",
+    budget(
+      {
+        privateMetadata: { ...user?.privateMetadata, shipatoms: next },
+        publicMetadata: user?.publicMetadata,
+        unsafeMetadata: user?.unsafeMetadata,
+      },
+      8192,
     );
+  } catch (error) {
+    return saveError(error);
   }
   const res = NextResponse.json({ ok: true });
   if (user)

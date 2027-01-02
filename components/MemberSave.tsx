@@ -11,7 +11,24 @@ export function MemberLink() {
       );
   }, []);
   return enabled ? (
-    <a className="memberLink" href={signed ? "/account" : "/sign-in"}>
+    <a
+      aria-label={signed ? "Account" : "Sign in"}
+      className="memberLink"
+      href={signed ? "/account" : "/sign-in"}
+    >
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="7.5" r="3.8" />
+        <path d="M4.5 20v-1.2a7.7 5.3 0 0 1 15 0V20" />
+      </svg>
       {signed ? "Account" : "Sign in"}
     </a>
   ) : null;
@@ -19,6 +36,7 @@ export function MemberLink() {
 export async function update(kind: string, value: string) {
   const res = await fetch("/api/account", {
     method: "POST",
+    credentials: "same-origin",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ kind, value }),
   });

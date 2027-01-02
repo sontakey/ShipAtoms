@@ -1,13 +1,19 @@
 import { notFound, redirect } from "next/navigation";
 import { memberMode } from "@/lib/member-mode";
-import { identity, catalog, feed } from "@/lib/member-server";
+import { identity, feed } from "@/lib/member-server";
 import { platforms } from "@/lib/platforms";
-import { releases, originalPath } from "@/lib/pcb-art-studio/originals";
+import {
+  releases,
+  originalImage,
+  originalPath,
+} from "@/lib/pcb-art-studio/originals";
 import { checkoutEnabled } from "@/lib/checkout/flags";
 import { stripeClient } from "@/lib/checkout/stripe";
 import { StripeStore } from "@/lib/checkout/stripe-store";
 import { MemberAuth } from "@/components/MemberAuth";
-import { Breadcrumb, PageHero } from "@/components/PageKit";
+import { MemberHero } from "@/components/MemberEntry";
+import { BoardCard, ProjectCard } from "./Cards";
+import { Breadcrumb } from "@/components/PageKit";
 import { ready } from "@/lib/newsletter/transport.mjs";
 import Signup from "@/components/Signup";
 import { Actions } from "./Actions";
@@ -52,20 +58,11 @@ export default async function Account() {
         <h2>
           Saved designs <small>{m.designs.length} / 25</small>
         </h2>
-        {m.designs.map((d) => {
-          const path = "/tools/pcb-art-studio/s/" + d.code;
-          return (
-            <div className="memberRow" key={d.code}>
-              <a href={path}>{d.name}</a>
-              <button data-kind="copy" value={path}>
-                Copy link
-              </button>
-              <button data-kind="delete" value={d.code}>
-                Delete
-              </button>
-            </div>
-          );
-        })}
+        <div className="memberCards">
+          {m.designs.map((d) => (
+            <BoardCard key={d.code} {...d} />
+          ))}
+        </div>
         {!m.designs.length && (
           <a href="/tools/pcb-art-studio">Start a design in PCB Art Studio</a>
         )}
@@ -74,17 +71,11 @@ export default async function Account() {
         <h2>
           Saved projects <small>{m.projects.length} / 50</small>
         </h2>
-        {m.projects.map(({ slug }) => {
-          const p = catalog.get(slug);
-          return (
-            <div className="memberRow" key={slug}>
-              {p ? <a href={p.href}>{p.name}</a> : <span>{slug}</span>}
-              <button data-kind="remove" value={slug}>
-                Remove
-              </button>
-            </div>
-          );
-        })}
+        <div className="memberCards">
+          {m.projects.map(({ slug }) => (
+            <ProjectCard key={slug} slug={slug} saved />
+          ))}
+        </div>
         {!m.projects.length && <a href="/catalog">Find a project to save</a>}
       </section>
       <section id="devices">
@@ -97,6 +88,12 @@ export default async function Account() {
               value={p.slug}
               aria-pressed={m.follows.includes(p.slug)}
             >
+              <img
+                width="36"
+                height="26"
+                alt=""
+                src={`/logos/${p.slug}.${["arduino", "adafruit"].includes(p.slug) ? "svg" : "png"}`}
+              />
               {p.name}
             </button>
           ))}
@@ -107,12 +104,11 @@ export default async function Account() {
             {!items.length && (
               <p>Follow a board to see recent project updates here.</p>
             )}
-            {items.map((p) => (
-              <div className="memberRow" key={p.slug}>
-                <a href={"/projects/" + p.slug}>{p.name}</a>
-                <small>{p.pushed.slice(0, 10)}</small>
-              </div>
-            ))}
+            <div className="memberCards">
+              {items.map((p) => (
+                <ProjectCard key={p.slug} slug={p.slug} />
+              ))}
+            </div>
           </>
         )}
       </section>
@@ -134,7 +130,10 @@ export default async function Account() {
         {m.preferences.pcbArtDrops &&
           releases.map((r) => (
             <div className="memberRow" key={r.slug}>
-              <a href={originalPath(r)}>{r.name}</a>
+              <a href={originalPath(r)}>
+                <img width="100" alt="" src={originalImage(r, "card")} />
+                {r.name}
+              </a>
             </div>
           ))}
         <h3>Weekly email</h3>
@@ -167,16 +166,7 @@ export default async function Account() {
   return (
     <article className="wrap membership">
       <Breadcrumb>Account</Breadcrumb>
-      <PageHero
-        art="projects"
-        summary={
-          user
-            ? "Your saved work and board updates."
-            : "Local preview with sample saves."
-        }
-      >
-        My account
-      </PageHero>
+      <MemberHero />
       {user ? <MemberAuth>{body}</MemberAuth> : body}
     </article>
   );

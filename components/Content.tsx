@@ -654,8 +654,8 @@ export function Project({ slug }: { slug: string }) {
             </ActionLink>
             <ActionLink href="/microduck">Explore Microduck</ActionLink>
             {hasLogs && <ActionLink href="#build-logs">Build logs</ActionLink>}
+            <MemberSave project={p.slug} />
           </div>
-          <MemberSave project={p.slug} />
           <SaveProject path={card.href} />
         </DetailIntro>
         <DemoStrip project={slug} />
@@ -870,8 +870,8 @@ export function Project({ slug }: { slug: string }) {
           ) : (
             docs && <ActionLink href={docs}>Docs</ActionLink>
           )}
+          <MemberSave project={p.slug} />
         </div>
-        <MemberSave project={p.slug} />
         <SaveProject path={card.href} />
       </DetailIntro>
       <Build

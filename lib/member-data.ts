@@ -33,8 +33,17 @@ export function verifiedEmail(
     ? address.emailAddress.trim().toLowerCase()
     : "";
 }
-export function budget(metadata: unknown) {
-  if (new TextEncoder().encode(JSON.stringify(metadata)).length > 6500)
+const utf8 = new TextEncoder();
+export const memberLimits = {
+  bytes: 7000,
+  code: 4096,
+  name: 80,
+  slug: 96,
+  platform: 48,
+} as const;
+// Count escapes, field names, timestamps and punctuation as Clerk receives them.
+export function budget(metadata: unknown, limit: number = memberLimits.bytes) {
+  if (utf8.encode(JSON.stringify(metadata)).length > limit)
     throw Error("Storage full. Remove a save or shorten the design.");
 }
 export function changeMember(
@@ -49,6 +58,16 @@ export function changeMember(
   const { kind, value } = action as Record<string, unknown>;
   const now = Date.now();
   if (typeof value !== "string" || !value) throw Error("Missing value.");
+  const cap =
+    kind === "design"
+      ? memberLimits.code
+      : kind === "project"
+        ? memberLimits.slug
+        : kind === "follow"
+          ? memberLimits.platform
+          : undefined;
+  if (cap && utf8.encode(value).length > cap)
+    throw Error("Limit reached. Shorten this item.");
   switch (kind) {
     case "design": {
       let title = uploadedName;
@@ -57,10 +76,19 @@ export function changeMember(
         if (encodeDesign(d) !== value) throw Error("Invalid design.");
         title = d.title;
       }
+      let name = "";
+      for (const char of title.trim() || "PCB design") {
+        if (
+          name.length >= 40 ||
+          utf8.encode(name + char).length > memberLimits.name
+        )
+          break;
+        name += char;
+      }
       m.designs = [
         {
           code: value,
-          name: (title.trim() || "PCB design").slice(0, 40),
+          name,
           savedAt: now,
         },
         ...m.designs.filter((x) => x.code !== value),

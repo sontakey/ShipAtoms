@@ -7,15 +7,11 @@ main:has(.membership) .nl-tail {
 .memberGrid,
 .memberEntry {
   display: grid;
-  grid-template-columns: 190px minmax(0, 1fr);
-  gap: 32px;
   margin: 24px auto;
   align-items: start;
 }
 .memberEntry {
-  grid-template-columns: minmax(0, 1fr) minmax(320px, 430px);
   align-items: center;
-  min-height: 55vh;
 }
 .memberGrid nav {
   display: block;
@@ -42,7 +38,6 @@ main:has(.membership) .nl-tail {
   margin: 0;
 }
 .membership :is(.memberGrid section, .memberEntry > section) {
-  padding: 24px;
   background: var(--panel);
   border: 1px solid var(--line);
   margin-bottom: 16px;
@@ -118,18 +113,303 @@ main:has(.membership) .nl-tail {
     background: var(--void);
     z-index: 2;
   }
-  .memberGrid nav a {
-    padding: 12px 8px;
-    font-size: 13px;
-  }
-  .membership .memberGrid section {
-    padding: 16px;
-  }
+
   .memberRow {
     gap: 8px;
     font-size: 14px;
   }
-  .membership h2 {
-    font-size: 22px;
+}
+.memberHero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 5%;
+  min-height: 160px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse at 83% 120%, #ffc99e55, transparent 42%),
+    radial-gradient(#497f6322 0.85px, transparent 1px) 0 0/16px 16px,
+    linear-gradient(110deg, var(--panel), var(--tint));
+}
+.memberHero img {
+  width: 34%;
+  height: 172px;
+  object-fit: contain;
+}
+.memberHero small,
+.memberEntry section small {
+  color: var(--green);
+  letter-spacing: 0.1em;
+  font-size: 11px;
+}
+.memberHero h1 {
+  font-size: clamp(32px, 3.5vw, 52px);
+  letter-spacing: -0.045em;
+  line-height: 1.03;
+  margin: 10px 0;
+  font-weight: 500;
+}
+.memberHero p,
+.memberEntry section p {
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--dim);
+  max-width: 39ch;
+}
+.memberEntry {
+  max-width: 1020px;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  min-height: 0;
+  margin: 6vh auto 11vh;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  align-items: center;
+}
+.memberEntry .memberHero {
+  flex-direction: column-reverse;
+  gap: 20px;
+  align-items: start;
+  justify-content: center;
+  padding: 40px 10%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+}
+.memberEntry .memberHero img {
+  width: 100%;
+  height: 235px;
+}
+.membership .memberEntry > section {
+  padding: 12%;
+  margin: 0;
+  border: 0;
+}
+.memberEntry > div:not(.memberHero) {
+  justify-self: center;
+}
+.memberEntry h2 {
+  font-size: 38px;
+  margin: 14px 0;
+}
+.memberEntry .memberSave {
+  display: flex;
+  justify-content: space-between;
+  background: #126348;
+  color: #fff;
+  padding: 14px 18px;
+  margin: 30px 0 12px;
+  font-size: 16px;
+  font-weight: 500;
+}
+.memberEntry section .memberNote {
+  font-size: 13px;
+}
+.memberGrid {
+  margin-top: 20px;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 26px;
+}
+.membership .memberGrid section {
+  padding: 18px 22px;
+  border-radius: 10px;
+}
+.memberGrid h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 23px;
+  margin-bottom: 14px;
+}
+.memberCards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.memberCard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--panel);
+}
+.memberCard > a {
+  display: block;
+  flex: 1;
+}
+.memberCard strong {
+  display: block;
+  padding: 10px 12px 0;
+  font-weight: 500;
+  line-height: 1.24;
+  overflow-wrap: anywhere;
+}
+.memberCard > a:hover strong {
+  color: var(--green);
+}
+.boardImage,
+.projectImage {
+  position: relative;
+  height: clamp(112px, 8.8vw, 150px);
+  background:
+    radial-gradient(#52735e20 0.8px, transparent 1px) 0 0/14px 14px,
+    linear-gradient(130deg, #f3faf7, #e3f1e9);
+  padding: 8px;
+}
+.memberCard:nth-child(3n + 2) .boardImage {
+  background-color: #ffe3ca;
+  background-blend-mode: normal, multiply;
+}
+.memberCard:nth-child(3n) .boardImage {
+  background-color: #e3ecff;
+  background-blend-mode: normal, multiply;
+}
+.memberCard img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.projectImage small {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 3px 6px;
+  background: var(--panel);
+}
+.cardActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 12px 10px;
+}
+.cardActions small {
+  font-size: 11px;
+}
+.memberChoices button[data-kind="follow"] {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 9px 12px;
+  color: var(--text);
+}
+.memberChoices img {
+  object-fit: contain;
+  background: #fff;
+  padding: 3px;
+  border-radius: 3px;
+  width: 40px;
+  height: 28px;
+}
+.memberGrid nav a[aria-current] {
+  border-radius: 0;
+}
+@media (max-width: 960px) {
+  .memberCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .memberGrid {
+    gap: 14px;
+    grid-template-columns: 138px minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .memberGrid,
+  .memberEntry {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 12px;
+  }
+  .memberEntry .memberHero {
+    gap: 8px;
+    padding: 18px 24px 24px;
+  }
+  .memberEntry .memberHero img {
+    height: 150px;
+  }
+  .membership .memberEntry > section {
+    padding: 24px;
+  }
+  .memberEntry .memberSave {
+    margin-top: 18px;
+  }
+  .memberHero {
+    min-height: 142px;
+    gap: 4px;
+    padding: 12px 16px;
+  }
+  .memberHero img {
+    width: 36%;
+    height: 126px;
+  }
+  .memberHero h1 {
+    font-size: 29px;
+    margin: 6px 0;
+  }
+  .memberHero small {
+    font-size: 9px;
+  }
+  .memberHero p {
+    font-size: 14px;
+  }
+  .memberGrid nav {
+    padding: 4px 0;
+  }
+  .memberGrid nav a {
+    font-size: 12px;
+    padding: 9px 7px;
+  }
+  .membership .memberGrid section {
+    padding: 12px;
+  }
+  .memberGrid h2 {
+    font-size: 20px;
+  }
+  .memberCards {
+    gap: 10px;
+  }
+  .memberCard strong {
+    font-size: 14px;
+    padding: 8px 7px 0;
+  }
+  .cardActions {
+    padding: 6px 7px 9px;
+    flex-wrap: wrap;
+  }
+  .cardActions button[data-kind] {
+    font-size: 12px;
+  }
+  .boardImage,
+  .projectImage {
+    height: 98px;
+    padding: 4px;
+  }
+  .memberChoices button[data-kind="follow"] {
+    padding: 7px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 600px) {
+  #designs .memberCards {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding-bottom: 5px;
+    scrollbar-width: thin;
+  }
+  #designs .memberCard {
+    flex: 0 0 max(143px, 45%);
+    scroll-snap-align: start;
+  }
+  .memberGrid > div {
+    min-width: 0;
+  }
+  .memberGrid fieldset {
+    width: 100%;
   }
 }

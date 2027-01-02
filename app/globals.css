@@ -1840,3 +1840,5 @@ button.file-download {
 .memberSave:disabled { opacity:.55; }
 .studioMember { position:absolute; top:76px; left:20px; z-index:3; }
 @media(max-width:640px){.memberLink{font-size:12px}.studioMember{top:58px;left:12px}}
+.memberLink { display:inline-flex; gap:5px; align-items:center; }
+@media(max-width:430px){.memberLink{font-size:0;gap:0}.memberLink svg{width:20px}}
