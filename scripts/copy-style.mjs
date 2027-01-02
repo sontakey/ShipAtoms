@@ -36,6 +36,15 @@ export const VERBATIM = {
   "data/authors.json": { bio: always },
   "data/research.json": { title: always },
 };
+// Records that no page renders, so they are not page copy. Each entry names one
+// key in one file and why it is left as written.
+export const NOT_RENDERED = {
+  // Model verification notes required by AGENTS.md, read by reviewers, not shown on pages.
+  "data/3d-models-registry.json": ["description", "comparisonNotes"],
+  // Copied from the platform tracker export by scripts/refresh-vibe-platforms.mjs.
+  // The next refresh overwrites any edit, and no page shows this field.
+  "data/vibe-platforms.json": ["notable_news"],
+};
 // U+2014 and its HTML entity forms, which data strings can carry into rendered HTML.
 const EM_DASH = /\u2014|&mdash;|&#8212;|&#x2014;/gi;
 
@@ -108,7 +117,8 @@ export function units(file, source) {
     const lines = source.split("\n");
     let i = 0;
     const rules = VERBATIM[file] ?? {};
-    const isVerbatim = (k, x) => typeof x === "string" && Object.hasOwn(rules, k) && rules[k](x);
+    const hidden = new Set(NOT_RENDERED[file] ?? []);
+    const isVerbatim = (k, x) => typeof x === "string" && ((Object.hasOwn(rules, k) && rules[k](x)) || hidden.has(k));
     const walk = (v, key, siblings) => {
       if (typeof v === "string") {
         if (isVerbatim(key, v)) return;

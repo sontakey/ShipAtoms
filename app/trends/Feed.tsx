@@ -48,7 +48,10 @@ export default function Feed() {
           Each repository earns the integer part of 10 × log10(stars + 1). A
           push in the last 14 UTC calendar days adds 28 points minus two per day
           of age. Each distinct community source with a dated, direct repository
-          mention in that window adds 20. Broad topics and imprecise dates earn
+          mention in that window adds 20.
+        </p>
+        <p>
+          Broad topics and imprecise dates earn
           no bonus. Each day advances one place through the top 12 recently
           pushed projects in the current section.
         </p>

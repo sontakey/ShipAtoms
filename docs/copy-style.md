@@ -79,3 +79,14 @@ Import routines copy some text exactly, and we don't rewrite quotes. Only these 
 | `data/research.json` | `title` | Paper title |
 
 Every other field is checked, including editorial fields in the same files. A summary ShipAtoms writes in `x-demos.json` has no ellipsis, so it is checked. If a field quotes a verbatim sibling, such as a description that ends with the bio, the quoted text is removed and the rest is still checked. Don't add an exemption for ShipAtoms' own writing. If a routine starts importing new verbatim text, add only that key and a test.
+
+### Records no page renders
+
+A few data fields are records, not page copy. They are listed in `NOT_RENDERED` in `scripts/copy-style.mjs` and skip the rules:
+
+| File | Keys | Why |
+|---|---|---|
+| `data/3d-models-registry.json` | `description`, `comparisonNotes` | Model verification notes that AGENTS.md requires. Reviewers read them; no page shows them. |
+| `data/vibe-platforms.json` | `notable_news` | Copied from the platform tracker export by `scripts/refresh-vibe-platforms.mjs`. No page shows it, and the next refresh overwrites edits. |
+
+If one of these fields starts appearing on a page, remove it from the list and rewrite it.

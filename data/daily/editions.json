@@ -107,7 +107,7 @@
         "category": "CAD",
         "related": "/directory/body",
         "device": null,
-        "what": "MCP for Blender connects an assistant to a running Blender session for inspecting objects, editing meshes, assigning materials and arranging scenes. A useful first request is to list the objects in a scene and identify the enclosure, lid and mounting hardware. With those names established, the assistant can work on a particular part instead of guessing which object is selected. For a hardware presentation, that might mean separating the lid into an exploded view while leaving the original model available for comparison.",
+        "what": "MCP for Blender connects an assistant to a running Blender session to inspect objects, edit meshes, assign materials and arrange scenes. First, ask it to list the scene's objects and name the enclosure, lid and mounting hardware. Then it edits a named part instead of guessing the selection, such as exploding the lid for a presentation while keeping the original.",
         "hack": "Try a reversible transform on a named duplicate, then inspect scale, materials and camera framing before saving.",
         "project": "ahujasid--mcp-for-blender",
         "evidence": [
@@ -1312,7 +1312,7 @@
         "category": "Edge AI",
         "related": "/esp32-projects",
         "device": null,
-        "what": "ESP32 iPhone Agent pairs a Seeed XIAO ESP32S3 with Manina AI so an agent can see a mirrored iPhone screen and interact through ordinary input devices. The interesting hardware problem here is closing the loop between seeing a control and knowing whether a press worked. A phone might show a permission dialog, a keyboard or a loading spinner after the same tap. Screen feedback gives the agent a way to react to the result instead of following a fixed sequence of coordinates.",
+        "what": "ESP32 iPhone Agent pairs a Seeed XIAO ESP32S3 with Manina AI so an agent can see a mirrored iPhone screen and interact through ordinary input devices. The hard part is knowing whether a press worked. The same tap might bring up a permission dialog, a keyboard or a loading spinner. Screen feedback lets the agent react instead of replaying coordinates.",
         "hack": "Ask the agent to open Settings and observe the result before trying a longer navigation task.",
         "project": "onehumanbeing--esp32-iphone-agent",
         "evidence": [
@@ -1831,7 +1831,7 @@
         "category": "CAD",
         "related": "/directory/body",
         "device": null,
-        "what": "MCP for Blender connects an assistant to a running Blender session for inspecting objects, editing meshes, assigning materials and arranging scenes. A useful first request is to list the objects in a scene and identify the enclosure, lid and mounting hardware. With those names established, the assistant can work on a particular part instead of guessing which object is selected. For a hardware presentation, that might mean separating the lid into an exploded view while leaving the original model available for comparison.",
+        "what": "MCP for Blender connects an assistant to a running Blender session to inspect objects, edit meshes, assign materials and arrange scenes. First, ask it to list the scene's objects and name the enclosure, lid and mounting hardware. Then it edits a named part instead of guessing the selection, such as exploding the lid for a presentation while keeping the original.",
         "hack": "Try a reversible transform on a named duplicate, then inspect scale, materials and camera framing before saving.",
         "project": "ahujasid--mcp-for-blender",
         "evidence": [
@@ -2401,7 +2401,7 @@
         "category": "Fabrication",
         "related": "/additive-manufacturing",
         "device": null,
-        "what": "Kiln connects a design conversation to printable models, fit checks and a local 3D printer, keeping earlier revisions available when a promising change fails on the bench. A threaded jar is a good example of why version history matters in physical design. A lid may start smoothly but bind after a turn. Changing clearance, thread geometry and wall thickness all at once makes it hard to know what helped. Kiln keeps the earlier designs available so a builder can compare a small revision with the last one that fit.",
+        "what": "Kiln connects a design conversation to printable models, fit checks and a local 3D printer, keeping earlier revisions when a change fails on the bench. A threaded jar lid may start smoothly, then bind after a turn. Change clearance, thread geometry and wall thickness together and you can't tell what helped. Compare a small revision with the last that fit.",
         "hack": "Run the geometry checks, review the proposed toolpath and print a small fit sample. Compare the next revision with the saved original.",
         "project": "codeofaxel--kiln",
         "evidence": [

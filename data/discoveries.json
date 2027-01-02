@@ -5512,7 +5512,7 @@
     "post": "https://x.com/Alacritic_Super/status/2136836462066929686",
     "name": "esp-launchpad",
     "summary": "ESP Launchpad installs configured firmware images from a browser.",
-    "task": "Connect the ESP32 over USB serial and open ESP Launchpad in a browser with Web Serial support, such as Chrome or Edge. Choose Quick Start for a built-in firmware image or DIY for your own local files. In DIY mode, compare each image offset with the board’s partition table before flashing. Minimal Launchpad uses a TOML configuration file to offer a one-click install for a single firmware release.",
+    "task": "Connect the ESP32 over USB serial and open ESP Launchpad in Chrome, Edge or another Web Serial browser. Pick Quick Start for a built-in image or DIY for your own files. In DIY mode, check each image offset against the board's partition table before flashing. Minimal Launchpad uses a TOML file for a one-click install of one firmware release.",
     "license": "Apache-2.0",
     "archived": false,
     "stars": 103,

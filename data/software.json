@@ -7358,12 +7358,12 @@
   "homepage": "https://cpq.github.io/stm32/",
   "archived": false,
   "verifiedDate": "2026-12-29",
-  "usage": "Open https://cpq.github.io/stm32/ in Chrome, Edge or Opera on a desktop. Select one of the listed Nucleo boards, or choose a custom MCU. Build the generated blink example. The first build downloads about 28 MB of clang and lld compiled to WebAssembly. Connect an ST-LINK or J-Link probe over USB, then flash and debug from the same tab. Logs arrive over the probe's serial port. An AI agent can drive the page through window.ide in a Chrome extension; ide.help() lists the functions.",
+  "usage": "Open https://cpq.github.io/stm32/ in Chrome, Edge or Opera on a desktop. Pick a listed Nucleo board or a custom MCU, and build the generated blink example. The first build downloads about 28 MB of clang and lld compiled to WebAssembly.\n\nConnect an ST-LINK or J-Link probe over USB, then flash and debug from the same tab. Logs arrive over the probe's serial port. An AI agent can drive the page through window.ide in a Chrome extension; ide.help() lists the functions.",
   "compatibleHardware": [],
   "guideSections": [
    "STM32 overview"
   ],
-  "compatibilityNote": "Needs a desktop Chromium browser and an ST-LINK or J-Link probe. The repository states no license for the author's own code. Bundled parts keep their own licenses, including clang-arm under Apache-2.0, CMSIS under Apache-2.0, Preact under MIT and Ace under BSD-3-Clause. Optional Mongoose networking is GPL-2.0 or commercial. The source lives in the stm32 folder of cpq/cpq.github.io, so the star and fork counts are for that parent repository."
+  "compatibilityNote": "Needs a desktop Chromium browser and an ST-LINK or J-Link probe. The repository states no license for the author's own code. Bundled parts keep their own licenses: clang-arm and CMSIS under Apache-2.0, Preact under MIT and Ace under BSD-3-Clause.\n\nOptional Mongoose networking is GPL-2.0 or commercial. The source lives in the stm32 folder of cpq/cpq.github.io, so the star and fork counts are for that parent repository."
  },
  {
   "slug": "wrong-nebula--sculta",
@@ -7388,7 +7388,7 @@
   "homepage": "",
   "archived": false,
   "verifiedDate": "2026-12-29",
-  "usage": "With Node.js 18 or newer, run the README flange example: npx -y sculta-3d eval --out flange.glb --render flange.png, then paste the script. Add units(\"mm\") at the top of a script before exporting a part for printing, because model units default to meters. Use eval --out part.step, part.3mf or part.stl to choose the export, render for a preview image, draw for a dimensioned SVG, lint for thin walls, gaps and overlaps, and inspect to measure an existing file. To let an agent drive it, add the sculta MCP server with npx -y -p sculta-3d sculta-mcp --root followed by your project folder.",
+  "usage": "With Node.js 18 or newer, run the README flange example: npx -y sculta-3d eval --out flange.glb --render flange.png, then paste the script.\n\nAdd units(\"mm\") at the top of a script before exporting a part for printing, because model units default to meters.\n\nUse eval --out part.step, part.3mf or part.stl to choose the export, render for a preview image, draw for a dimensioned SVG, lint for thin walls, gaps and overlaps, and inspect to measure an existing file. To let an agent drive it, add the sculta MCP server with npx -y -p sculta-3d sculta-mcp --root followed by your project folder.",
   "compatibleHardware": [],
   "guideSections": [
    "Install",
@@ -7712,7 +7712,7 @@
   "homepage": "https://open3dbuilds.com",
   "archived": false,
   "verifiedDate": "2026-12-31",
-  "usage": "Open the live workbench and choose Editor on the Adjustable Phone Stand example; no account or API key is needed. Open Parts and then Params, change one dimension, and check the overall size. Build it shows the parts on a chosen printer bed. Download 3MF or STL for a slicer, STEP to continue in another CAD tool, or the offline kit, which bundles the files with a 3D viewer. To describe a new part or change one with Pin-to-Edit, connect your own AI provider key or a local model through Ollama, LM Studio or vLLM.",
+  "usage": "Open the live workbench and choose Editor on the Adjustable Phone Stand example. No account or API key is needed. Open Parts, then Params, change one dimension and check the overall size. Build it shows the parts on a chosen printer bed.\n\nDownload 3MF or STL for a slicer, STEP to continue in another CAD tool, or the offline kit, which bundles the files with a 3D viewer. To describe a new part or change one with Pin-to-Edit, connect your own AI provider key or a local model through Ollama, LM Studio or vLLM.",
   "compatibleHardware": [],
   "guideSections": [
    "1. Quick start",
@@ -7720,7 +7720,7 @@
    "5. Import & export formats",
    "6. Agent skill & MCP server"
   ],
-  "compatibilityNote": "ShipAtoms tested the hosted phone stand on December 31, 2026 without a key: increasing its base width from 96 to 106 mm widened the exported STL by 10 mm, and the 3MF, STEP and offline kit downloads opened. AI generation was not tested. The STEP export of procedural examples is a faceted solid, while Replicad code builds can export analytic surfaces. The stress test is a simplified cantilever estimate, not a solved finite element analysis. Projects are stored in the browser's IndexedDB, so download a .o3d.json backup; API keys are stored in browser localStorage. The seven-tool MCP bridge needs a local copy of the workbench by default. You can self-host with Node.js and pnpm or on Vercel. The project was created on December 25, 2026. Check every export in your slicer and print a small fit sample first."
+  "compatibilityNote": "ShipAtoms tested the hosted phone stand on December 31, 2026 without a key. Increasing its base width from 96 to 106 mm widened the exported STL by 10 mm, and the 3MF, STEP and offline kit downloads opened. AI generation was not tested.\n\nThe STEP export of procedural examples is a faceted solid, while Replicad code builds can export analytic surfaces. The stress test is a simplified cantilever estimate, not a solved finite element analysis.\n\nProjects are stored in the browser's IndexedDB, so download a .o3d.json backup. API keys are stored in browser localStorage. The seven-tool MCP bridge needs a local copy of the workbench by default. You can self-host with Node.js and pnpm or on Vercel.\n\nThe project was created on December 25, 2026. Check every export in your slicer and print a small fit sample first."
  },
  {
   "slug": "gokayfem--flux-topology-optimization",

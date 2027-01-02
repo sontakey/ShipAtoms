@@ -21,7 +21,7 @@
       "atopile--atopile",
       "tscircuit--tscircuit"
     ],
-    "method": "A pin marked EN can take a board down even when the rest of the design looks right. Its threshold, polarity and default state may live in three different tables. This benchmark asks whether a model can find those details and apply them together across a board. Tasks come from public hardware designs on GitHub and OSHWLab and span eight application areas. The accompanying reference library contains 2,914 integrated circuit datasheets.",
+    "method": "A pin marked EN can take down a board that otherwise looks right. Its threshold, polarity and default state may sit in three separate tables. The benchmark tests whether a model can find and apply them together across a board. Tasks come from public GitHub and OSHWLab designs in eight application areas, with a library of 2,914 integrated circuit datasheets.",
     "limits": "The authors use electrical rules and simulation to catch different classes of mistakes. Their best overall pass rate was 8.15%. That number belongs to the full task and its particular checks. It tells you little about the odds of getting a single familiar regulator right. Simulation also depends on the behavior captured in the available models.",
     "exercise": "Write the enable and reset requirements as named connections in atopile or tscircuit. Leave the pull resistor out of one copy on purpose. If both copies pass your checks, you have found a blind spot in the test itself.",
     "code": "https://github.com/EDI-Systems/HWE-Bench",
@@ -51,7 +51,7 @@
       "seeed-studio--kicad-mcp-server",
       "mixelpixx--kicad-mcp-server"
     ],
-    "method": "A scan of an old board drawing may be the only surviving record of a design. Recovering the labels gets you partway there. A repeated label can join wires at opposite ends of the page, and a tiny junction dot can change the meaning of an entire bus. The researchers ask 13 vision-language models to turn those visual decisions into Python that builds a native KiCad design.",
+    "method": "A scan of an old board drawing may be a design's only record. Labels alone aren't enough: a repeated label can join wires at opposite ends of the page, and a tiny junction dot can change a whole bus. The researchers ask 13 vision-language models to turn those visual cues into Python that builds a native KiCad design.",
     "limits": "The best mean netlist Jaccard score in retrieval mode was 51.9%. This measure compares the overlap of two sets with their union. It gives partial credit, so reading that figure as the percentage of working boards would be a serious mistake. A single lost ground connection can matter more than many correctly copied signal names.",
     "exercise": "With a KiCad bridge, list every terminal on the original supply rail. Compare it against the reconstructed rail before reviewing symbol placement. Keep a separate list of labels the scan makes impossible to read.",
     "code": "",
@@ -83,7 +83,7 @@
       "atopile--atopile",
       "seeed-studio--kicad-mcp-server"
     ],
-    "method": "For a fresh schematic there may be dozens of valid solutions and no reference board. The researchers extract a vocabulary of parts and connections from datasheets, then score proposals with a five-layer verifier. A failure points back to individual pins. A search strategy called Thompson sampling helps allocate further attempts among competing candidates instead of spending every retry on the first design.",
+    "method": "A fresh schematic may have dozens of valid solutions and no reference board. The researchers extract a vocabulary of parts and connections from datasheets, then score proposals with a five-layer verifier whose failures point back to individual pins. A search strategy called Thompson sampling spreads further attempts across competing candidates instead of spending every retry on the first design.",
     "limits": "Two benchmarks cover 227 tasks across 22 circuit domains. The paper reports an average pass rate of 81.3% for Gemma-4-31B on PCBBench. The second suite uses public schematics and keeps the verifier and prompts frozen. A good score still depends on which physical constraints made it into the rules. Thermal margins and component availability deserve independent review.",
     "exercise": "Turn a common support circuit into a reusable atopile module. Compare the errors you can express in the module with those you have to inspect in KiCad. Keep a failing example for each rule.",
     "code": "https://github.com/HZou9/PCBSchemaGen_v2",
@@ -113,7 +113,7 @@
       "tscircuit--tscircuit",
       "atopile--atopile"
     ],
-    "method": "Native schematic files carry a great deal of information about lines, coordinates and page layout. A designer asking for an I2C sensor usually cares first about the names of the pins and which nets join them. SchGen uses relative placement and named terminals to bring those decisions closer to the language of the request. People and agents turn existing hardware designs into paired prompts and examples.",
+    "method": "Native schematic files carry lots of line, coordinate and page-layout detail. A designer asking for an I2C sensor cares first about pin names and which nets join them. SchGen uses relative placement and named terminals to bring those decisions closer to the language of the request. People and agents turn existing hardware designs into paired prompts and examples.",
     "limits": "The authors compare different encodings and general-purpose models on wire connectivity and functional correctness. Their reported gains support testing the representation itself when a generator struggles. Pin names still depend on the symbol library. Two parts can expose a pin with the same name and have different voltage limits or startup behavior.",
     "exercise": "Express one bus twice, once with a reusable component and once with raw pin numbers. Swap the sensor package in both designs. Count the connections that need hand edits and inspect how clearly the compiler reports an unknown name.",
     "code": "https://github.com/microsoft/SchGen",
@@ -143,8 +143,8 @@
       "mixelpixx--kicad-mcp-server",
       "claynicholson--copper-kicad-mcp"
     ],
-    "method": "A request for a battery-powered controller leaves many small decisions open. Someone has to match a connector to the library, find a valid supply circuit and expose the right interfaces. The system searches component libraries and consults design information from datasheets. It runs the resulting Python circuit description and checks structure and meaning before synchronizing the result with an editable KiCad project.",
-    "limits": "The paper compares designs with reference implementations on 20 embedded tasks. The strongest model scored 0.90 on the first attempt overall and 0.72 on hard tasks. Allowing five attempts raised the overall score to 1.00. A builder still needs a way to recognize the successful candidate, and the small task set leaves plenty of room for unfamiliar parts to cause trouble.",
+    "method": "A request for a battery-powered controller leaves many small decisions open: matching a connector to the library, finding a valid supply circuit, exposing the right interfaces. The system searches component libraries and datasheet design information. It runs the resulting Python circuit description and checks structure and meaning before syncing the result with an editable KiCad project.",
+    "limits": "The paper compares designs with reference implementations on 20 embedded tasks. The strongest model scored 0.90 on the first attempt overall and 0.72 on hard tasks. Five attempts raised the overall score to 1.00, but a builder still needs a way to spot the successful candidate. With so few tasks, unfamiliar parts have plenty of room to cause trouble.",
     "exercise": "Use a KiCad tool to extract the actual part numbers from the proposed sheet. Look up the exact regulator suffix and compare its output voltage with the module rating. Save the corrected sheet as a distinct revision.",
     "code": "",
     "codeLicense": "",
@@ -170,7 +170,7 @@
       "gtnoble--ngspice-mcp",
       "clanker-lover--spicebridge"
     ],
-    "method": "A simulator accepts a list of connected terminals. A person reviewing a differential pair wants the devices aligned, the bias network easy to follow and the signal path visible. GUARD separates these jobs. A model can choose among constrained drawing options while a deterministic engine places devices and routes wires. It reads the drawing back and checks the recovered circuit against the original.",
+    "method": "A simulator accepts a list of connected terminals. A reviewer of a differential pair wants aligned devices, a clear bias network and a visible signal path. GUARD splits the jobs: a model picks constrained drawing options, and a deterministic engine places devices and routes wires. It reads the drawing back and checks the recovered circuit against the original.",
     "limits": "All 152 examples passed the reported connectivity and geometry tests. The comparison of bends and crossings uses a smaller group of 85 circuits where both systems succeeded and drew eligible wires explicitly. Cleaner routing says nothing about gain or stability. The paper describes SVG and Virtuoso output, so a KiCad import would require its own round trip.",
     "exercise": "Use the original SPICE file as a baseline. Rename nodes consistently and compare the device terminals before comparing voltages. A symmetric input pair is a good place to look for an accidental reversal.",
     "code": "",
@@ -201,7 +201,7 @@
       "clanker-lover--spicebridge",
       "gtnoble--ngspice-mcp"
     ],
-    "method": "When a simulator returns a failing grade, the next useful action depends on how close the circuit came. AnalogTriage first tries to change continuous device values while keeping the wiring fixed. For supported circuit families it also builds probes from the checker rules. Together with the operating point, those readings help the agent choose between a local edit and a larger change to the bias network or topology.",
+    "method": "When a simulator fails a circuit, the next step depends on how close it came. AnalogTriage first tunes continuous device values with the wiring fixed. For supported circuit families it also builds probes from the checker rules. With the operating point, those readings help the agent choose a local edit or a bigger change to the bias network or topology.",
     "limits": "A proposed numerical fix has to survive a fresh run of the official checker on the actual circuit. The authors report 100% first-attempt success on their strict PhyChip evaluation against 81.3% for the direct comparison. The result depends heavily on access to the checker. A custom sensor front end may lack equivalent probes or even a complete specification.",
     "exercise": "Capture the input common-mode range and output swing with ngspice. Label each failed sweep point by which limit it crosses. Only change the topology if the available component values cannot cover the required range.",
     "code": "https://github.com/jellyfish-caption/AnalogTriage",
@@ -235,7 +235,7 @@
       "cognitohazard--ltspice-mcp",
       "gtnoble--ngspice-mcp"
     ],
-    "method": "A circuit can run to completion and still produce a useless signal. Here the agent gets to inspect the plotted response as well as the text emitted by the simulator. It builds a library of successful subcircuits and draws on those blocks for more complicated requests. Once it has a candidate topology, Bayesian optimization searches device sizes using performance measurements from previous runs.",
+    "method": "A circuit can run to completion and still produce a useless signal. Here the agent inspects the plotted response as well as the simulator's text output. It builds a library of successful subcircuits and reuses those blocks for more complicated requests. Once it has a candidate topology, Bayesian optimization searches device sizes using performance measurements from earlier runs.",
     "limits": "The study covers 13 circuit types and reports 28 successful circuit designs. The distinction matters because several designs can exercise the same underlying idea. A waveform depends on the chosen input and the time window. A slow recovery can disappear beyond the edge of the graph, and a narrow spike can vanish between samples.",
     "exercise": "Run a transient test at two different time steps. Measure the peak directly from the saved samples, then compare it with the value a reader would estimate from the plot. Include a second load to check the reused block in context.",
     "code": "https://github.com/laiyao1/AnalogCoderPro",
@@ -336,7 +336,7 @@
       "cadquery--cadquery",
       "build123d--build123d"
     ],
-    "method": "A rendered hook gives few clues about the stress where its arm meets the base. PhysCAD executes a CadQuery program, builds a volume mesh and runs a static finite-element calculation. The researchers use the same sequence offline to rank candidate programs for training. This gives the generator a reason to prefer shapes that can survive the analysis as well as resemble a reference.",
+    "method": "A rendered hook shows little about the stress where its arm meets the base. PhysCAD executes a CadQuery program, builds a volume mesh and runs a static finite-element calculation. The researchers use the same sequence offline to rank candidate programs for training, so the generator prefers shapes that survive the analysis, not only ones that resemble a reference.",
     "limits": "The study reports an increase from 35.0% to 50.8% in outputs meeting both static and geometric criteria. The static test includes solver completion, safety factors and a displacement bound. All depend on boundary conditions. A single static load leaves fatigue, impact and the weaker direction between printed layers unresolved.",
     "exercise": "Model the same hook with two root radii. Hold the material assumptions and loading area fixed, refine the mesh near the corner and compare the change in tip displacement. If the result moves with every refinement, investigate the analysis before choosing a design.",
     "code": "",
@@ -364,7 +364,7 @@
       "cadquery--cadquery",
       "rishigundakaram--cadquery-mcp-server"
     ],
-    "method": "A photograph can establish the shape of a housing while a sentence supplies a dimension or names a hidden feature. CADeau turns that combination into executable CadQuery. For training, the team rendered 136,132 mechanical components and recorded color views, depth, masks and camera information. Predicting depth gives the model an extra way to learn geometry during training. At inference it takes ordinary color images and text.",
+    "method": "A photo can show a housing's shape while text adds a dimension or names a hidden feature. CADeau turns that pair into executable CadQuery. For training, the team rendered 136,132 mechanical components with color views, depth, masks and camera information. Predicting depth adds a geometry signal during training. At inference it takes ordinary color images and text.",
     "limits": "The evaluation includes realistic renders, CAD screenshots and photographs of 45 physical objects. Human reviewers picked its reconstruction in 53.6% of comparisons against five alternatives. A preferred reconstruction can still be dimensionally wrong. Hidden bosses, reflections and missing scale references are especially worth checking when the input comes from a phone.",
     "exercise": "Put a ruler in the plane of the opening and photograph the housing square on. Rebuild the CadQuery result with one wall thickened. Verify that the outer envelope stays fixed and the new inner surface clears the board.",
     "code": "",
@@ -424,7 +424,7 @@
       "contextform--freecad-mcp",
       "cadquery--cadquery"
     ],
-    "method": "Most CAD demonstrations start with a single kind of input. A repair job might begin with a scan, continue with a hand sketch and end with a question about an assembly. UniCAD brings point reconstruction, generation, question answering and assembly into a shared evaluation. Its companion model also accepts boundary representations, which describe a solid through its faces and their connections.",
+    "method": "Most CAD demos start from a single kind of input. A repair job might begin with a scan, move to a hand sketch and end with a question about an assembly. UniCAD puts point reconstruction, generation, question answering and assembly in one evaluation. Its companion model also accepts boundary representations, which describe a solid by its faces and their connections.",
     "limits": "The paper compares the unified model with specialized systems on UniCAD and Fusion360. Different tasks demand different evidence. A correct answer about the number of holes gives little assurance that the reconstructed holes have the right spacing. A scan may contain no clue about the constraints that should govern the next edit.",
     "exercise": "Choose a small flange with an asymmetric bolt circle. Record the bore size and the angle of the first hole. Use the same reference frame in FreeCAD for every reconstruction so an alignment step cannot quietly hide a rotated pattern.",
     "code": "",
@@ -454,7 +454,7 @@
       "build123d--build123d",
       "cadquery--cadquery"
     ],
-    "method": "A supplier may send a finished solid without the feature tree that produced it. A boundary representation preserves surfaces and adjacency, while the steps that created them remain open to interpretation. BrepCoder pairs that boundary information with Python-like descriptions of modeling sequences. The first training stage learns to reconstruct operations. A second stage adapts the model to tasks including completion, correction and questions about geometry.",
+    "method": "A supplier may send a finished solid without the feature tree that made it. A boundary representation keeps surfaces and adjacency but leaves the steps that created them open to interpretation. BrepCoder pairs it with Python-like descriptions of modeling sequences. Stage one learns to reconstruct operations. Stage two adapts it to tasks including completion, correction and geometry questions.",
     "limits": "Several construction histories can yield exactly the same solid. A drilled hole and a circle removed from an initial sketch may leave identical faces. Recovering a plausible sequence therefore cannot establish what the original designer planned to vary. Face identifiers can also change when a feature is rebuilt.",
     "exercise": "Load a STEP part and find the bore by radius and axis. Increase the surrounding wall thickness and repeat the query. Compare the selected faces with the original by geometric properties before trusting a generated edit that depends on their order.",
     "code": "",
@@ -486,7 +486,7 @@
       "cadquery--cadquery",
       "rishigundakaram--cadquery-mcp-server"
     ],
-    "method": "A script can be perfectly valid Python and still build a useless part. CAD-Coder first learns from paired descriptions and CadQuery scripts. It then scores groups of candidate answers with a combination of formatting checks and Chamfer distance, a measure of separation between sampled surfaces. The training resources include 110,000 text, code and shape examples plus 1,500 examples of intermediate planning.",
+    "method": "A script can be valid Python and still build a useless part. CAD-Coder first learns from paired descriptions and CadQuery scripts. It then scores groups of candidate answers with formatting checks plus Chamfer distance, a measure of separation between sampled surfaces. Training resources include 110,000 text, code and shape examples plus 1,500 examples of intermediate planning.",
     "limits": "Surface distance helps distinguish gross shape errors, but a tiny feature contributes few samples. Missing a narrow keyway may barely change the average while preventing assembly altogether. A script can also place every feature correctly for one size and fail when a dimension changes. Both cases deserve tests outside the training reward.",
     "exercise": "Add a section through the smallest opening and measure its minimum width. Then vary the overall length and rerun the script. Use a separate check for the distance between fasteners so a good overall surface match cannot mask a shifted hole.",
     "code": "",
@@ -518,7 +518,7 @@
       "cadquery--cadquery",
       "rishigundakaram--cadquery-mcp-server"
     ],
-    "method": "Surface samples record where material ends. They leave out which sketch came first and which features share a dimension. CAD-Recode projects point samples into a form a compact language model can read. Its decoder uses prior experience with Python to write a sequence of sketches and extrusions. The researchers train it on a million procedurally generated sequences and evaluate on DeepCAD, Fusion360 and real scans from CC3D.",
+    "method": "Surface samples show where material ends, not which sketch came first or which features share a dimension. CAD-Recode projects point samples into a form a compact language model can read. Its decoder uses prior Python experience to write sketches and extrusions. Training uses a million procedurally generated sequences; evaluation uses DeepCAD, Fusion360 and real scans from CC3D.",
     "limits": "A reconstructed program is one explanation of the points. Thin walls may disappear when very few samples land on them. An unseen pocket might be indistinguishable from a solid back face. Even a close surface match offers limited evidence about the original constraints or the tolerances needed for a replacement.",
     "exercise": "Use CadQuery to cut sections through the reconstructed shaft at several depths. Mark which dimensions come from actual measured points. Refit the socket using those measurements and print a short test sleeve before committing to the full part.",
     "code": "https://github.com/filapro/cad-recode",
@@ -668,8 +668,8 @@
       "mixelpixx--kicad-mcp-server",
       "seeed-studio--kicad-mcp-server"
     ],
-    "method": "Each task starts from a real KiCad project with one section cleared, plus a written layout brief. The sections cover decoupling beside a ball grid array, a buck converter, a crystal oscillator, DDR length matching, an isolation barrier, a Kelvin sense connection and other recurring circuits. Electrical engineers wrote 107 placement and routing criteria. Six models attempted each task eight times, and the released repository includes the tasks, rollouts, transcripts and an offline script that recounts the recorded grades.",
-    "limits": "Of 672 layouts, 652 were fully connected and passed the design rule check, but only 206 met every applicable engineering criterion. The best model met all criteria in 44 percent of its attempts. These figures describe 14 sections and six models, not board design in general. The Apache-2.0 repository license covers the benchmark code, while each task keeps the license of the open-source board it was cut from.",
+    "method": "Each task clears one section of a real KiCad project and adds a layout brief. Sections include ball grid array decoupling, buck converters, crystal oscillators, DDR length matching, isolation barriers and Kelvin sense connections. Engineers wrote 107 placement and routing criteria. Six models tried each task eight times. The repo includes tasks, rollouts, transcripts and an offline grade-recount script.",
+    "limits": "Of 672 layouts, 652 were fully connected and passed the design rule check, but only 206 met every applicable engineering criterion. The best model met all criteria in 44 percent of attempts. These figures cover 14 sections and six models, not board design generally. Benchmark code is Apache-2.0; each task keeps its open-source board's license.",
     "exercise": "Run the offline results check, then pick the crystal oscillator task. List the criteria it failed most often across models, and write each one as a placement rule you could check by hand in KiCad before trusting an automated layout.",
     "code": "https://github.com/arx-lab/deeppcb",
     "codeLicense": "Apache-2.0",
@@ -702,7 +702,7 @@
       "mixelpixx--kicad-mcp-server"
     ],
     "method": "The environment wraps KiCad's push-and-shove router as a Gymnasium environment, so an agent selects nets, starts routes, draws tracks and places vias through the engine's native operations. PCBWorld-Bench supplies synthetic board generators and 679 real open-source boards in native KiCad format, split into test sets of increasing difficulty. Eight engine-checked metrics score any finished board, whichever method produced it.",
-    "limits": "Results depend on the chosen split. Later work on the same benchmark reports clean pass rates from 100 percent on easier splits down to 40 percent on the hardest real-board split, so one headline number hides the gap. The environment code is BSD-3-Clause, but the routing engine submodule derived from KiCad 9.0.8 is GPL-3.0. The paper was accepted at AAAI 2027.",
+    "limits": "Results depend on the split. Later work on this benchmark reports clean pass rates from 100 percent on easier splits to 40 percent on the hardest real-board split, so one headline number hides the gap. The environment code is BSD-3-Clause, but the routing engine submodule, derived from KiCad 9.0.8, is GPL-3.0. The paper was accepted at AAAI 2027.",
     "exercise": "Route one small board with Freerouting, then open it in KiCad and run the design rule check yourself. Record unrouted nets and rule violations separately, which is the distinction PCBWorld's metrics are built around.",
     "code": "https://github.com/LGAI-Research/PCBWorld",
     "codeLicense": "BSD-3-Clause",
@@ -734,7 +734,7 @@
       "cadquery--cadquery",
       "rishigundakaram--cadquery-mcp-server"
     ],
-    "method": "The benchmark holds 17,900 execution-verified CadQuery programs across 106 industrial part families drawn from 47 engineering standards. It splits ability into four tasks: writing code from rendered views, editing existing code from an instruction, and answering numeric questions from views or from code. Generation is graded by voxel overlap between the executed solid and the reference solid, and numeric answers by a symmetric ratio accuracy.",
+    "method": "The benchmark holds 17,900 execution-verified CadQuery programs across 106 industrial part families from 47 engineering standards. It has four tasks: writing code from rendered views, editing code from an instruction, and answering numeric questions from views or from code. Generation is graded by voxel overlap between the executed and reference solids, numeric answers by a symmetric ratio accuracy.",
     "limits": "Voxel overlap rewards overall shape and can hide a wrong hole size, thread or tolerance that decides whether a part fits. The parts are standard mechanical components, so results say less about freeform enclosures or assemblies. This entry covers the first BenchCAD paper; later BenchCAD 2 releases add assembly tasks and are scored separately.",
     "exercise": "Take one CadQuery gear or spring example, change a single parameter such as tooth count or wire diameter, and render both versions. Note how small the visual difference is, then decide which measurement a checker should compare.",
     "code": "https://github.com/BenchCAD/BenchCAD-main",

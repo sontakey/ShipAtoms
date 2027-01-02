@@ -316,13 +316,15 @@ export default function Finder({ data: initialData }: { data: Inventory }) {
       <details>
         <summary>How matches and estimates work</summary>
         <p>
-          Each recipe assumes a computer, power, data cable, installed tools,
+          Each recipe assumes a computer, power, a data cable, installed tools,
           headers and jumpers. Pi 5 also needs boot media with Raspberry Pi OS.
-          For I2C adaptations use an Adafruit breakout compatible with the
-          host’s supply and logic voltage, including level shifting for 5 V
-          hosts. Match the example’s address and install its libraries. The
-          sketch uses the board’s Arduino core and exposed I2C bus. Individual
-          combinations have not been bench tested.
+        </p>
+        <p>
+          For I2C adaptations, use an Adafruit breakout that matches the host’s
+          supply and logic voltage, with level shifting for 5 V hosts. Match the
+          example’s address and install its libraries. The sketch uses the
+          board’s Arduino core and I2C bus. We haven’t bench-tested these
+          combinations.
         </p>
         <p>
           Allow about 10–20 minutes for a built-in LED or color demo, 20–45 for

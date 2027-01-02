@@ -649,7 +649,7 @@
       "repo": "https://github.com/esp-arduino-libs/ESP32_Display_Panel",
       "license": "Apache-2.0",
       "slug": "display-panel",
-      "about": "The examples isolate the display and touch drivers. Run a color test and tap the four corners to catch reversed axes, incorrect rotation or a panel mismatch before you build a full interface. The Arduino simple_port sketch starts with text labels. To try the screens shown here, enable the corresponding LVGL 8.4 demo in lv_conf.h and uncomment its call in the sketch.",
+      "about": "The examples isolate the display and touch drivers. Run a color test and tap the four corners to catch reversed axes, wrong rotation or a panel mismatch early. The Arduino simple_port sketch starts with text labels. To try the screens shown here, enable the matching LVGL 8.4 demo in lv_conf.h and uncomment its call in the sketch.",
       "media": [
         {
           "image": "/flash/media/display-panel-1.webp",

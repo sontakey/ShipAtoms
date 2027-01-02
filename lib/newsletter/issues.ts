@@ -27,37 +27,37 @@ export const issues: Issue[] = [
       [
         "/projects/pollen-robotics--microduck",
         "Microduck: read the brain of a walking robot",
-        "Pollen Robotics open-sourced the onboard software for Microduck, a small biped about 25 cm tall and 800 g. A 50 Hz control loop on a Rockchip RK3566 drives fifteen servos from neural policies, and the training recipe lives in the companion microduck_rl repository, which uses MuJoCo and PPO. That split lets you study both halves of a learned gait: the policy and the body it has to move. A controller can balance in simulation and still stumble if the real leg moves differently. Bench test: Compare the training model with the joint layout, then predict which joint would have to compensate if one foot landed early.",
+        "Pollen Robotics open-sourced Microduck's onboard software. The biped is about 25 cm and 800 g. A 50 Hz loop on a Rockchip RK3566 drives fifteen servos from neural policies, trained with MuJoCo and PPO in microduck_rl. Simulated balance can fail on real legs. Bench test: Using the training model and joint layout, predict which joint covers an early footfall.",
       ],
       [
         "/projects/gamer92000--echo-dot-assist",
         "Echo Dot Assist: keep the microphones, replace Alexa",
-        "This project turns supported older Amazon Echo devices into local Home Assistant voice satellites. The Echo keeps Amazon's microphone processing and wake word engine, while a small daemon called hassmic replaces the Alexa client and is discovered by Home Assistant as an ESPHome device. It is a clear lesson in reusing good audio hardware. The README warns that the code was written with Claude, tried on a limited set of devices, and that installation unlocks the bootloader and can brick the speaker. Bench test: Without modifying a speaker, trace a voice command through the project diagram and mark where the Echo stops processing sound and Home Assistant takes over.",
+        "Supported older Amazon Echos become local Home Assistant voice satellites. Amazon's microphone processing and wake word engine stay; the hassmic daemon replaces Alexa and appears as an ESPHome device. README caveats: Claude-written, few devices tested, and installing unlocks the bootloader and can brick the speaker. Bench test: Without touching a speaker, find the Home Assistant handoff on the diagram.",
       ],
       [
         "/projects/ruvnet--ruview",
         "RuView: what Wi-Fi signals can and cannot tell you",
-        "RuView reads channel state information from low-cost ESP32 sensors and uses changes in Wi-Fi signals to estimate presence and motion without a camera. The repository also describes breathing and heart-rate estimates and Home Assistant integration over MQTT. It is a good project for learning the limits of radio sensing, because a changed signal shows that something disturbed the room but not what did it. Bench test: Record an empty room, then run a fan with the room still empty. If the fan registers as motion, you have found a false detection worth filtering.",
+        "RuView estimates presence and motion without a camera, from Wi-Fi channel state information on low-cost ESP32 sensors. Its repository also describes breathing and heart-rate estimates and Home Assistant integration over MQTT. A changed signal shows something disturbed the room, not what. Bench test: Run a fan in an empty room. If it reads as motion, filter that false detection.",
       ],
       [
         "/projects/78--xiaozhi-esp32",
         "XiaoZhi: follow a spoken question through an ESP32",
-        "XiaoZhi is the official open-source ESP32 reference firmware for the XiaoZhi voice and multimodal assistant. The board handles offline wake word detection, audio capture, echo cancellation and Opus encoding, then streams audio to a conversational service. The documented production default is MQTT for control with encrypted UDP audio. Because the work is split between the board and the service, the delay between a question and the first spoken reply is easier to locate. Bench test: Trace a spoken request through the MQTT and UDP protocol notes. Mark where recording stops and where the first reply can start playing.",
+        "XiaoZhi is the official open-source ESP32 reference firmware for the XiaoZhi voice and multimodal assistant. The board runs offline wake word detection, audio capture, echo cancellation and Opus encoding, then streams to a conversational service. Documented production default: MQTT control, encrypted UDP audio. Bench test: In the protocol notes, mark where recording stops and the reply can start.",
       ],
       [
         "/projects/apirrone--open_duck_mini",
         "Open Duck Mini: match the printed leg to the simulation",
-        "Open Duck Mini is a community project building a miniature walking robot inspired by Disney's BDX droid, about 42 cm tall with its legs extended. The repository is a hub for the mechanical design, bill of materials and walking policies, and the authors estimate the full bill of materials at under $400. Pairing printable parts with reinforcement-learning code makes it a practical way to see how mechanical tolerances affect a learned gait. Bench test: Follow one leg from its printed links to the simulation model, and check that the virtual knee bends around the same axis as the real servo.",
+        "Open Duck Mini is a community walking robot inspired by Disney's BDX droid, about 42 cm tall with legs extended. Its repository holds the mechanical design, walking policies and bill of materials, which the authors estimate at under $400. Bench test: Trace one printed leg into the simulation model. Does the virtual knee bend on the real servo's axis?",
       ],
       [
         "/projects/codeofaxel--kiln",
         "Kiln: keep every revision of a printed part",
-        "Kiln is an open-source MCP server that lets an AI agent design a 3D model with OpenSCAD, check it, and print it on a connected printer. It keeps every design version, so a revision that fails on the bench can be compared with the last one that fit. A threaded jar shows why that matters: a lid can start smoothly and bind after one turn. Kiln is licensed AGPL-3.0, so review those terms before adapting it. Bench test: Print a small fit sample of a threaded lid, then change only one thing, such as clearance, and compare the result with the saved earlier version.",
+        "Kiln, an open-source MCP server, lets an AI agent design, check and print OpenSCAD models on a connected printer. It keeps every version, so a lid that binds after one turn can be compared with the last that fit. Review its AGPL-3.0 terms before adapting it. Bench test: Print a threaded lid sample, change only the clearance, and compare.",
       ],
       [
         "/trends/daily/2026-12-27#pick-4",
         "Multi-Agent CAD: see which dimensions the model guessed",
-        "MAC, from Tsinghua University's College AI, turns a written design brief into editable CAD code built with build123d, and can export STEP, STL and GLB files. Separate agents plan the shape, build it and check the result. Because the output is code, you can read which dimensions came from your brief and which the model filled in. The project has no separate ShipAtoms project page yet, so the link above opens its Daily Five entry. Bench test: Describe a two-hole bracket twice, once with the hole spacing and once without it. Compare the generated dimensions before printing either part.",
+        "MAC, from Tsinghua University's College AI, turns a design brief into editable build123d CAD code and exports STEP, STL and GLB. Agents plan, build and check the shape, and the code shows which dimensions the model guessed. The link opens its Daily Five entry; no project page yet. Bench test: Describe a two-hole bracket with and without hole spacing; compare.",
       ],
       [
         "/trends/daily",

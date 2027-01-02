@@ -1,31 +1,4 @@
 {
- "app/build-finder/Finder.tsx": {
-  "long-paragraph": 1
- },
- "app/leaders/page.tsx": {
-  "long-paragraph": 1
- },
- "app/privacy/page.tsx": {
-  "long-paragraph": 2
- },
- "app/trends/daily/[date]/page.tsx": {
-  "long-paragraph": 1
- },
- "app/trends/Feed.tsx": {
-  "long-paragraph": 1
- },
- "data/3d-models-registry.json": {
-  "long-paragraph": 2
- },
- "data/daily/editions.json": {
-  "long-paragraph": 4
- },
- "data/discoveries.json": {
-  "long-paragraph": 1
- },
- "data/flash-hub.json": {
-  "long-paragraph": 1
- },
  "data/profiles/batch-01.json": {
   "long-paragraph": 1
  },
@@ -46,17 +19,5 @@
  },
  "data/profiles/batch-09.json": {
   "long-paragraph": 3
- },
- "data/research.json": {
-  "long-paragraph": 19
- },
- "data/software.json": {
-  "long-paragraph": 5
- },
- "data/vibe-platforms.json": {
-  "long-paragraph": 1
- },
- "lib/newsletter/issues.ts": {
-  "long-paragraph": 7
  }
 }

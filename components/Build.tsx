@@ -317,8 +317,8 @@ export function Build({
       {repo && (
         <section id="software-setup">
           <SectionHeading>Software setup</SectionHeading>
-          <p>{repo.usage}</p>
-          {repo.compatibilityNote && <p>{repo.compatibilityNote}</p>}
+          {repo.usage.split("\n\n").map((t, i) => <p key={i}>{t}</p>)}
+          {repo.compatibilityNote?.split("\n\n").map((t, i) => <p key={"c" + i}>{t}</p>)}
           <SectionNav label="Related resources">
             <a href={repo.url + "#readme"}>Upstream README</a>
             {sdkByProject[p.slug] && (

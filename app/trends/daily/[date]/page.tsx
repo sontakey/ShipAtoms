@@ -231,10 +231,13 @@ export default async function Edition({ params }: Props) {
               {" "}
               <p>
                 We counted signals from the seven days ending{" "}
-                {observed(edition.cutoff)}. Each platform contributes once per
+                {observed(edition.cutoff)}. Each platform counts once per
                 project. An X post, Hacker News story, Reddit post or Product
                 Hunt listing earns one point, two at 10 likes, points or votes,
-                and three at 50. A listing without a reported count earns two
+                and three at 50.
+              </p>
+              <p>
+                A listing without a reported count earns two
                 points for visibility alone. X likes apply to the whole supplied
                 post, which can mention several projects.
               </p>

@@ -125,7 +125,7 @@ export default async function LeadersHub() {
           </div>
         </div>
         <p className={styles.note}>
-          Archived repositories and repositories with no push or release in 180 days are marked stale and excluded from leader positions. Closed-source tools without a public repository are listed on each category page with the signals they lack, and are not ranked. Benchmark papers mostly score general AI models rather than the tools in this catalog, so benchmark scores are linked for reading but not mixed into the ranking.
+          Archived repositories, and those with no push or release in 180 days, are marked stale and can’t hold a leader position. Closed-source tools without a public repository appear on each category page with the signals they lack, unranked. Benchmark papers mostly score general AI models, not these tools, so we link their scores but keep them out of the ranking.
         </p>
       </section>
 

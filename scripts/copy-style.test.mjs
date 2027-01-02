@@ -4,7 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { BASELINE, VERBATIM, check, compare, ratchet, scan, total } from "./copy-style.mjs";
+import { BASELINE, NOT_RENDERED, VERBATIM, check, compare, ratchet, scan, total } from "./copy-style.mjs";
 
 const script = path.resolve("scripts/copy-style.mjs");
 const long = Array(70).fill("solder").join(" ") + ".";
@@ -132,4 +132,15 @@ test("numbered list lines are scored on their own", () => {
   const steps = Array.from({ length: 5 }, (_, i) => `${i + 1}. Step ${i} checks one plain thing about the printed part before you go on.`).join("\n");
   assert.equal(check("a.ts", "export default `" + steps + "`;").counts["long-paragraph"], 0);
   assert.equal(check("a.ts", "export default `1. " + long + "`;").counts["long-paragraph"], 1);
+});
+
+test("only named records that no page renders skip the rules", () => {
+  const long = Array(70).fill("solder").join(" ") + ".";
+  assert.equal(check("data/vibe-platforms.json", JSON.stringify({ platforms: [{ notable_news: long }] })).counts["long-paragraph"], 0);
+  assert.equal(check("data/vibe-platforms.json", JSON.stringify({ platforms: [{ verdict: long }] })).counts["long-paragraph"], 1);
+  assert.equal(check("data/software.json", JSON.stringify([{ notable_news: long }])).counts["long-paragraph"], 1);
+  for (const [file, keys] of Object.entries(NOT_RENDERED)) {
+    assert.match(file, /^data\/[\w-]+\.json$/);
+    assert.ok(keys.length <= 2, file);
+  }
 });

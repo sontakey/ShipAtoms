@@ -610,7 +610,7 @@ export function RepoPage({ s }: { s: Repo }) {
           }
         >
           <Panel id="usage" title={<>Using {name}</>}>
-            <p>{s.usage}</p>
+            {s.usage.split("\n\n").map((t, i) => <p key={i}>{t}</p>)}
             {unbolt && <>
               <CodeBlock label="Terminal" text="npx skills add JosssphZhou/unbolt" />
               <h3>First experiment</h3>
@@ -623,7 +623,7 @@ export function RepoPage({ s }: { s: Repo }) {
               <p>Explore the <a href={s.url + "/blob/main/docs/devices.md"}>device index</a>, <a href={s.url + "/releases/tag/v0.3.1"}>release films and K143 viewer</a> or <a href="/card-media/josssphzhou--unbolt.LICENSE.txt">image credits and licenses</a>.</p>
               <p>Compare <a href="/collections/stackchan">StackChan projects</a>, <a href="/collections/ai-hardware-design">AI hardware design tools</a> and <a href="/collections/ai-3d-printing">AI 3D printing projects</a>.</p>
             </>}
-            {s.compatibilityNote && <p>{s.compatibilityNote}</p>}
+            {s.compatibilityNote?.split("\n\n").map((t, i) => <p key={"c" + i}>{t}</p>)}
             {flux && <p>Compare the <a href="/blog/text-to-cad">CAD workflows</a> for creating a starting shape or explore <a href="/software/open3dbuilds--open3dbuilds">parametric design in open3dbuilds</a>. View the <a href={s.url + "/blob/94daefe47b039f58c755d54381e77ff68b63762f/media/wing-rib.webp"}>original wing rib animation</a> and <a href="/card-media/gokayfem--flux-topology-optimization.LICENSE.txt">MIT notice</a>.</p>}
             {s.slug === "open3dbuilds--open3dbuilds" && (
               <p>
