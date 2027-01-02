@@ -18,7 +18,7 @@
     "audit": "node scripts/audit.mjs",
     "access": "node scripts/access.mjs",
     "metrics": "node scripts/metrics.mjs",
-    "check": "tsc --noEmit",
+    "check": "tsc --noEmit && node scripts/copy-style.mjs",
     "unicode": "node scripts/unicode.mjs",
     "gpu": "node scripts/gpu.mjs",
     "blog:verify": "node --import tsx scripts/blog-verify.mjs",
@@ -26,14 +26,16 @@
     "perf": "node scripts/lighthouse.mjs",
     "responsive": "node scripts/responsive.mjs",
     "mcp": "node --import tsx scripts/planner-mcp.ts",
-    "test": "node --import tsx --test scripts/pcb-art-studio.test.ts scripts/workbench.test.ts scripts/pillars.test.ts scripts/engineering.test.ts scripts/picks.test.ts scripts/news.test.ts scripts/seo.test.ts scripts/loops.test.ts scripts/programmatic.test.ts scripts/growth.test.ts scripts/flash.test.ts scripts/build-logs.test.ts scripts/finder.test.ts scripts/lessons.test.ts scripts/planner.test.ts scripts/research.test.ts scripts/hacker.test.ts scripts/purchase.test.ts scripts/unified.test.ts scripts/integrity.test.ts scripts/project-motion.test.ts scripts/check-pages.test.mjs scripts/daily.test.mjs scripts/category-score.test.mjs scripts/demos.test.mjs scripts/owner-avatars.test.mjs",
+    "test": "node --import tsx --test scripts/pcb-art-studio.test.ts scripts/workbench.test.ts scripts/pillars.test.ts scripts/engineering.test.ts scripts/picks.test.ts scripts/news.test.ts scripts/seo.test.ts scripts/loops.test.ts scripts/programmatic.test.ts scripts/growth.test.ts scripts/flash.test.ts scripts/build-logs.test.ts scripts/finder.test.ts scripts/lessons.test.ts scripts/planner.test.ts scripts/research.test.ts scripts/hacker.test.ts scripts/purchase.test.ts scripts/unified.test.ts scripts/integrity.test.ts scripts/project-motion.test.ts scripts/check-pages.test.mjs scripts/daily.test.mjs scripts/category-score.test.mjs scripts/demos.test.mjs scripts/owner-avatars.test.mjs scripts/copy-style.test.mjs",
     "motion:report": "node --import tsx scripts/motion/report.ts",
     "motion:gallery": "node scripts/motion/gallery.mjs",
     "motion:check": "node scripts/motion/illustrate.mjs check",
     "motion:browser": "node scripts/motion/browser.mjs",
     "verify:integrity": "node scripts/verify-integrity.mjs",
     "flash:sync": "node scripts/sync-flash-hub.mjs",
-    "flash:promote": "node --import tsx scripts/promote-flash.mjs"
+    "flash:promote": "node --import tsx scripts/promote-flash.mjs",
+    "copy:baseline": "node scripts/copy-style.mjs --update",
+    "copy:report": "node scripts/copy-style.mjs --report"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^6.0.0",

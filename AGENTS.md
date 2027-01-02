@@ -2,6 +2,18 @@
 
 ShipAtoms teaches hardware hacking. Lead with guides, resources, specifications, firmware and community builds. Keep the catalog linked and filterable. Never add Store navigation, shopping-first heroes, prominent purchase links or price CTAs. Put optional sourcing information after educational content in a collapsed section.
 
+## Copy style
+
+Every current and future page uses short, scannable, plain copy in a human voice. Follow docs/copy-style.md. The key rules:
+
+- Lead with education. Say what the reader needs to know or do first.
+- Keep paragraphs to two to four sentences and never more than 60 words.
+- Use plain words, concrete verbs and real numbers. Cut filler, hedging and marketing puffery.
+- No AI tells such as delve, seamless, elevate, unleash, game-changer or "not just X but Y". No em dashes. No emojis.
+- Keep every credit, source link, dated price and safety step when you shorten copy.
+
+`npm run check` enforces this with scripts/copy-style.mjs and the per-file caps in data/copy-style-baseline.json. New copy must not add violations. When you fix old copy, run `npm run copy:baseline` and commit the lower caps. Never raise a cap.
+
 ## Hardware models and images
 
 Always show beautiful verified official images of the actual products wherever products or hardware platforms are shown. Check the model against the manufacturer, record the source and verify visible, unclipped imagery on mobile and desktop in both themes. Never substitute a generic device. Use official logos and real photographs, renders or screenshots from the project repository on shared cards, with consistent daylight and mint grid backgrounds. Record sources, review every asset and label compatible hardware when it is not the pictured project. Never infer a specific board from a brand or chip alone.

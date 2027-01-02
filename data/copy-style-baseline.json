@@ -1,0 +1,216 @@
+{
+ "app/build-finder/Finder.tsx": {
+  "long-paragraph": 1
+ },
+ "app/collections/Wearables.tsx": {
+  "em-dash": 1
+ },
+ "app/compare/ai-schematic-generators/page.tsx": {
+  "long-paragraph": 1
+ },
+ "app/leaders/page.tsx": {
+  "long-paragraph": 1
+ },
+ "app/page.tsx": {
+  "em-dash": 1
+ },
+ "app/physical-ai/learn/page.tsx": {
+  "long-paragraph": 2,
+  "em-dash": 1
+ },
+ "app/privacy/page.tsx": {
+  "long-paragraph": 2
+ },
+ "app/products/iterx-a1/page.tsx": {
+  "long-paragraph": 1
+ },
+ "app/trends/daily/[date]/page.tsx": {
+  "long-paragraph": 1
+ },
+ "app/trends/daily/feed.xml/route.ts": {
+  "em-dash": 1
+ },
+ "app/trends/Feed.tsx": {
+  "long-paragraph": 1
+ },
+ "components/FabPlaneGuide.tsx": {
+  "long-paragraph": 1
+ },
+ "components/KouRouteGuide.tsx": {
+  "long-paragraph": 8
+ },
+ "components/ScultaGuide.tsx": {
+  "long-paragraph": 2
+ },
+ "data/3d-models-registry.json": {
+  "long-paragraph": 2
+ },
+ "data/daily/editions.json": {
+  "long-paragraph": 4
+ },
+ "data/discoveries.json": {
+  "long-paragraph": 1
+ },
+ "data/flash-hub.json": {
+  "long-paragraph": 1
+ },
+ "data/leaders-wiki.md": {
+  "long-paragraph": 1
+ },
+ "data/profiles/batch-01.json": {
+  "long-paragraph": 1
+ },
+ "data/profiles/batch-02.json": {
+  "long-paragraph": 56
+ },
+ "data/profiles/batch-03.json": {
+  "long-paragraph": 29
+ },
+ "data/profiles/batch-04.json": {
+  "long-paragraph": 83
+ },
+ "data/profiles/batch-05.json": {
+  "long-paragraph": 83
+ },
+ "data/profiles/batch-06.json": {
+  "long-paragraph": 58
+ },
+ "data/profiles/batch-09.json": {
+  "long-paragraph": 3
+ },
+ "data/research.json": {
+  "long-paragraph": 19
+ },
+ "data/software.json": {
+  "long-paragraph": 5
+ },
+ "data/vibe-platforms.json": {
+  "long-paragraph": 1
+ },
+ "lib/ai-categories.ts": {
+  "long-paragraph": 2
+ },
+ "lib/blog/agent.ts": {
+  "long-paragraph": 12
+ },
+ "lib/blog/ai.ts": {
+  "long-paragraph": 18
+ },
+ "lib/blog/benchmarks.ts": {
+  "long-paragraph": 12
+ },
+ "lib/blog/cad.ts": {
+  "long-paragraph": 15
+ },
+ "lib/blog/deck.ts": {
+  "long-paragraph": 28
+ },
+ "lib/blog/demand.ts": {
+  "long-paragraph": 6
+ },
+ "lib/blog/device.ts": {
+  "long-paragraph": 5
+ },
+ "lib/blog/dfm.ts": {
+  "long-paragraph": 3
+ },
+ "lib/blog/espboard.ts": {
+  "long-paragraph": 6
+ },
+ "lib/blog/first.ts": {
+  "long-paragraph": 26
+ },
+ "lib/blog/fixture.ts": {
+  "long-paragraph": 6
+ },
+ "lib/blog/home.ts": {
+  "long-paragraph": 22
+ },
+ "lib/blog/idea.ts": {
+  "long-paragraph": 15
+ },
+ "lib/blog/order.ts": {
+  "long-paragraph": 6
+ },
+ "lib/blog/picase.ts": {
+  "long-paragraph": 3
+ },
+ "lib/blog/practice.ts": {
+  "long-paragraph": 3
+ },
+ "lib/blog/print.ts": {
+  "long-paragraph": 22
+ },
+ "lib/blog/proof.ts": {
+  "long-paragraph": 4
+ },
+ "lib/blog/release.ts": {
+  "long-paragraph": 5
+ },
+ "lib/blog/repair.ts": {
+  "long-paragraph": 11
+ },
+ "lib/blog/shell.ts": {
+  "long-paragraph": 10
+ },
+ "lib/build-logs.ts": {
+  "long-paragraph": 4
+ },
+ "lib/buildPacks.ts": {
+  "em-dash": 1
+ },
+ "lib/engineeringPages.ts": {
+  "long-paragraph": 10
+ },
+ "lib/exports.ts": {
+  "em-dash": 3
+ },
+ "lib/hacker.ts": {
+  "em-dash": 1
+ },
+ "lib/index.ts": {
+  "em-dash": 1
+ },
+ "lib/newsletter/issues.ts": {
+  "long-paragraph": 7
+ },
+ "lib/newsletter/mail.mjs": {
+  "em-dash": 1
+ },
+ "lib/pillars/content/electronics-fundamentals.ts": {
+  "long-paragraph": 26
+ },
+ "lib/pillars/content/esp32-iphone-agent.ts": {
+  "long-paragraph": 11
+ },
+ "lib/pillars/content/open-source-wearable-hardware.ts": {
+  "long-paragraph": 27
+ },
+ "lib/pillars/content/physical-ai-and-open-robotics.ts": {
+  "long-paragraph": 27
+ },
+ "lib/pillars/content/prompt-to-hardware-prototype.ts": {
+  "long-paragraph": 26
+ },
+ "lib/pillars/content/prototype-to-manufacturing.ts": {
+  "long-paragraph": 27
+ },
+ "lib/pillars/content/vibe-hardware.ts": {
+  "long-paragraph": 35
+ },
+ "lib/pillars/content/vibe-manufacturing-platforms.ts": {
+  "long-paragraph": 14
+ },
+ "lib/prototypeGuides.ts": {
+  "long-paragraph": 10
+ },
+ "lib/resources.ts": {
+  "long-paragraph": 3
+ },
+ "lib/wirePage.ts": {
+  "long-paragraph": 5
+ },
+ "lib/workshop.ts": {
+  "long-paragraph": 5
+ }
+}
