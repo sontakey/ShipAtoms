@@ -1,6 +1,26 @@
 import type { Resource } from "../../resources";
 
 export const reports = {
+  "Game Boy link": {
+    "title": "Game Boy link board that trades a Mew",
+    "author": "@shin__hod",
+    "url": "https://x.com/shin__hod/status/2138505521762300106",
+    "tools": "Astra, microcontroller and Game Boy link cable",
+    "fab": "JLCPCB, hand soldered",
+    "outcome": "Working board; trades verified in-game",
+    "lesson": "The agent chose parts that were hard to solder by hand. Specify the assembly method before layout and check package sizes. The builder cut a new link cable to preserve the original.",
+    "order": "December 31, 2026"
+  },
+  "Muse synth": {
+    "title": "Synth with an AI-designed PCB and a Meviy metal case",
+    "author": "@NuCode",
+    "url": "https://x.com/NuCode/status/2138479617677869506",
+    "tools": "Muse, hardware synthesizer",
+    "fab": "JLCPCB board and Meviy sheet-metal case",
+    "outcome": "Working first sound test",
+    "lesson": "Order the case with the first board to check connector fit. Listen to the physical audio output early. The builder heard a difference from the software plug-in before the interface was finished.",
+    "order": "December 31, 2026"
+  },
   "Family camera": {
     "title": "Family camera with a custom PCB",
     "author": "@ashirsc",
@@ -236,8 +256,9 @@ export const checklist: { name: string; items: { number: number; text: string; r
       },
       {
         "number": 4,
-        "text": "Check assembly constraints early: which parts the fab will not assemble, and which finishes suit hand soldering.",
+        "text": "Tell the design agent how you will assemble the board before layout. Check package sizes, hand-soldering finishes and parts the fab will skip.",
         "refs": [
+          "Game Boy link",
           "John"
         ]
       }
@@ -387,8 +408,9 @@ export const checklist: { name: string; items: { number: number; text: string; r
       },
       {
         "number": 21,
-        "text": "For enclosures, use datasheet dimensions with sources, render and inspect, then print a test case. Recheck the lid and button travel with the manufactured board installed.",
+        "text": "For enclosures, use datasheet dimensions with sources, render and inspect, then print a test case. Order a sheet-metal case alongside the first board to check connector fit. Recheck the lid and button travel with the manufactured board installed.",
         "refs": [
+          "Muse synth",
           "Family camera",
           "Böttger",
           "Harizanov"
@@ -522,8 +544,9 @@ export const checklist: { name: string; items: { number: number; text: string; r
       },
       {
         "number": 36,
-        "text": "Test on the real hardware under realistic conditions. Show the agent a photo or video of the fault, then test one suggested adjustment at a time.",
+        "text": "Test on the real hardware under realistic conditions. For audio boards, listen through the actual digital-to-analog converter. Show the agent a photo or video of the fault, then test one suggested adjustment at a time.",
         "refs": [
+          "Muse synth",
           "Trazo",
           "Hutchison",
           "Groundrun"
@@ -604,7 +627,7 @@ export const guide: Resource = {
   section: "guides",
   slug: "vibe-hardware-lessons",
   title: "Lessons from real AI-designed hardware builds",
-  answer: "Across 20 build reports, AI agents helped turn briefs into working boards, cases and firmware. The builders caught costly mistakes by simulating startup under load, checking the files the factory would use and testing on real hardware. In one boat controller revision, the power switch passed both rule checks but failed the startup simulation.",
+  answer: "Across 22 build reports, AI agents helped turn briefs into working boards, cases and firmware. The builders caught costly mistakes by simulating startup under load, checking the files the factory would use and testing on real hardware. In one boat controller revision, the power switch passed both rule checks but failed the startup simulation.",
   art: "layers",
   checkedOn: "2027-01-01",
   link: "/guides/vibe-hardware",

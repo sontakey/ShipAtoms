@@ -11129,5 +11129,109 @@
     "platforms": [
       "raspberry-pi"
     ]
+  },
+  {
+    "repo": "Brisk4t/TinyASR-Mosaico",
+    "href": "/discoveries/brisk4t--tinyasr-mosaico",
+    "topics": [
+      "Speech recognition",
+      "TinyML",
+      "Edge AI",
+      "Espressif"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2139157183312842883",
+    "name": "TinyASR-Mosaico",
+    "summary": "TinyASR transcribes speech locally on the ESP32-S31. The project uses the ESP-Mosaico board, available for pre-order, and reports cutting inference time from 23 seconds to about seven.",
+    "task": "Read the quick start and the notes on pitfalls, then compare the reported speed-ups against the unoptimized build before flashing your own board.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 7,
+    "date": "2026-12-31",
+    "chips": [
+      "ESP32-S31"
+    ],
+    "devices": [],
+    "files": [
+      ".clangd",
+      ".gitignore",
+      "LICENSE",
+      "README.md",
+      "app",
+      "images",
+      "tinyasr"
+    ]
+  },
+  {
+    "repo": "aaronn/esp32-s3-desense",
+    "href": "/discoveries/aaronn--esp32-s3-desense",
+    "topics": [
+      "ESP32-S3",
+      "Bluetooth LE",
+      "RF testing",
+      "PSRAM"
+    ],
+    "post": "https://x.com/localghost/status/2139148361437753649",
+    "name": "ESP32-S3 PSRAM desense test",
+    "summary": "On two ESP32-S3R8 boards, heavy reads from 80 MHz octal PSRAM reduced Bluetooth LE receive sensitivity by 10 to 13 dB at 2402 MHz.",
+    "task": "Compare idle and busy memory results on each channel. Check how much the idle baseline drifted before attributing a small change to memory traffic.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 12,
+    "date": "2027-01-01",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      ".github",
+      ".gitignore",
+      "LICENSE",
+      "README.md",
+      "desense.py",
+      "firmware",
+      "results",
+      "tests"
+    ]
+  },
+  {
+    "repo": "Izooc/PhantomPuck",
+    "href": "/discoveries/izooc--phantompuck",
+    "topics": [
+      "ESP32-S3",
+      "Game controllers",
+      "2.4 GHz radio",
+      "Rust firmware"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2139134938943504721",
+    "name": "PhantomPuck",
+    "summary": "PhantomPuck is experimental Rust firmware that turns an ESP32-S3 board into a wireless USB receiver for the Steam Controller 2, presenting it as a Steam puck, DualSense, Xbox 360 or Switch Pro controller. It transmits at 2.4 GHz. Use it only where permitted.",
+    "task": "Compare the USB controller modes in the README and check the pin assignments against an ESP32-S3-N16R8 board before connecting it.",
+    "license": "AGPL-3.0",
+    "archived": false,
+    "stars": 9,
+    "date": "2027-01-01",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      ".github",
+      ".gitignore",
+      "CHANGELOG.md",
+      "CONTRIBUTING.md",
+      "Cargo.lock",
+      "Cargo.toml",
+      "DEPENDENCIES.md",
+      "LICENSE",
+      "README.md",
+      "THIRD_PARTY_NOTICES.md",
+      "crates",
+      "docs",
+      "firmware",
+      "index.html",
+      "licenses",
+      "rustfmt.toml",
+      "tools"
+    ]
   }
 ]
