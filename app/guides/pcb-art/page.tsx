@@ -1,4 +1,6 @@
 import { ForbiddenCity } from "./ForbiddenCity";
+import { ShapedPcbArt } from "./ShapedPcbArt";
+import { MorePcbArtExamples } from "./MorePcbArtExamples";
 import { Article } from "@/components/Content";
 import { pageInfo } from "@/lib";
 import { guide } from "@/lib/pillars/content/pcb-art";
@@ -51,6 +53,8 @@ function afterNote(heading: string) {
           <figcaption>Standard two-layer FR-4 gives you five distinct optical finishes without custom inks or extra fabrication steps.</figcaption>
         </figure>
         <ForbiddenCity />
+        <ShapedPcbArt />
+        <MorePcbArtExamples />
       </>
     );
   }
@@ -87,7 +91,7 @@ function afterNote(heading: string) {
                 <p><strong>Technique:</strong> {item.technique}</p>
                 <div className={styles.galleryLinks}>
                   <a href={item.xUrl} target="_blank" rel="noopener noreferrer">View post on X</a>
-                  {item.reelsUrl && <a href={item.reelsUrl}>Watch clip on Reels</a>}
+                  {item.reelsUrl && <a href={item.reelsUrl}>{item.id === "bonecato-2027" || item.id === "sourcode-shaped" ? "View photos on Reels" : "Watch clip on Reels"}</a>}
                 </div>
               </article>
             ))}

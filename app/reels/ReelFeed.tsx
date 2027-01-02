@@ -8,6 +8,7 @@ import {
   toggleSaved as toggleWorkbenchSaved,
 } from "@/lib/workbench";
 import type { ReelItem, ReelSort, ReelsPageResult } from "@/lib/reels";
+import { DemoPhotos } from "@/components/DemoPhotos";
 import s from "./reels.module.css";
 
 const REEL_SAVES_KEY = "shipatoms-saved-reels-v1";
@@ -136,7 +137,7 @@ function ReelSlide({
   const [useFallback, setUseFallback] = useState(false);
   const [failed, setFailed] = useState(false);
 
-  const shouldMountVideo = hydrated && (isActive || isNext) && !failed;
+  const shouldMountVideo = hydrated && (isActive || isNext) && !failed && !reel.photos?.length;
   const shouldPlay = isActive && (autoPlayAllowed || manualPlay) && !paused;
 
   useEffect(() => {
@@ -210,6 +211,9 @@ function ReelSlide({
               : { aspectRatio: reel.width + " / " + reel.height }
           }
         >
+          {reel.photos?.length ? (
+            <DemoPhotos photos={reel.photos} title={reel.title} reel />
+          ) : (
           <picture>
             <source srcSet={reel.posterWebp} type="image/webp" />
             <img
@@ -223,6 +227,7 @@ function ReelSlide({
               fetchPriority={index === 0 ? "high" : "auto"}
             />
           </picture>
+          )}
           {shouldMountVideo && (
             <video
               ref={videoRef}
@@ -259,7 +264,7 @@ function ReelSlide({
           )}
         </div>
 
-        {isActive && ((!autoPlayAllowed && !manualPlay) || paused) && !failed && (
+        {isActive && !reel.photos?.length && ((!autoPlayAllowed && !manualPlay) || paused) && !failed && (
           <button
             type="button"
             className={s.centerBtn}
@@ -310,7 +315,7 @@ function ReelSlide({
             rel="noopener noreferrer"
           >
             <XLogo />
-            <span>Watch on X</span>
+            <span>{reel.photos?.length ? "View on X" : "Watch on X"}</span>
           </a>
         </div>
         <div className={s.ctaRow}>
@@ -332,7 +337,8 @@ function ReelSlide({
         </div>
       </div>
 
-      <div className={s.rail} aria-label="Clip actions">
+      <div className={s.rail} aria-label={reel.photos?.length ? "Photo actions" : "Clip actions"}>
+        {!reel.photos?.length && (
         <div className={s.railItem}>
           <button
             type="button"
@@ -346,6 +352,7 @@ function ReelSlide({
           </button>
           <span className={s.railLabel}>{muted ? "Muted" : "Sound"}</span>
         </div>
+        )}
 
         <div className={s.railItem}>
           <button

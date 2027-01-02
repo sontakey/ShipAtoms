@@ -54,7 +54,7 @@ export async function generateMetadata({
           alt: reel.title,
         },
       ],
-      videos: [
+      ...(reel.photos?.length ? {} : { videos: [
         {
           url: reel.videoUrl,
           secureUrl: reel.videoUrl,
@@ -62,7 +62,7 @@ export async function generateMetadata({
           width: reel.width,
           height: reel.height,
         },
-      ],
+      ] }),
     },
     twitter: {
       card: "summary_large_image",

@@ -95,6 +95,7 @@ export const PCB_ART_GALLERY: GalleryItem[] = [
   },
   {
     id: "bonecato-2027",
+    reelsUrl: "/reels/2138239930627448840",
     title: "Graphic designers entering PCB art",
     creator: "Vee",
     handle: "@bonecato",
@@ -104,6 +105,19 @@ export const PCB_ART_GALLERY: GalleryItem[] = [
     date: "2026-12-30",
     summary: "Viral showcase of graphic-design-first PCB artwork highlighting why designers are adopting EDA tools and prototype fabs as a new print medium.",
     technique: "Vector illustration separated into copper, mask and silkscreen layers.",
+  },
+  {
+    id: "sourcode-shaped",
+    title: "Shaped sci-fi PCB art",
+    creator: "SourCode",
+    handle: "@SourCode2026",
+    xUrl: "https://x.com/SourCode2026/status/2139031914250195386",
+    reelsUrl: "/reels/2139031914250195386",
+    category: "wall-art",
+    metrics: "1,425 likes · 407 bookmarks · 35k views",
+    date: "2027-01-01",
+    summary: "Photographs of a butterfly-shaped PCB and two angular pale blue and black boards that fit together around a circular diagram.",
+    technique: "Custom outlines, metallic graphics, fine silkscreen labels and small peach accents.",
   },
   {
     id: "cqcqcqdx-wave",

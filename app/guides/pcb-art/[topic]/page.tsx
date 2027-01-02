@@ -1,4 +1,6 @@
 import { ForbiddenCity } from "../ForbiddenCity";
+import { ShapedPcbArt } from "../ShapedPcbArt";
+import { MorePcbArtExamples } from "../MorePcbArtExamples";
 import { notFound } from "next/navigation";
 import { Breadcrumb, PageHero, SectionNav } from "@/components/PageKit";
 import { PillarBacklink } from "@/components/PillarBacklink";
@@ -103,7 +105,15 @@ export default async function Page({ params }: Props) {
         </div>
       </div>
 
-      {spec.slug === "wall-art" && <ForbiddenCity />}
+      {spec.slug === "wall-art" && (
+        <>
+          <ForbiddenCity />
+          <ShapedPcbArt artist="sourcode" />
+        </>
+      )}
+      {spec.slug === "badges" && <ShapedPcbArt artist="vee" />}
+      {spec.slug === "business-cards" && <MorePcbArtExamples only="eden" />}
+      {spec.slug === "wall-art" && <MorePcbArtExamples only="china" />}
 
       {spec.sections.map((sec) => (
         <section key={sec.heading} className={styles.proseSection}>

@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { track } from "@/lib/analytics";
 import { registerDemo, selectManual } from "./demoAutoplay";
 import type { Demo } from "@/lib/demos";
+import { DemoPhotos } from "./DemoPhotos";
 import s from "./Demos.module.css";
 
 import { flushSync } from "react-dom";
@@ -21,11 +22,13 @@ export function DemoCard({ demo: d }: { demo: Demo }) {
 
   useEffect(
     () =>
-      registerDemo(frame.current!, (start) => {
-        if (start) play(true, true);
-        else if (automatic.current) stop();
-      }),
-    [],
+      d.photos?.length
+        ? undefined
+        : registerDemo(frame.current!, (start) => {
+            if (start) play(true, true);
+            else if (automatic.current) stop();
+          }),
+    [d.photos?.length],
   );
 
   function stop() {
@@ -89,6 +92,7 @@ export function DemoCard({ demo: d }: { demo: Demo }) {
       data-orientation={d.orientation}
       onPointerEnter={(e) => {
         if (
+          !d.photos?.length &&
           !mode &&
           e.pointerType === "mouse" &&
           matchMedia(
@@ -106,6 +110,10 @@ export function DemoCard({ demo: d }: { demo: Demo }) {
         className={s.media}
         style={{ aspectRatio: d.width + "/" + d.height }}
       >
+        {d.photos?.length ? (
+          <DemoPhotos photos={d.photos} title={d.title} />
+        ) : (
+          <>
         <img
           loading="lazy"
           src={d.poster}
@@ -202,6 +210,8 @@ export function DemoCard({ demo: d }: { demo: Demo }) {
             Unavailable · Watch on X
           </span>
         )}
+          </>
+        )}
       </div>
       <div className={s.copy}>
         <h3>{d.title}</h3>
@@ -237,7 +247,7 @@ export function DemoCard({ demo: d }: { demo: Demo }) {
           >
             <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.847h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932zm-1.29 19.492h2.039L6.486 3.24H4.298z" />
           </svg>
-          Watch on X
+          {d.photos?.length ? "View on X" : "Watch on X"}
         </a>
       </div>
     </article>

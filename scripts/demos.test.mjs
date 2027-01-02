@@ -73,7 +73,7 @@ const {
 test("reels feed includes every active demo with valid SEO, schema, posters, ranking and pagination", () => {
   const now = Date.parse("2026-12-31T18:00:00Z");
   const reels = getStaticReels(now);
-  const active = rows.filter((d) => !d.unavailable && d.videoUrl && d.poster);
+  const active = rows.filter((d) => !d.unavailable && (d.videoUrl || d.mediaType === "photo") && d.poster);
   assert.equal(reels.length, active.length);
   for (const r of reels) {
     const title = reelSeoTitle(r);
@@ -86,7 +86,11 @@ test("reels feed includes every active demo with valid SEO, schema, posters, ran
       assert.match(r.posterWebp, /^https:\/\/pbs\.twimg\.com\/.*format=webp/);
     }
     const schema = reelVideoSchema(r, "/reels/" + r.id);
-    assert.equal(schema["@graph"][1]["@type"], "VideoObject");
+    assert.equal(schema["@graph"][1]["@type"], r.photos?.length ? "ImageObject" : "VideoObject");
+    for (const photo of r.photos ?? []) {
+      assert.ok(existsSync("public" + photo.src), "missing photo " + photo.src);
+      assert.ok(existsSync("public" + photo.webp), "missing photo " + photo.webp);
+    }
     assert.equal(schema["@graph"][1].creator.alternateName, "@" + r.creatorHandle);
   }
 

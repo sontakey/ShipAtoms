@@ -15,7 +15,18 @@ type DemoRecord = Omit<
   addedAt?: string;
   unavailable?: boolean;
 };
-export type Demo = DemoRecord & {
+export type DemoPhoto = {
+  src: string;
+  webp: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+export type Demo = Omit<DemoRecord, "videoUrl" | "videoFallbackUrl" | "videoHdUrl"> & {
+  videoUrl?: string;
+  videoFallbackUrl?: string;
+  videoHdUrl?: string;
+  photos?: DemoPhoto[];
   resources: { href: string; name: string }[];
 };
 

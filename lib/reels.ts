@@ -1,6 +1,6 @@
 import rawDemos from "@/data/x-demos.json";
 import { index, base } from "@/lib";
-import { demos, demoAddedAt, projectResource, categoryResource, options, type Demo } from "@/lib/demos";
+import { demos, demoAddedAt, projectResource, categoryResource, options, type Demo, type DemoPhoto } from "@/lib/demos";
 
 export type ReelSort = "hot" | "newest" | "popular";
 
@@ -26,6 +26,7 @@ export type ReelItem = {
   poster: string;
   posterWebp: string;
   posterOg: string;
+  photos?: DemoPhoto[];
   videoUrl: string;
   videoFallbackUrl: string;
   videoHdUrl?: string;
@@ -170,7 +171,9 @@ export function toReelItem(d: Demo, nowMs = Date.now()): ReelItem {
   }
 
   const projectLink = d.resources[0] ?? null;
-  const primaryBuild = projectLink
+  const primaryBuild = d.photos?.length && !projectLink
+    ? { href: "/guides/pcb-art", label: "Learn PCB art", name: "PCB art guide" }
+    : projectLink
     ? { href: projectLink.href, label: "How to build it", name: projectLink.name }
     : chips[0]
       ? { href: chips[0].href, label: "Explore hardware", name: chips[0].label }
@@ -208,8 +211,9 @@ export function toReelItem(d: Demo, nowMs = Date.now()): ReelItem {
     poster,
     posterWebp,
     posterOg,
-    videoUrl: d.videoUrl,
-    videoFallbackUrl: d.videoFallbackUrl,
+    ...(d.photos ? { photos: d.photos } : {}),
+    videoUrl: d.videoUrl ?? "",
+    videoFallbackUrl: d.videoFallbackUrl ?? "",
     videoHdUrl: d.videoHdUrl,
     width: d.width,
     height: d.height,
@@ -292,7 +296,7 @@ export function getReelsPage(
 }
 
 export function getStaticReels(nowMs = Date.now()): ReelItem[] {
-  const active = demos.filter((d) => !d.unavailable && d.videoUrl && d.poster);
+  const active = demos.filter((d) => !d.unavailable && (d.videoUrl || d.photos?.length) && d.poster);
   return orderReels(active.map((d) => toReelItem(d, nowMs)), nowMs);
 }
 
@@ -328,7 +332,8 @@ export async function loadReels(): Promise<ReelItem[]> {
         typeof row !== "object" ||
         row.unavailable ||
         typeof row.postId !== "string" ||
-        typeof row.videoUrl !== "string" ||
+        (typeof row.videoUrl !== "string" &&
+          !(row.mediaType === "photo" && Array.isArray(row.photos) && row.photos.length > 0)) ||
         typeof row.poster !== "string" ||
         typeof row.title !== "string"
       ) {
@@ -386,6 +391,10 @@ export function reelSeoTitle(reel: ReelItem): string {
 }
 
 export function reelSeoDescription(reel: ReelItem): string {
+  if (reel.photos?.length) {
+    const text = reel.summary + " View PCB art shared by @" + reel.creatorHandle + " on X and learn PCB design techniques.";
+    return clampText(text, 155);
+  }
   const summary = reel.summary.replace(/\s+/g, " ").trim().replace(/[.!?]+$/, "");
   const credit = `Watch ${reel.creatorName} (@${reel.creatorHandle}) demo this hardware build on ShipAtoms Reels and explore how to build it yourself.`;
   const combined = `${summary}. ${credit}`;
@@ -406,7 +415,7 @@ export function reelVideoSchema(reel: ReelItem, path: string) {
   const pageUrl = base + path;
   const title = reelSeoTitle(reel);
   const description = reelSeoDescription(reel);
-  return {
+  const schema = {
     "@context": "https://schema.org",
     "@graph": [
       {
@@ -445,7 +454,19 @@ export function reelVideoSchema(reel: ReelItem, path: string) {
         },
       },
     ],
-  };
+  }
+  if (reel.photos?.length) {
+    const page = schema["@graph"][0] as Record<string, unknown>;
+    const media = schema["@graph"][1] as Record<string, unknown>;
+    page.mainEntity = { "@id": pageUrl + "#image" };
+    media["@type"] = "ImageObject";
+    media["@id"] = pageUrl + "#image";
+    media.contentUrl = reel.posterOg;
+    delete media.embedUrl;
+    delete media.duration;
+    delete media.uploadDate;
+  }
+  return schema;
 }
 
 /**

@@ -54,10 +54,26 @@ const schema = z.strictObject({
   creatorUrl: label.optional(),
   poster: label.optional(),
 });
+const localPhoto = z.string().regex(/^[/]demos[/][0-9]+(?:-[0-9]+)?[.](?:jpg|webp)$/);
+const photoSchema = schema.extend({
+  mediaType: z.literal("photo"),
+  videoUrl: z.never().optional(),
+  videoFallbackUrl: z.never().optional(),
+  videoHdUrl: z.never().optional(),
+  durationSec: z.literal(0),
+  poster: localPhoto,
+  photos: z.array(z.strictObject({
+    src: localPhoto,
+    webp: localPhoto,
+    alt: label,
+    width: number.positive(),
+    height: number.positive(),
+  })).min(1),
+});
 export function validate(input) {
-  const d = schema.parse(input);
+  const d = input?.mediaType === "photo" ? photoSchema.parse(input) : schema.parse(input);
   const creatorUrl = "https://x.com/" + d.creatorHandle;
-  if (d.videoUrl === d.videoFallbackUrl)
+  if (d.mediaType !== "photo" && d.videoUrl === d.videoFallbackUrl)
     throw Error("Choose a distinct fallback");
   const fields = {
     orientation:
@@ -114,6 +130,18 @@ async function run(file) {
       continue;
     }
     const poster = "public" + d.poster;
+    if (d.mediaType === "photo") {
+      for (const photo of d.photos) {
+        await readFile("public" + photo.src);
+        await readFile("public" + photo.webp);
+      }
+      byId.set(d.postId, {
+        ...byId.get(d.postId),
+        ...d,
+        addedAt: byId.get(d.postId)?.addedAt || d.addedAt || new Date().toISOString().slice(0, 10),
+      });
+      continue;
+    }
     const cached = await readFile(poster).catch(() => null);
     if (!cached || byId.get(d.postId)?.sourcePosterUrl !== d.sourcePosterUrl) {
       const response = await fetch(d.sourcePosterUrl, {

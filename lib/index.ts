@@ -275,7 +275,7 @@ const contentPages = [
     summary: "Swipe through real hardware demo videos from builders on X. Watch ESP32, robotics and wearable builds in action, then open how to build each one.",
   },
   ...xDemosRaw
-    .filter((d) => !("unavailable" in d && d.unavailable) && d.videoUrl && d.poster)
+    .filter((d) => !("unavailable" in d && d.unavailable) && (("videoUrl" in d && d.videoUrl) || ("photos" in d && d.photos?.length)) && d.poster)
     .slice()
     .sort((a, b) => {
       const score = (d: (typeof xDemosRaw)[number]) => {
@@ -296,7 +296,9 @@ const contentPages = [
           ? cleanTitle
           : cleanTitle.slice(0, 42).replace(/\s+\S*$/, "").replace(/[.,;:\-\s]+$/, "");
       const cleanSummary = d.summary.replace(/\s+/g, " ").trim().replace(/[.!?]+$/, "");
-      let desc = cleanSummary + ". Watch @" + d.creatorHandle + " demo this build on ShipAtoms Reels and see how to build it.";
+      let desc = d.mediaType === "photo"
+        ? cleanSummary + ". View photos shared by @" + d.creatorHandle + " on ShipAtoms and learn the design techniques."
+        : cleanSummary + ". Watch @" + d.creatorHandle + " demo this build on ShipAtoms Reels and see how to build it.";
       if (desc.length > 155) {
         desc = desc.slice(0, 154).replace(/\s+\S*$/, "").replace(/[.,;:\-\s]+$/, "") + ".";
       } else if (desc.length < 112) {

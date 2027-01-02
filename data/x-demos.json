@@ -18196,5 +18196,252 @@
     "creatorUrl": "https://x.com/LJL06019",
     "url": "https://x.com/LJL06019/status/2138989442673373475",
     "poster": "/demos/2138989442673373475.jpg"
+  },
+  {
+    "postId": "2139031914250195386",
+    "creatorHandle": "SourCode2026",
+    "creatorName": "SourCode",
+    "creatorAvatarUrl": "https://pbs.twimg.com/profile_images/2131353981045944321/Y-exAS8C_normal.jpg",
+    "sourcePosterUrl": "https://pbs.twimg.com/media/Ha9dyABbAAAUReU.jpg",
+    "mediaType": "photo",
+    "photos": [
+      {
+        "src": "/demos/2139031914250195386.jpg",
+        "webp": "/demos/2139031914250195386.webp",
+        "alt": "Two angular SourCode PCBs, one pale blue and one black, fitting together around a circular motif.",
+        "width": 900,
+        "height": 1200
+      },
+      {
+        "src": "/demos/2139031914250195386-1.jpg",
+        "webp": "/demos/2139031914250195386-1.webp",
+        "alt": "SourCode butterfly-shaped PCB with pale blue circuit graphics and a brushed silver wing.",
+        "width": 900,
+        "height": 1200
+      },
+      {
+        "src": "/demos/2139031914250195386-3.jpg",
+        "webp": "/demos/2139031914250195386-3.webp",
+        "alt": "Close-up of the paired pale blue and black SourCode boards showing metallic circular diagrams and peach accents.",
+        "width": 900,
+        "height": 1200
+      },
+      {
+        "src": "/demos/2139031914250195386-4.jpg",
+        "webp": "/demos/2139031914250195386-4.webp",
+        "alt": "The pale blue SourCode PCB alone, with a curved cut edge, mounting tabs and metallic graphics.",
+        "width": 900,
+        "height": 1200
+      }
+    ],
+    "title": "SourCode's shaped sci-fi PCB art",
+    "summary": "Cut the board outline into the artwork.",
+    "detail": "SourCode photographed a butterfly-shaped PCB and a pair of pale blue and black angular boards with matching curved edges, metallic graphics and peach accents.",
+    "durationSec": 0,
+    "width": 900,
+    "height": 1200,
+    "likes": 1425,
+    "reposts": 133,
+    "bookmarks": 407,
+    "views": 35258,
+    "postedAt": "2027-01-01T16:12:04.000Z",
+    "metricsCapturedAt": "2027-01-01",
+    "featured": false,
+    "addedAt": "2027-01-01",
+    "projects": [],
+    "categories": [],
+    "platforms": [],
+    "orientation": "portrait",
+    "id": "x-2139031914250195386",
+    "creatorUrl": "https://x.com/SourCode2026",
+    "url": "https://x.com/SourCode2026/status/2139031914250195386",
+    "poster": "/demos/2139031914250195386.jpg"
+  },
+  {
+    "postId": "2138239930627448840",
+    "creatorHandle": "bonecato",
+    "creatorName": "Vee",
+    "creatorAvatarUrl": "https://pbs.twimg.com/profile_images/2138481977791758336/fGdbuAX3_normal.jpg",
+    "sourcePosterUrl": "https://pbs.twimg.com/media/HayNYxBa4AAo513.jpg",
+    "mediaType": "photo",
+    "photos": [
+      {
+        "src": "/demos/2138239930627448840.jpg",
+        "webp": "/demos/2138239930627448840.webp",
+        "alt": "Purple Eden Engine PCB card by @greater_expanse, held against bright light, with a dotted white eye and gold star pattern.",
+        "width": 806,
+        "height": 1016
+      },
+      {
+        "src": "/demos/2138239930627448840-1.jpg",
+        "webp": "/demos/2138239930627448840-1.webp",
+        "alt": "Blue, green, red and black muShenzhen PCB badges with a separate green LED butterfly.",
+        "width": 1200,
+        "height": 800
+      },
+      {
+        "src": "/demos/2138239930627448840-2.jpg",
+        "webp": "/demos/2138239930627448840-2.webp",
+        "alt": "A cat silhouette drawn with parallel gold-colored traces on a dark blue circuit board.",
+        "width": 816,
+        "height": 682
+      },
+      {
+        "src": "/demos/2138239930627448840-4.jpg",
+        "webp": "/demos/2138239930627448840-4.webp",
+        "alt": "Green ornamental PCB with curved cutouts and small electronic components.",
+        "width": 768,
+        "height": 924
+      },
+      {
+        "src": "/demos/2138239930627448840-5.jpg",
+        "webp": "/demos/2138239930627448840-5.webp",
+        "alt": "White diamond-shaped PCB with black printed ears and hands, a central speaker and a brass bell.",
+        "width": 824,
+        "height": 980
+      },
+      {
+        "src": "/demos/2138239930627448840-6.jpg",
+        "webp": "/demos/2138239930627448840-6.webp",
+        "alt": "White snowflake-shaped PCB with black and gold circuit lines on a dark blue background.",
+        "width": 794,
+        "height": 958
+      },
+      {
+        "src": "/demos/2138239930627448840-7.jpg",
+        "webp": "/demos/2138239930627448840-7.webp",
+        "alt": "Red triangular PCB with a central eye graphic, a small display and gold contact pads.",
+        "width": 816,
+        "height": 928
+      }
+    ],
+    "title": "Graphic design on PCB badges and art",
+    "summary": "Solder mask colors, traces and cutouts make graphic art.",
+    "detail": "Vee shared seven images of PCB badges and sculptural boards, including colorful NFC badges and a cat drawn in parallel traces. The purple Eden Engine card is by @greater_expanse.",
+    "durationSec": 0,
+    "width": 806,
+    "height": 1016,
+    "likes": 7432,
+    "reposts": 706,
+    "bookmarks": 2575,
+    "views": 261787,
+    "postedAt": "2026-12-30T11:45:00.000Z",
+    "metricsCapturedAt": "2027-01-01",
+    "featured": false,
+    "addedAt": "2027-01-01",
+    "projects": [],
+    "categories": [],
+    "platforms": [],
+    "orientation": "portrait",
+    "id": "x-2138239930627448840",
+    "creatorUrl": "https://x.com/bonecato",
+    "url": "https://x.com/bonecato/status/2138239930627448840",
+    "poster": "/demos/2138239930627448840.jpg"
+  },
+  {
+    "postId": "2139022885503037793",
+    "creatorHandle": "greater_expanse",
+    "creatorName": "greater_expanse",
+    "creatorAvatarUrl": "https://pbs.twimg.com/profile_images/1972490996416917504/sxv21c8z_normal.jpg",
+    "sourcePosterUrl": "https://pbs.twimg.com/media/Ha9V-U-WEAA12-w.jpg",
+    "mediaType": "photo",
+    "photos": [
+      {
+        "src": "/demos/2139022885503037793.jpg",
+        "webp": "/demos/2139022885503037793.webp",
+        "alt": "Front of @greater_expanse's purple Eden Engine PCB with lit LEDs, a dotted white eye and a gold starburst.",
+        "width": 866,
+        "height": 1200
+      },
+      {
+        "src": "/demos/2139022885503037793-2.jpg",
+        "webp": "/demos/2139022885503037793-2.webp",
+        "alt": "Back of the purple Eden Engine PCB, showing a dense grid of components, gold traces and white printed text.",
+        "width": 900,
+        "height": 1200
+      }
+    ],
+    "title": "Eden Engine purple PCB card (2021)",
+    "summary": "A halftone eye, gold starburst and glowing LEDs on purple.",
+    "detail": "@greater_expanse shared front and back photos of Eden Engine, a purple PCB card from 2021 with white LEDs, a dotted white eye, gold-colored artwork and dense circuitry on the reverse.",
+    "durationSec": 0,
+    "width": 866,
+    "height": 1200,
+    "likes": 364,
+    "reposts": 23,
+    "bookmarks": 92,
+    "views": 3985,
+    "postedAt": "2027-01-01T15:36:11.000Z",
+    "metricsCapturedAt": "2027-01-01",
+    "featured": false,
+    "addedAt": "2027-01-01",
+    "projects": [],
+    "categories": [],
+    "platforms": [],
+    "orientation": "portrait",
+    "id": "x-2139022885503037793",
+    "creatorUrl": "https://x.com/greater_expanse",
+    "url": "https://x.com/greater_expanse/status/2139022885503037793",
+    "poster": "/demos/2139022885503037793.jpg"
+  },
+  {
+    "postId": "2139004024750031256",
+    "creatorHandle": "bonecato",
+    "creatorName": "Vee",
+    "creatorAvatarUrl": "https://pbs.twimg.com/profile_images/2138481977791758336/fGdbuAX3_normal.jpg",
+    "sourcePosterUrl": "https://pbs.twimg.com/media/Ha9EnaGasAACV7i.jpg",
+    "mediaType": "photo",
+    "photos": [
+      {
+        "src": "/demos/2139004024750031256.jpg",
+        "webp": "/demos/2139004024750031256.webp",
+        "alt": "Anatomical heart PCB keychain with silver-colored panels and white linework.",
+        "width": 900,
+        "height": 1200
+      },
+      {
+        "src": "/demos/2139004024750031256-2.jpg",
+        "webp": "/demos/2139004024750031256-2.webp",
+        "alt": "Black PCB cards shaped like memory modules, with gold contacts and gold and white illustrations.",
+        "width": 900,
+        "height": 1200
+      },
+      {
+        "src": "/demos/2139004024750031256-3.jpg",
+        "webp": "/demos/2139004024750031256-3.webp",
+        "alt": "Purple PCB illustration of a character wearing headphones, drawn with white and dark purple shapes and gold lines.",
+        "width": 900,
+        "height": 1200
+      },
+      {
+        "src": "/demos/2139004024750031256-4.jpg",
+        "webp": "/demos/2139004024750031256-4.webp",
+        "alt": "Three butterfly-shaped PCBs, white, silver-colored and dark purple, on a black background.",
+        "width": 675,
+        "height": 1200
+      }
+    ],
+    "title": "Vee's roundup of PCB art from China",
+    "summary": "Character art, jewelry and memory-card shapes made as PCBs.",
+    "detail": "Vee shared four images of PCB artwork by Xiaohongshu artists, including an anatomical heart keychain, RAM-shaped cards, a purple character illustration and butterfly-shaped boards.",
+    "durationSec": 0,
+    "width": 900,
+    "height": 1200,
+    "likes": 5945,
+    "reposts": 413,
+    "bookmarks": 1685,
+    "views": 100090,
+    "postedAt": "2027-01-01T14:21:14.000Z",
+    "metricsCapturedAt": "2027-01-01",
+    "featured": false,
+    "addedAt": "2027-01-01",
+    "projects": [],
+    "categories": [],
+    "platforms": [],
+    "orientation": "portrait",
+    "id": "x-2139004024750031256",
+    "creatorUrl": "https://x.com/bonecato",
+    "url": "https://x.com/bonecato/status/2139004024750031256",
+    "poster": "/demos/2139004024750031256.jpg"
   }
 ]
