@@ -35,7 +35,7 @@ const c = {
 };
 const sans = "Switzer,Arial,Helvetica,sans-serif";
 // A short 3:1 crop of the Field Notes mailbox robot, so the order shows sooner.
-const BANNER = "email-order-banner-v1.jpg";
+const BANNER = "email-order-banner-v2.jpg";
 const mono = "'IBM Plex Mono',Menlo,Consolas,monospace";
 // Image host for this render. Templates set it; previews point it at the
 // local server before a deploy.
@@ -140,7 +140,7 @@ function itemsTable(order: Order, prices = true) {
           ? '<img src="' + esc(thumb) + '" width="56" height="56" alt="" style="display:block;border-radius:8px;background:#101614">'
           : "") +
         '</td><td style="padding:12px 0;border-top:1px solid ' + c.line + ";font:15px/1.45 " + sans + ';vertical-align:top">' +
-        "<strong>" + esc(item.name) + "</strong> × " + item.quantity +
+        "<strong>" + esc(item.name) + "</strong>&nbsp;×&nbsp;" + item.quantity +
         (editions ? '<div style="margin-top:4px;font:12px/1.6 ' + mono + ";color:" + c.green + '">' + editions + "</div>" : "") +
         "</td>" +
         (prices
@@ -341,6 +341,7 @@ export function adminEmail(order: Order, origin: string, images = PUBLIC_IMAGES)
         '</td><td align="right" style="padding:8px 0;border-top:1px solid ' + c.line + '"><a href="' + esc(f.url) +
         '" style="font:600 14px ' + sans + ";color:" + c.green + ';white-space:nowrap">Download Gerbers</a></td></tr>').join("") +
       "</table>" +
+      '<div style="height:12px;line-height:12px;font-size:12px">&nbsp;</div>' +
       note("Fab spec: bare boards, 1.6 mm FR-4, ENIG gold, 1 oz copper. Order 5 per design unless the count is higher. Print one numbered certificate card per board."),
     { art: BANNER },
   );
@@ -380,8 +381,8 @@ export function abandonedEmail(record: CheckoutRecord, origin: string, images = 
         return '<tr><td width="64" style="padding:10px 12px 10px 0;border-top:1px solid ' + c.line + '">' +
           (thumb ? '<img src="' + esc(thumb) + '" width="56" height="56" alt="" style="display:block;border-radius:8px;background:#101614">' : "") +
           '</td><td style="padding:10px 0;border-top:1px solid ' + c.line + ";font:15px " + sans + '"><strong>' + esc(l.name) +
-          "</strong> × " + l.quantity + '</td><td align="right" style="padding:10px 0;border-top:1px solid ' + c.line +
-          ";font:14px " + mono + '">' + money(l.totalCents) + "</td></tr>";
+          "</strong>&nbsp;×&nbsp;" + l.quantity + '</td><td align="right" style="padding:10px 0 10px 16px;border-top:1px solid ' + c.line +
+          ";font:14px " + mono + ';white-space:nowrap;width:1%">' + money(l.totalCents) + "</td></tr>";
       }).join("") + "</table>" +
       p("Subtotal " + money(record.subtotalCents) + ". Use " + code(RECOVERY_CODE) + " for 15% off.") +
       '<div style="margin:20px 0">' + button(back, "Return to your cart") + "</div>" +

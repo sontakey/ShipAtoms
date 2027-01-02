@@ -422,7 +422,7 @@ test("emails carry editions, gift notes, Gerbers and unsubscribe links without e
   assert.match(confirmation.html, /certificate <span style="white-space:nowrap">#001 \/ 250<\/span>/);
   assert.match(confirmation.text, /certificate #001 \/ 250/);
   assert.match(confirmation.html, /<img src="https:\/\/shipatoms\.com\/pcb-art\/checkout\/[a-z0-9-]+\.jpg"/);
-  assert.match(confirmation.html, /email-order-banner-v1\.jpg" width="528" height="176"/);
+  assert.match(confirmation.html, /email-order-banner-v2\.jpg" width="528" height="176"/);
   assert.doesNotMatch(confirmation.html + confirmation.text, /ENIG|FR-4|from the fab today/);
   assert.match(confirmation.text, /made to order/);
   assert.match(confirmation.html, /LAUNCH15/);
@@ -452,7 +452,7 @@ test("emails carry editions, gift notes, Gerbers and unsubscribe links without e
     assert.match(e.html, /Switzer,Arial,Helvetica,sans-serif/);
     assert.match(e.html, /Menlo,Consolas,monospace/);
     assert.doesNotMatch(e.html, /<svg/);
-    assert.match(e.html, /email-order-banner-v1\.jpg/);
+    assert.match(e.html, /email-order-banner-v2\.jpg/);
   }
 });
 

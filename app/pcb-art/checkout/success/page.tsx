@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Breadcrumb, DetailIntro } from "@/components/PageKit";
-import { Specs } from "@/components/LibraryKit";
 import {
   RECOVERY_CODE,
   companions,
@@ -107,16 +106,23 @@ export default async function Success({ searchParams }: Props) {
                   </li>
                 ))}
               </ul>
-              <Specs
-                rows={[
-                  ["Subtotal", money(order.amountSubtotal)],
-                  ...(order.amountDiscount
-                    ? [["Discount" + (order.coupon ? " · " + order.coupon : ""), "-" + money(order.amountDiscount)] as [string, string]]
-                    : []),
-                  ["Shipping · " + order.shippingChoice, money(order.amountShipping)],
-                  ["Total", money(order.amountTotal)],
-                ]}
-              />
+              <dl className="orderTotals">
+                {(
+                  [
+                    ["Subtotal", money(order.amountSubtotal)],
+                    ...(order.amountDiscount
+                      ? [["Discount" + (order.coupon ? " · " + order.coupon : ""), "-" + money(order.amountDiscount)]]
+                      : []),
+                    ["Shipping · " + order.shippingChoice, money(order.amountShipping)],
+                    ["Total", money(order.amountTotal)],
+                  ] as [string, string][]
+                ).map(([label, value]) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
             </section>
             <section aria-labelledby="order-ship">
               <h2 id="order-ship">Shipping</h2>
