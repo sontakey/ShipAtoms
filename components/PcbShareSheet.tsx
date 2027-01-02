@@ -147,7 +147,7 @@ export default function PcbShareSheet({
       downloadFile(
         blob,
         "shipatoms-" +
-          slugs[d.template] +
+          (d.templateId || slugs[d.template]) +
           (hasWebGL ? "-3d" : "-layers") +
           ".png",
       );
@@ -185,7 +185,9 @@ export default function PcbShareSheet({
           {preview && <img src={preview} alt={template + " preview"} />}
           <div>
             <strong>
-              {d.title || (draft.art ? template : samples[d.sample])}
+              {d.templateId
+                ? label
+                : d.title || (draft.art ? template : samples[d.sample])}
             </strong>
             <small>
               {d.mask} · {d.finish}

@@ -3,10 +3,11 @@ import {
   etchAllowance,
   processFor,
   rulesVersion,
+  serviceFor,
   type Fab,
   type Batch,
 } from "./fabricators";
-import { slugs, templates } from "./design";
+import { slugs, formatName } from "./design";
 import { settings, type JobBoard } from "./gerber";
 
 export type CheckedZip = { bytes: Uint8Array<ArrayBuffer>; sha256: string };
@@ -30,18 +31,23 @@ export function receiptFor(
   original?: string,
 ) {
   const exportedAt = new Date().toISOString();
-  const { lead: _lead, stock: _stock, ...limits } = processFor(fab, b.d.mask);
+  const {
+    lead: _lead,
+    stock: _stock,
+    ...limits
+  } = processFor(fab, b.d.mask, b.d);
   return {
     id: exportedAt + "-" + crypto.getRandomValues(new Uint32Array(3)).join("-"),
     exportedAt,
     rulesVersion,
     fab,
-    template: templates[b.d.template],
+    service: serviceFor(fab, b.d),
+    template: formatName(b.d),
     source: original ? "KiCad original" : "PCB Art Studio",
     filename: original
       ? original + "-gerbers.zip"
       : "shipatoms-" +
-        slugs[b.d.template] +
+        (b.d.templateId || slugs[b.d.template]) +
         "-" +
         zip.sha256.slice(0, 12) +
         ".zip",

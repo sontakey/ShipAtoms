@@ -15,9 +15,9 @@ import {
 
 const layers = {
   "F_Cu.gtl": [COVERED, METAL],
-  "B_Cu.gbl": [],
+  "B_Cu.gbl": [COVERED, METAL],
   "F_Mask.gts": [METAL, GLASS],
-  "B_Mask.gbs": [GLASS],
+  "B_Mask.gbs": [METAL, GLASS],
   "F_Silkscreen.gto": [INK],
   "B_Silkscreen.gbo": [1],
 } satisfies Record<string, number[]>;
@@ -266,7 +266,7 @@ function readFilm(
   const bitmap = new Uint8Array(W * H);
   const pads = b.holes.filter((p) => p.pad && !name.includes("Silkscreen"));
   const radius = name.includes("Mask") ? 1 : 0.9;
-  const rule = processFor(fab, b.d.mask);
+  const rule = processFor(fab, b.d.mask, b.d);
   let flashes = 0;
   for (const mark of flashMarks(file)) {
     if (mark.type !== "imageShape") fail("Unexpected stroke or region.");
@@ -322,7 +322,12 @@ function readFilm(
     } else fail("Unknown aperture shape.");
   }
   if (pads.length) fail("A plated pad is missing.");
-  const source = name === "B_Silkscreen.gbo" ? b.backInk : b.cells;
+  const source =
+    name === "B_Silkscreen.gbo"
+      ? b.backInk
+      : name.startsWith("B_")
+        ? b.backCells
+        : b.cells;
   const accept: number[] = layers[name];
   const same = bitmap.every(
     (bit, i) => !!bit === accept.includes(source?.[i] ?? 0),
@@ -352,7 +357,7 @@ export function inspectArchive(
 ) {
   const checks = new Checks();
   checkProcess(checks, b, fab);
-  const routed = processFor(fab, b.d.mask).slotFile === "outline";
+  const routed = processFor(fab, b.d.mask, b.d).slotFile === "outline";
   let files: Record<string, Uint8Array>;
   try {
     const names = new Set<string>();

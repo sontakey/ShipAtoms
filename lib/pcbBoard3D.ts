@@ -714,9 +714,11 @@ export async function createPcbViewer(
   function pose(view: "studio" | "front" | "back" = "studio") {
     const dim = Math.max(spec.w, spec.h);
     const studio = view === "studio";
-    scene.environmentRotation.set(0, 0, 0);
+    // Bring the rear softbox into the foil's reflection. Cut the mask
+    // glare on straight-on views so fine lettering stays legible.
+    scene.environmentRotation.set(0, view === "back" ? -0.52 : 0, 0);
     scene.environmentIntensity = 0.92;
-    polarize(0);
+    polarize(studio ? 0 : 0.9);
     mount.rotation.set(0, 0, studio ? studioPose.roll : 0);
     // Discharge both pan and angular damping before resetting the target.
     controls.enableDamping = false;
@@ -1047,6 +1049,7 @@ export async function createPcbViewer(
         (spec.mask !== next.mask || spec.finish !== next.finish);
       const old = model;
       model = boardModel(next, card, morph ? old.faces : undefined);
+      polarize(old.faces[0].polarizer.value);
       mount.remove(old.group);
       mount.add(model.group);
       if (morph) {

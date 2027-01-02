@@ -17,7 +17,7 @@ if (!root)
   throw Error("Pass the source folder with one subfolder per landmark.");
 await mkdir("public" + marketPath + "/gerbers", { recursive: true });
 for (const item of originals) {
-  if (!item.archive) continue;
+  if (!item.sweep) continue;
   const source = join(root, item.slug, item.slug + "-");
   const bytes = await readFile(source + "gerbers.zip");
   if (createHash("sha256").update(bytes).digest("hex") !== item.archive.sha256)

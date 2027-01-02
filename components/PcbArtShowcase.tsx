@@ -1,7 +1,9 @@
+import { PcbDropCountdown } from "./PcbDropCountdown";
 import { ActionLink } from "@/components/ShellKit";
 import { PcbIcon } from "@/components/PcbIcon";
 import {
   marketPath,
+  features,
   originals,
   originalPath,
   originalTitle,
@@ -12,8 +14,9 @@ import { studioPath } from "@/lib/pcb-art-studio/share";
 import styles from "./PcbArtShowcase.module.css";
 
 export function PcbArtShowcase() {
-  const [texas, fuji, lake, , luna, helios] = originals;
-  const hero = printFor(fuji);
+  const [, fuji, , , luna] = originals;
+  const [lead, ...cards] = features;
+  const hero = printFor(lead);
   return (
     <section className={"shelf " + styles.showcase} aria-labelledby="pcb-art">
       <div className={styles.lead}>
@@ -23,10 +26,10 @@ export function PcbArtShowcase() {
             PCB Art Studio <br />
             &amp; Marketplace
           </h2>
-          <p>
-            Make a print in copper, ink and gold. Start with your own image or
-            remix a board.
-          </p>
+          <p>Put your name on a zodiac card in gold or white ink.</p>
+          <div className={styles.countdown}>
+            <PcbDropCountdown />
+          </div>
           <div className={styles.actions}>
             <ActionLink href={studioPath} primary>
               Design your own <PcbIcon name="arrow" size={16} />
@@ -34,25 +37,25 @@ export function PcbArtShowcase() {
             <ActionLink href={marketPath}>Shop the marketplace</ActionLink>
           </div>
         </div>
-        <a href={originalPath(fuji)} className={styles.hero}>
+        <a href={originalPath(lead)} className={styles.hero}>
           <img
             alt={hero.alt}
             width={720}
-            height={720}
+            height={1006}
             src={hero.small}
-            srcSet={hero.small + " 720w, " + hero.front + " 1226w"}
+            srcSet={hero.srcSet}
             sizes="(max-width: 700px) 64vw, 32vw"
             loading="lazy"
             decoding="async"
             fetchPriority="low"
           />
           <span>
-            {originalTitle(fuji)} <PcbIcon name="external" size={16} />
+            {originalTitle(lead)} <PcbIcon name="external" size={16} />
           </span>
         </a>
       </div>
       <div className={styles.rail}>
-        {[texas, helios, lake, luna].map((item) => {
+        {[...cards.slice(0, 2), fuji, luna].map((item) => {
           const work = printFor(item);
           return (
             <a href={originalPath(item)} key={item.slug}>

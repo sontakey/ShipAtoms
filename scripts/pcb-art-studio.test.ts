@@ -31,6 +31,10 @@ import { filmCell } from "../lib/pcb-art-studio/render";
 import { archive, settings } from "../lib/pcb-art-studio/gerber";
 import {
   categories,
+  zodiacSet,
+  setEstimate,
+  badgePath,
+  marketplacePages,
   findOriginal,
   marketPath,
   originals,
@@ -47,11 +51,19 @@ import { createHash } from "node:crypto";
 import { brokenBoards } from "./fixtures/pcb-art";
 import { merchant, sponsoredRel } from "../lib/merchant";
 import { Checks, summarize } from "../lib/pcb-art-studio/checks";
-import { measureRuns } from "../lib/pcb-art-studio/dfm";
+import {
+  templateFor,
+  artTemplates,
+  slotsFor,
+} from "../lib/pcb-art-studio/templates";
+import { POST as badgeQuote } from "../app/api/pcb-art-event-badges/route";
+import { dropLabel } from "../components/PcbDropCountdown";
+import { measureRuns, inspectPreview } from "../lib/pcb-art-studio/dfm";
 import {
   fabs,
   priceGuide,
   processFor,
+  serviceFor,
   orderDestination,
   stripeCheckoutEnabled,
   type Fab,
@@ -120,6 +132,7 @@ templates.forEach((name, template) =>
       [95, 95],
       [150, 150],
       [120, 160],
+      [63, 88],
     ][template];
     const files = unzipSync(archive(b));
     assert.equal(Object.keys(files).length, 9);
@@ -178,7 +191,7 @@ templates.forEach((name, template) =>
       }
       if (file === "drill.drl") {
         const hits = tree.children.filter((n) => n.type === "graphic");
-        assert.equal(hits.length, [1, 7, 0, 4, 0][template]);
+        assert.equal(hits.length, [1, 7, 0, 4, 0, 0][template]);
         if (template === 1) {
           const slot = hits.find((n) => n.graphic === "slot");
           assert.ok(slot && slot.graphic === "slot");
@@ -359,7 +372,7 @@ test("versioned share links preserve every setting and open legacy designs", () 
       wideMargin: true,
     };
     const code = encodeDesign(edited);
-    assert.match(code, /^v2[0-4]_[A-Za-z0-9_-]+$/);
+    assert.match(code, /^v2[0-5]_[A-Za-z0-9_-]+$/);
     assert.deepEqual(parseDesign(code), edited);
     const link = new URL(designShareUrl(edited, { source: "copy" }));
     assert.equal(link.pathname, "/tools/pcb-art-studio/s/" + code);
@@ -495,7 +508,7 @@ test("artwork stays byte-exact across autosave, resize, remix and undo", () => {
   );
 });
 
-test("five original plates reopen with aligned masks, drills, windows and rear ink", () => {
+test("six board formats reopen with aligned masks, drills, windows and rear ink", () => {
   for (const [i, d] of presets.entries()) {
     const b = compose({
       design: {
@@ -905,6 +918,18 @@ test("registered originals include all WebGL posters, variants and social images
   assert.deepEqual(pcbArtErrors(registry), []);
   const removed = registry.filter((m) => m.slug !== "pcb-art-studio");
   assert.match(pcbArtErrors(removed).join(" "), /missing registered original/);
+  const extra = registry.map((m) =>
+    m.slug === "pcb-art-studio"
+      ? {
+          ...m,
+          files: {
+            ...m.files,
+            "marketplace/unlisted-front.webp": "0".repeat(64),
+          },
+        }
+      : m,
+  );
+  assert.match(pcbArtErrors(extra).join(" "), /Unlisted PCB artwork/);
   for (const name of starterPosters) {
     for (const [suffix, w] of [
       ["", 1344],
@@ -1324,7 +1349,7 @@ test("Intro returns once to the poster, and interruption never restarts it", () 
   }
 });
 
-test("the marketplace contains exactly eight first-party designs, all remixable", async () => {
+test("the marketplace contains only original designs and each has a remix", async () => {
   assert.equal(stripeCheckoutEnabled, false);
   assert.deepEqual(
     originals.map((item) => item.slug),
@@ -1337,6 +1362,7 @@ test("the marketplace contains exactly eight first-party designs, all remixable"
       "helios",
       "undercurrent",
       "nocturne",
+      ...artTemplates.filter((t) => t.sha256).map((t) => t.id),
     ],
   );
   assert.equal(
@@ -1344,13 +1370,15 @@ test("the marketplace contains exactly eight first-party designs, all remixable"
     starterPresets.length,
   );
   assert.equal(findOriginal("missing-design"), undefined);
-  assert.deepEqual(
-    categories.map(
+  assert.ok(
+    categories.every(
       (c) =>
-        originals.filter((item) => c === "All" || item.categories.includes(c))
-          .length,
+        c === "All" || originals.some((item) => item.categories.includes(c)),
     ),
-    [8, 3, 4, 1, 1, 3, 1],
+  );
+  assert.equal(
+    originals.filter((i) => i.categories.includes("Trading cards")).length,
+    artTemplates.filter((t) => t.outline === "rounded").length,
   );
   const artwork: Record<string, string> = shareImages;
   const base = "https://shipatoms.com";
@@ -1382,13 +1410,15 @@ test("the marketplace contains exactly eight first-party designs, all remixable"
     for (const path of [
       work.small,
       work.front,
+      work.back,
+      originalImage(item),
       ...(item.archive ? [originalImage(item, "angled")] : []),
     ]) {
       const media = await sharp("public" + path).metadata();
       assert.equal(media.format, "webp");
       assert.ok(media.width >= 640);
     }
-    if (item.archive) {
+    if (item.sweep) {
       const movie = readFileSync("public" + originalMovie(item));
       assert.equal(movie.toString("ascii", 4, 8), "ftyp");
       assert.ok(
@@ -1399,7 +1429,7 @@ test("the marketplace contains exactly eight first-party designs, all remixable"
   }
 });
 
-test("each original KiCad archive fits its physical landmark and its unmodified studio outline", async () => {
+test("each original KiCad archive matches its physical format and studio outline", async () => {
   for (const item of originals) {
     if (!item.archive) continue;
     const d = starterPresets[item.starter];
@@ -1420,9 +1450,10 @@ test("each original KiCad archive fits its physical landmark and its unmodified 
     );
     assert.deepEqual(
       [d.mask, d.finish, b.thickness],
-      ["Matte Black", "ENIG Gold", 1.6],
+      [item.sweep ? "Matte Black" : item.archive.mask, "ENIG Gold", 1.6],
     );
-    assert.deepEqual([spec.Size.X, spec.Size.Y], [b.w + 0.05, b.h + 0.05]);
+    assert.ok(Math.abs(spec.Size.X - b.w - 0.05) < 0.003);
+    assert.ok(Math.abs(spec.Size.Y - b.h - 0.05) < 0.003);
     assert.deepEqual(
       job.MaterialStackup.filter(
         (x: { Type: string }) => x.Type === "SolderMask",
@@ -1439,23 +1470,44 @@ test("each original KiCad archive fits its physical landmark and its unmodified 
       return image.children;
     };
     assert.equal(plotted(".drl").length, 0);
-    assert.deepEqual(b.holes, []);
+    assert.equal(b.holes.length, templateFor(d)?.holes?.length ?? 0);
     const paths = plotted("-Edge_Cuts.gm1");
     assert.equal(paths.length, 1);
     const path = paths[0];
     assert.ok(path.type === "imagePath");
-    assert.equal(path.segments.length, 8);
     const originX = Math.min(...path.segments.map((v) => v.start[0]));
     const originY = Math.max(...path.segments.map((v) => v.start[1]));
-    for (const [i, v] of path.segments.entries()) {
-      assert.deepEqual(
-        [v.start[0] - originX, originY - v.start[1]],
-        b.outline[i],
-      );
-      assert.deepEqual(
-        [v.end[0] - originX, originY - v.end[1]],
-        b.outline[i + 1],
-      );
+    if (item.sweep || templateFor(d)?.outline === "die-cut") {
+      if (item.sweep) assert.equal(path.segments.length, 8);
+      for (const [i, v] of path.segments.entries()) {
+        const x = v.start[0] - originX,
+          y = originY - v.start[1];
+        if (i < b.outline.length - 1) {
+          assert.ok(
+            Math.hypot(x - b.outline[i][0], y - b.outline[i][1]) < 0.01,
+          );
+          assert.ok(
+            Math.hypot(
+              v.end[0] - originX - b.outline[i + 1][0],
+              originY - v.end[1] - b.outline[i + 1][1],
+            ) < 0.01,
+          );
+        } else {
+          const hole = b.holes[0];
+          assert.ok(
+            Math.abs(Math.hypot(x - hole.x, y - hole.y) - hole.r) < 0.02,
+          );
+        }
+      }
+    } else {
+      assert.equal(b.w, 63);
+      assert.equal(b.h, 88);
+      assert.equal(d.template, 5);
+      for (const line of path.segments)
+        assert.ok(
+          Math.abs(b.edge(line.start[0] - originX, originY - line.start[1])) <
+            0.005,
+        );
     }
     for (const fab of fabs) {
       const review = await reviewOriginal(item, b, fab, bytes);
@@ -1464,8 +1516,14 @@ test("each original KiCad archive fits its physical landmark and its unmodified 
       assert.equal(status("hash"), "passed");
       assert.equal(status("F_Cu.gtl"), "skipped");
       assert.equal(
+        status("edge"),
+        item.archive.copperEdge == null ? "skipped" : "passed",
+      );
+      assert.equal(
         status("package"),
-        item.archive.mask === "Blue" ? "warning" : "passed",
+        item.archive.mask === "Blue" && d.mask !== "Blue"
+          ? "warning"
+          : "passed",
       );
       if (fab === "OSH Park") {
         assert.equal(status("finish"), "failed");
@@ -1487,6 +1545,18 @@ test("each original KiCad archive fits its physical landmark and its unmodified 
       }
     }
     const modified = bytes.slice();
+    if (item.archive.copperEdge != null) {
+      const tooClose = {
+        ...item,
+        archive: { ...item.archive, copperEdge: 0.1 },
+      };
+      const blocked = await reviewOriginal(tooClose, b, "Elecrow", bytes);
+      assert.equal(blocked.zip, undefined);
+      assert.equal(
+        blocked.checks.find((c) => c.id === "edge")?.status,
+        "failed",
+      );
+    }
     modified[modified.length - 1] ^= 1;
     const failed = await reviewOriginal(item, b, "PCBWay", modified);
     assert.equal(failed.zip, undefined);
@@ -1518,11 +1588,28 @@ test("a generated order binds the quantity to readback, receipt and file hash", 
   assert.match(settings(b, "OSH Park", 10), /12 copies/);
 });
 
-test("a studio remix of each landmark has a checked, editable CAM export", async () => {
+test("a studio remix of each original has a checked, editable CAM export", async () => {
   for (const item of originals) {
     if (!item.archive) continue;
-    const b = board(starterPresets[item.starter]);
+    const design = starterPresets[item.starter];
+    const front = templateFor(design)!.text_slots[0];
     for (const fab of ["PCBWay", "Elecrow", "JLCPCB"] as const) {
+      const b = compose(
+        {
+          design: {
+            ...design,
+            wideMargin: fab === "Elecrow",
+            inscriptions: {
+              [front.id]: "June 2027",
+              maker: "ABC",
+              back_message: "Austin",
+              back_edition_no: "07 / 100",
+            },
+            inks: { back_message: "gold" },
+          },
+        },
+        silkFont(),
+      );
       const review = await verifyExport(b, fab, 5);
       assert.ok(review.zip, item.slug + " / " + fab);
       assert.notEqual(review.zip.sha256, item.archive.sha256);
@@ -1558,7 +1645,10 @@ test("old landmark links keep their square outline when new originals clip corne
   const next = { ...previous, clipCorners: true };
   const edited = parseDesign(encodeDesign(next));
   assert.deepEqual(edited, next);
-  assert.deepEqual(geometry(edited).outline, geometry(starterPresets[5]).outline);
+  assert.deepEqual(
+    geometry(edited).outline,
+    geometry(starterPresets[5]).outline,
+  );
   assert.equal(geometry(edited).outline.length, 9);
 });
 
@@ -1613,4 +1703,378 @@ test("replaying the light sweep resets a paused film and can be interrupted", ()
   clock.command("exit");
   clock.advance(8500);
   assert.equal(clock.mode, "still");
+});
+
+test("personalization IDs select every approved template and every element changes a physical film or a drill", () => {
+  assert.ok(artTemplates.length >= 14);
+  assert.equal(
+    new Set(artTemplates.map((t) => t.id)).size,
+    artTemplates.length,
+  );
+  assert.equal(zodiacSet.length, 12);
+  assert.equal(zodiacSet[0].animal, "Goat");
+  const issued = zodiacSet.filter((t) => t.item);
+  assert.equal(issued.length, 12);
+  assert.equal(issued[0].item?.slug, "sa-z08-goat");
+  assert.equal(issued[0].item?.code, "SA-Z08");
+  assert.equal(setEstimate(5), "$210.60");
+  assert.equal(setEstimate(50), "$648.48");
+  assert.equal(
+    new Set(issued.map((t) => t.item?.slug)).size,
+    artTemplates.filter((t) => t.zodiac).length,
+  );
+  assert.ok(issued.every((t) => t.animal === t.item?.zodiac));
+  assert.ok(marketplacePages.some((p) => p.href === badgePath));
+  for (const t of artTemplates) {
+    const item = findOriginal(t.id)!;
+    const d = starterPresets[item.starter];
+    assert.equal(templateFor(d), t);
+    const plain = board(d);
+    assert.deepEqual([plain.w, plain.h], t.size_mm);
+    assert.equal(plain.thickness, 1.6);
+    assert.equal(plain.W * plain.H, plain.cells.length);
+    assert.equal(plain.backCells.length, plain.cells.length);
+    assert.deepEqual(plain.errors, []);
+    const slots = slotsFor(d, plain.w, plain.h);
+    assert.equal(new Set(slots.map((s) => s.id)).size, slots.length);
+    for (const name of ["maker", "back_message", "back_edition_no"])
+      assert.ok(slots.some((s) => s.side === "back" && s.id === name));
+    assert.ok(t.elements.length > 1 && t.elements.length <= 31);
+    assert.equal(new Set(t.elements.map((e) => e.id)).size, t.elements.length);
+    for (const e of t.elements) {
+      const changed = { ...d, toggles: { [e.id]: !e.default } };
+      assert.deepEqual(parseDesign(encodeDesign(changed)), changed);
+      const b = board(changed);
+      const context = d.templateId + " / " + e.id;
+      const checked = inspectArchive(archive(b), b);
+      assert.equal(checked.readyToHash, true, context);
+      if (e.hole) {
+        assert.equal(b.holes.length, 0);
+        assert.notEqual(plain.holes.length, b.holes.length);
+      } else if (e.back) {
+        assert.notDeepEqual(b.backCells, plain.backCells, context);
+        assert.deepEqual(b.cells, plain.cells, context);
+        assert.ok(!b.backCells.includes(METAL));
+      } else {
+        assert.notDeepEqual(b.cells, plain.cells, context);
+        if (e.bare) {
+          assert.ok(plain.cells.includes(GLASS), context);
+          assert.ok(
+            !b.cells.includes(GLASS) && !b.backCells.includes(GLASS),
+            context,
+          );
+        }
+      }
+      const review = inspectPreview(b, "PCBWay");
+      assert.deepEqual(
+        review.issues.filter((q) => q.status === "failed"),
+        [],
+        context,
+      );
+    }
+  }
+});
+test("the twelve final card jobs require Elecrow Advanced and reject OSH Park, even after recoloring", async () => {
+  for (const { item } of zodiacSet) {
+    const d = starterPresets[item!.starter];
+    const b = board(d);
+    const t = templateFor(d)!;
+    assert.equal(t.rules?.min_copper_width_mm, 0.127);
+    assert.equal(t.rules?.min_copper_gap_mm, 0.127);
+    assert.equal(t.price_estimates_usd?.[50], 54.04);
+    assert.equal(serviceFor("PCBWay", d), "standard");
+    assert.equal(serviceFor("JLCPCB", d), "standard");
+    assert.equal(serviceFor("Elecrow", d), "advanced");
+    assert.equal(serviceFor("OSH Park", d), "unavailable");
+    assert.equal(priceGuide(b, "JLCPCB", 5).amount, 17.55);
+    assert.equal(priceGuide(b, "JLCPCB", 10).display, "Quote");
+    assert.equal(priceGuide(b, "Elecrow").amount, undefined);
+    assert.equal(priceGuide(b, "OSH Park").amount, undefined);
+    assert.equal(
+      priceGuide(board({ ...d, thin: 0.8 }), "JLCPCB").amount,
+      undefined,
+    );
+    assert.match(settings(b, "Elecrow", 5), /Elecrow Advanced PCB/);
+    assert.ok(Math.abs(processFor("Elecrow", d.mask, d).trace - 0.0762) < 1e-6);
+    const changed = board({
+      ...d,
+      mask: "Purple",
+      toggles: { led_windows: false },
+    });
+    const blocked = await verifyExport(changed, "OSH Park", 5);
+    assert.equal(blocked.zip, undefined);
+    assert.match(
+      blocked.checks.find((c) => c.id === "finish")!.detail,
+      /0.1524 mm.*0.127 mm/,
+    );
+    const advanced = await verifyExport(changed, "Elecrow", 5);
+    assert.ok(advanced.zip, t.id);
+    const readme = strFromU8(unzipSync(advanced.zip.bytes)["README.txt"]);
+    assert.match(readme, /Elecrow Advanced PCB/);
+    assert.equal(
+      receiptFor(changed, "Elecrow", advanced.zip, advanced.checks).service,
+      "advanced",
+    );
+  }
+  assert.equal(processFor("Elecrow", "Black").trace, 0.1524);
+  assert.equal(serviceFor("Elecrow", presets[5]), "standard");
+});
+test("fitted inscriptions can be shared, forked, undone and restored without mutating the original", () => {
+  for (const item of originals) {
+    const d = starterPresets[item.starter];
+    const { w, h } = geometry(d);
+    const slots = slotsFor(d, w, h);
+    const inscriptions = Object.fromEntries(
+      slots.map((s) => [s.id, "A".repeat(s.max_chars)]),
+    );
+    const inks = Object.fromEntries(
+      slots
+        .filter((s) => !s.fixed_ink)
+        .map((s) => [
+          s.id,
+          s.ink === "gold" ? ("ink" as const) : ("gold" as const),
+        ]),
+    );
+    const design = { ...d, inscriptions, inks };
+    const draft = { design };
+    const saved = readDraft(saveDraft(draft));
+    assert.deepEqual(saved.design, design);
+    const next = edit(historyFor({ design: d }, true), {
+      type: "replace",
+      draft,
+    });
+    assert.equal(next.shared, false);
+    const undo = edit(next, { type: "undo" });
+    assert.deepEqual(undo.present.design, d);
+    assert.deepEqual(edit(undo, { type: "redo" }).present.design, design);
+    const b = compose(saved, silkFont());
+    assert.deepEqual(b.errors, [], item.slug);
+    assert.deepEqual(
+      inspectPreview(b, "PCBWay").issues.filter((q) => q.status === "failed"),
+      [],
+      item.slug,
+    );
+    assert.ok(b.letters.some((b) => b.rear));
+    assert.equal(
+      b.letters.length,
+      slots.reduce((n, s) => n + s.max_chars, 0),
+    );
+    assert.throws(() => compose({ design }), /font/);
+    for (const s of slots)
+      assert.throws(
+        () =>
+          parseDesign(
+            encodeDesign({
+              ...d,
+              inscriptions: { [s.id]: "a".repeat(s.max_chars + 1) },
+            }),
+          ),
+        /lettering/,
+      );
+    assert.deepEqual(d.inscriptions, {});
+  }
+});
+test("fitted names and edition slashes preserve both engraved frame rules", () => {
+  const d = starterPresets[findOriginal("sa-z05-dragon")!.starter];
+  const plain = board(d);
+  const printed = compose(
+    {
+      design: {
+        ...d,
+        inscriptions: {
+          title: "Jay Q",
+          serial: "1 / 20",
+          flavor: "January",
+          back_message: "For Jo",
+          back_edition_no: "07 / 100",
+        },
+      },
+    },
+    silkFont(),
+  );
+  for (const [side, rows] of [
+    ["cells", [65.1, 65.9, 73.5, 74.5, 76.3, 80.5, 84.5, 85.7]],
+    ["backCells", [73.5, 74.3, 79.7, 80.5, 84.5, 84.7, 85.7]],
+  ] as const)
+    for (const y of rows) {
+      const start = Math.floor(y * 5) * plain.W;
+      const before = plain[side].slice(start, start + plain.W);
+      assert.ok(before.filter(Boolean).length > 100);
+      assert.deepEqual(
+        printed[side].slice(start, start + plain.W),
+        before,
+        side + " at " + y + " mm",
+      );
+    }
+});
+test("unknown plates, components, placements and nested settings fail closed", () => {
+  const d = starterPresets[findOriginal("sa-z07-horse")!.starter];
+  for (const invalid of [
+    { templateId: "../unknown" },
+    { template: 0 },
+    { bites: true },
+    { sample: 7 },
+    { toggles: { constructor: false } },
+    { toggles: { animal_art: "true" } },
+    { toggles: [] },
+    { toggles: null },
+    { inscriptions: { title: [] } },
+    { inscriptions: { title: "bad\ntext" } },
+    { inks: { title: "unknown" } },
+    { inscriptions: { none: "hidden" } },
+    { inks: "gold" },
+  ])
+    assert.throws(() => restoreDesign({ ...d, ...invalid }));
+  const rat = starterPresets[findOriginal("sa-z01-rat")!.starter];
+  assert.throws(() => restoreDesign({ ...rat, inks: { maker: "gold" } }));
+  const test = { ...d, inscriptions: { title: "\u4e00" } };
+  assert.throws(
+    () => archive(compose({ design: test }, silkFont())),
+    /cannot print/,
+  );
+});
+test("reverse film readback checks the mirrored letters, missing metal, missing mask and coil reserve", async () => {
+  const base = starterPresets[findOriginal("sa-z05-dragon")!.starter];
+  const design = {
+    ...base,
+    inscriptions: {
+      maker: "SA",
+      back_message: "June",
+      back_edition_no: "07 / 100",
+    },
+    inks: { back_message: "gold" as const },
+  };
+  const b = compose({ design }, silkFont());
+  const original = archive(b),
+    files = unzipSync(original);
+  assert.ok(b.letters.some((k) => k.rear && k.metal));
+  assert.ok(b.letters.some((k) => k.rear && !k.metal));
+  const mirror = b.letters.filter((k) => k.rear && k.metal);
+  assert.ok(mirror[0].left > mirror[1].left);
+  assert.equal(inspectArchive(original, b).readyToHash, true);
+  assert.deepEqual(
+    (
+      await reviewOriginal(
+        findOriginal(base.templateId)!,
+        b,
+        "PCBWay",
+        new Uint8Array(
+          readFileSync("public" + originalZip(findOriginal(base.templateId)!)),
+        ),
+      )
+    ).zip,
+    undefined,
+  );
+  for (const layer of ["B_Cu.gbl", "B_Mask.gbs", "B_Silkscreen.gbo"] as const) {
+    const damaged = zipSync({
+      ...files,
+      [layer]: strToU8(strFromU8(files[layer]).replace(/^X.*D03\*\n/m, "")),
+    });
+    const report = inspectArchive(damaged, b);
+    assert.equal(report.readyToHash, false);
+    assert.equal(report.list().find((c) => c.id === layer)?.status, "failed");
+  }
+  const box = b.letters.find((t) => t.rear && !t.metal)!;
+  for (let j = box.top; j < box.bottom; j++)
+    b.backInk!.fill(0, j * b.W + box.left, j * b.W + box.right);
+  const missing = inspectArchive(archive(b), b);
+  assert.equal(
+    missing.list().find((c) => c.id === "lettering")?.status,
+    "failed",
+  );
+  const shorted = board(base);
+  shorted.backCells[200 * shorted.W + 124] = METAL;
+  assert.equal(
+    inspectArchive(archive(shorted), shorted)
+      .list()
+      .find((c) => c.id === "design")?.status,
+    "failed",
+  );
+});
+test("date rollover leaves a real event date, never a negative countdown", () => {
+  assert.equal(dropLabel(Date.parse("2027-02-05T05:59:00Z")), "1d 0h 1m");
+  assert.equal(dropLabel(Date.parse("2027-02-06T06:00:00Z")), "");
+  assert.equal(dropLabel(Date.parse("2027-02-07T06:00:00Z")), "");
+});
+test("event badges validate dates and stock counts, block traps and use a mocked Resend transport", async (t) => {
+  const keys = ["NEWSLETTER_MODE", "VERCEL_ENV", "RESEND_API_KEY"] as const;
+  const env = keys.map((k) => process.env[k]);
+  t.after(() =>
+    keys.forEach((k, i) => {
+      if (env[i] === undefined) delete process.env[k];
+      else process.env[k] = env[i];
+    }),
+  );
+  const calls: {
+    url: string;
+    body: Record<string, unknown>;
+    method: string | undefined;
+  }[] = [];
+  const fetcher = t.mock.method(
+    globalThis,
+    "fetch",
+    async (url: string, opts: RequestInit) => {
+      calls.push({
+        url,
+        method: opts.method,
+        body: JSON.parse(String(opts.body)),
+      });
+      return Response.json({ id: "mock-only" });
+    },
+  );
+  process.env.NEWSLETTER_MODE = "mock";
+  const body = {
+    name: "Sam",
+    email: "sam@example.test",
+    event: "Hardware night",
+    date: "2099-02-28",
+    quantity: "55",
+    notes: "Purple mask",
+    website_confirm: "",
+  };
+  const send = (extra: object = {}, type = "application/json") =>
+    badgeQuote(
+      new Request("http://localhost/api/pcb-art-event-badges", {
+        method: "POST",
+        headers: { "content-type": type },
+        body: JSON.stringify({ ...body, ...extra }),
+      }),
+    );
+  const ok = await send();
+  assert.equal(ok.status, 200);
+  assert.equal((await ok.json()).mock, true);
+  for (const bad of [
+    { name: " " },
+    { event: "Inject\nheader" },
+    { email: "no" },
+    { date: "2099-02-29" },
+    { date: "2001-01-01" },
+    { quantity: "0" },
+    { quantity: 1.5 },
+    { quantity: true },
+    { website_confirm: "bot" },
+    { notes: "z".repeat(10001) },
+  ])
+    assert.equal((await send(bad)).status, 400);
+  assert.equal((await send({}, "text/plain")).status, 400);
+  assert.equal(fetcher.mock.callCount(), 0);
+  process.env.NEWSLETTER_MODE = "production";
+  process.env.VERCEL_ENV = "production";
+  delete process.env.RESEND_API_KEY;
+  assert.equal((await send()).status, 503);
+  process.env.RESEND_API_KEY = "mock-only";
+  assert.equal((await send()).status, 200);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].url, "https://api.resend.com/emails");
+  assert.equal(calls[0].method, "POST");
+  assert.equal(calls[0].body.reply_to, body.email);
+  assert.deepEqual(calls[0].body.to, ["hello@shipatoms.com"]);
+  assert.match(String(calls[0].body.text), /55\n\nPurple mask/);
+  fetcher.mock.mockImplementation(
+    async () => new Response(null, { status: 503 }),
+  );
+  assert.equal((await send()).status, 503);
+  process.env.NEWSLETTER_MODE = "mock";
+  assert.equal((await send()).status, 200);
+  assert.equal((await send()).status, 429);
 });

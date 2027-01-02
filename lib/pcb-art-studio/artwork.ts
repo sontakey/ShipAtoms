@@ -1,4 +1,12 @@
-import { board, geometry, type Design, type LetterBox } from "./design";
+import { hasText, slotInk, slotsFor } from "./templates";
+import {
+  board,
+  geometry,
+  INK,
+  METAL,
+  type Design,
+  type LetterBox,
+} from "./design";
 
 export type Artwork = { width: number; height: number; pixels: Uint8Array };
 export type Draft = { design: Design; art?: Artwork };
@@ -31,30 +39,82 @@ export type SilkFont = {
 // Scan convert the same bundled mono outlines in both runtimes. No
 // platform text metrics, font substitution or image data in the share URL.
 function typeset(d: Design, W: number, H: number, font: SilkFont) {
-  const bits = new Uint8Array(W * H);
+  let bits: Uint8Array | undefined, back: Uint8Array | undefined;
   const letters: LetterBox[] = [];
   let y = (d.y * H) / 100,
     min = Infinity,
     overflow = false,
     missing = false;
+  type Run = {
+    s: string;
+    em: number;
+    cx: number;
+    baseline: number;
+    rear: boolean;
+    metal: boolean;
+  };
+  const runs: Run[] = [];
   for (const [index, s] of [
     d.title,
     d.subtitle,
     ...d.lines.split("\n"),
   ].entries()) {
     if (!s.trim()) continue;
-    const em = d.size * 5 * (index ? 0.65 : 1),
-      scale = em / font.unitsPerEm;
+    const em = d.size * 5 * (index ? 0.65 : 1);
+    runs.push({
+      s,
+      em,
+      cx: (d.x * W) / 100,
+      baseline: y,
+      rear: false,
+      metal: false,
+    });
+    y += em * 1.25;
+  }
+  for (const slot of slotsFor(d, W / 5, H / 5)) {
+    const s = d.inscriptions[slot.id]?.trim();
+    if (!s) continue;
+    const count = Array.from(s.normalize("NFC")).length;
+    const advance = font.advanceWidth / font.unitsPerEm;
+    const em =
+      Math.min(
+        slot.font_size_mm,
+        (slot.text_area_width_mm - 0.4) / (advance * count),
+      ) * 5;
+    const [cx, cy] = slot.center_mm;
+    // A slash or a descender on a short edition line needs room below the
+    // baseline for the ink clearance and a grid cell of rounding. Keep both
+    // within the plaque so lettering cannot cut through the lower frame.
+    const baseline = Math.min(
+      cy * 5 + em * 0.32,
+      slot.box_mm
+        ? (slot.box_mm.y + slot.box_mm.h) * 5 - em * 0.25 - 4
+        : Infinity,
+    );
+    runs.push({
+      s,
+      em,
+      cx: cx * 5,
+      baseline,
+      rear: slot.side === "back",
+      metal: slotInk(d, slot) === "gold",
+    });
+  }
+  for (const { s, em, cx, baseline, rear, metal } of runs) {
+    const output = rear
+      ? (back ??= new Uint8Array(W * H))
+      : (bits ??= new Uint8Array(W * H));
+    const scale = em / font.unitsPerEm;
     const run = Array.from(s.normalize("NFC"));
     const advance = font.advanceWidth * scale;
-    let x = (d.x * W) / 100 - (run.length * advance) / 2;
+    let x = cx - (run.length * advance) / 2;
     const lines = new Map<number, number[]>();
     const startBox = letters.length;
     const firstX = x;
     for (const char of run) {
       const glyph = font.glyphs[char.codePointAt(0)!];
       const gx = x,
-        gy = y;
+        gy = baseline;
       x += advance;
       if (!glyph) {
         missing = true;
@@ -123,27 +183,39 @@ function typeset(d: Design, W: number, H: number, font: SilkFont) {
         top: Math.min(...lines.keys()),
         bottom: Math.max(...lines.keys()) + 1,
       });
+    for (const box of letters.slice(startBox)) {
+      if (rear) {
+        [box.left, box.right] = [W - box.right, W - box.left];
+        box.rear = true;
+      }
+      if (metal) box.metal = true;
+    }
     min = Math.min(min, lines.size / 5);
     for (const [j, xx] of lines) {
       xx.sort((a, b) => a - b);
       for (let i = 1; i < xx.length; i += 2) {
         const left = Math.max(0, Math.round(xx[i - 1])),
           right = Math.min(W, Math.round(xx[i]));
-        if (right > left) bits.fill(1, j * W + left, j * W + right);
+        if (right > left)
+          output.fill(
+            metal ? METAL : INK,
+            j * W + (rear ? W - right : left),
+            j * W + (rear ? W - left : right),
+          );
       }
     }
-    y += em * 1.25;
   }
-  return { bits, letters, min, overflow, missing };
+  return { bits, back, letters, min, overflow, missing };
 }
 
 export function compose({ design: d, art }: Draft, font?: SilkFont) {
   const { w, h } = geometry(d);
-  const image = art ? fitImage(d, art, w * 5, h * 5) : undefined;
-  const text = font ? typeset(d, w * 5, h * 5, font) : undefined;
-  if (!font && (d.title || d.subtitle || d.lines))
-    throw Error("The lettering font has not loaded.");
-  const result = board(d, image, text?.bits, text?.letters);
+  const W = Math.round(w * 5),
+    H = Math.round(h * 5);
+  const image = art ? fitImage(d, art, W, H) : undefined;
+  const text = font ? typeset(d, W, H, font) : undefined;
+  if (!font && hasText(d)) throw Error("The lettering font has not loaded.");
+  const result = board(d, image, text?.bits, text?.letters, text?.back);
   if (text?.overflow)
     result.errors.push(
       "Text extends beyond the board. Shorten it or move the baseline.",

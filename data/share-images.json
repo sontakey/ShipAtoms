@@ -14,7 +14,7 @@
   "/projects/ruvnet--ruview": "/share/ruvnet--ruview-03f7a26e.jpg",
   "/projects/ahujasid--mcp-for-blender": "/share/ahujasid--mcp-for-blender-81efc4f0.jpg",
   "/tools/pcb-art-studio": "/pcb-art/og/studio.png",
-  "/pcb-art/marketplace": "/pcb-art/marketplace/mount-fuji-torii-reflection-og.jpg",
+  "/pcb-art/marketplace": "/pcb-art/marketplace/sa-z08-goat-og.jpg",
   "/pcb-art/marketplace/texas-capitol-first-frost": "/pcb-art/marketplace/texas-capitol-first-frost-og.jpg",
   "/pcb-art/marketplace/mount-fuji-torii-reflection": "/pcb-art/marketplace/mount-fuji-torii-reflection-og.jpg",
   "/pcb-art/marketplace/lake-travis-night-skyline": "/pcb-art/marketplace/lake-travis-night-skyline-og.jpg",
@@ -22,5 +22,18 @@
   "/pcb-art/marketplace/luna": "/pcb-art/og/conference-badge.png",
   "/pcb-art/marketplace/helios": "/pcb-art/og/coaster.png",
   "/pcb-art/marketplace/undercurrent": "/pcb-art/og/wall-art.png",
-  "/pcb-art/marketplace/nocturne": "/pcb-art/og/backlit-lamp.png"
+  "/pcb-art/marketplace/nocturne": "/pcb-art/og/backlit-lamp.png",
+  "/pcb-art/marketplace/sa-z01-rat": "/pcb-art/marketplace/sa-z01-rat-og.jpg",
+  "/pcb-art/marketplace/sa-z02-ox": "/pcb-art/marketplace/sa-z02-ox-og.jpg",
+  "/pcb-art/marketplace/sa-z03-tiger": "/pcb-art/marketplace/sa-z03-tiger-og.jpg",
+  "/pcb-art/marketplace/sa-z04-rabbit": "/pcb-art/marketplace/sa-z04-rabbit-og.jpg",
+  "/pcb-art/marketplace/sa-z05-dragon": "/pcb-art/marketplace/sa-z05-dragon-og.jpg",
+  "/pcb-art/marketplace/sa-z06-snake": "/pcb-art/marketplace/sa-z06-snake-og.jpg",
+  "/pcb-art/marketplace/sa-z07-horse": "/pcb-art/marketplace/sa-z07-horse-og.jpg",
+  "/pcb-art/marketplace/sa-z09-monkey": "/pcb-art/marketplace/sa-z09-monkey-og.jpg",
+  "/pcb-art/marketplace/sa-z10-rooster": "/pcb-art/marketplace/sa-z10-rooster-og.jpg",
+  "/pcb-art/marketplace/sa-z11-dog": "/pcb-art/marketplace/sa-z11-dog-og.jpg",
+  "/pcb-art/marketplace/sa-z12-pig": "/pcb-art/marketplace/sa-z12-pig-og.jpg",
+  "/pcb-art/event-badges": "/pcb-art/og/conference-badge.png",
+  "/pcb-art/marketplace/sa-z08-goat": "/pcb-art/marketplace/sa-z08-goat-og.jpg"
 }

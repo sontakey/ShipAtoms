@@ -1,0 +1,2424 @@
+[
+  {
+    "id": "texas-capitol-first-frost",
+    "name": "Texas Capitol",
+    "sample": 9,
+    "outline": "chamfer",
+    "size_mm": [
+      99,
+      140
+    ],
+    "mask": "Matte Black",
+    "finish": "ENIG",
+    "text_slots": [
+      {
+        "id": "caption",
+        "label": "Name or message",
+        "side": "front",
+        "center_mm": [
+          49.5,
+          131.5
+        ],
+        "text_area_width_mm": 77,
+        "font_size_mm": 5,
+        "max_chars": 24,
+        "ink": "gold",
+        "example": "",
+        "clear_height_mm": 5.5
+      }
+    ],
+    "elements": [
+      {
+        "id": "border",
+        "label": "Border",
+        "default": true,
+        "region": {
+          "edge": 3,
+          "corner": 5
+        }
+      },
+      {
+        "id": "moon",
+        "label": "Moon",
+        "default": true,
+        "region": {
+          "circle": [
+            30.2,
+            32.9,
+            16.4
+          ],
+          "tone": 178
+        }
+      },
+      {
+        "id": "snow",
+        "label": "Snow",
+        "default": true,
+        "region": {
+          "x": 6,
+          "y": 5,
+          "w": 87,
+          "h": 10
+        }
+      },
+      {
+        "id": "reflection",
+        "label": "Reflection",
+        "default": true,
+        "region": {
+          "x": 3,
+          "y": 94,
+          "w": 93,
+          "h": 29
+        }
+      }
+    ]
+  },
+  {
+    "id": "mount-fuji-torii-reflection",
+    "name": "Mount Fuji",
+    "sample": 10,
+    "outline": "chamfer",
+    "size_mm": [
+      99,
+      99
+    ],
+    "mask": "Matte Black",
+    "finish": "ENIG",
+    "text_slots": [
+      {
+        "id": "caption",
+        "label": "Name or message",
+        "side": "front",
+        "center_mm": [
+          49.5,
+          90.5
+        ],
+        "text_area_width_mm": 77,
+        "font_size_mm": 5,
+        "max_chars": 24,
+        "ink": "gold",
+        "example": "",
+        "clear_height_mm": 5.5
+      }
+    ],
+    "elements": [
+      {
+        "id": "border",
+        "label": "Border",
+        "default": true,
+        "region": {
+          "edge": 3,
+          "corner": 5.6
+        }
+      },
+      {
+        "id": "moon",
+        "label": "Moon",
+        "default": true,
+        "region": {
+          "circle": [
+            73.6,
+            17.6,
+            8.7
+          ]
+        }
+      },
+      {
+        "id": "stars",
+        "label": "Stars",
+        "default": true,
+        "region": {
+          "x": 6,
+          "y": 4,
+          "w": 87,
+          "h": 16
+        }
+      },
+      {
+        "id": "reflection",
+        "label": "Reflection",
+        "default": true,
+        "region": {
+          "x": 4,
+          "y": 69,
+          "w": 91,
+          "h": 15
+        }
+      }
+    ]
+  },
+  {
+    "id": "lake-travis-night-skyline",
+    "name": "Lake Travis",
+    "sample": 11,
+    "outline": "chamfer",
+    "size_mm": [
+      99,
+      99
+    ],
+    "mask": "Matte Black",
+    "finish": "ENIG",
+    "text_slots": [
+      {
+        "id": "caption",
+        "label": "Name or message",
+        "side": "front",
+        "center_mm": [
+          49.5,
+          90.5
+        ],
+        "text_area_width_mm": 77,
+        "font_size_mm": 5,
+        "max_chars": 24,
+        "ink": "gold",
+        "example": "",
+        "clear_height_mm": 5.5
+      }
+    ],
+    "elements": [
+      {
+        "id": "border",
+        "label": "Border",
+        "default": true,
+        "region": {
+          "edge": 3,
+          "corner": 5
+        }
+      },
+      {
+        "id": "moon",
+        "label": "Moon",
+        "default": true,
+        "region": {
+          "circle": [
+            21.8,
+            17.3,
+            11.8
+          ]
+        }
+      },
+      {
+        "id": "stars",
+        "label": "Stars",
+        "default": true,
+        "region": {
+          "x": 6,
+          "y": 4,
+          "w": 87,
+          "h": 18
+        }
+      },
+      {
+        "id": "reflection",
+        "label": "Reflection",
+        "default": true,
+        "region": {
+          "x": 4,
+          "y": 60,
+          "w": 91,
+          "h": 25
+        }
+      }
+    ]
+  },
+  {
+    "id": "sa-z01-rat",
+    "name": "Water Rat",
+    "summary": "A water rat balances on a curling wave. Two tiny windows let light through the gold moon.",
+    "tone": "sky",
+    "zodiac": "Rat",
+    "code": "SA-Z01",
+    "outline": "rounded",
+    "size_mm": [
+      63,
+      88
+    ],
+    "mask": "Blue",
+    "finish": "ENIG",
+    "sha256": "6e1c7df98eaa4cc149f8059c459603b9633688f8dc5863aa69e425eaf0599bbc",
+    "text_slots": [
+      {
+        "id": "title",
+        "label": "Title",
+        "side": "front",
+        "center_mm": [
+          31.5,
+          69.7
+        ],
+        "text_area_width_mm": 48,
+        "font_size_mm": 5,
+        "max_chars": 12,
+        "ink": "gold",
+        "example": "WATER RAT",
+        "box_mm": {
+          "x": 5,
+          "y": 64.45,
+          "w": 53,
+          "h": 10.5
+        }
+      },
+      {
+        "id": "serial",
+        "label": "Serial plaque",
+        "side": "front",
+        "center_mm": [
+          20.5,
+          78.45
+        ],
+        "text_area_width_mm": 28.5,
+        "font_size_mm": 2.3,
+        "max_chars": 16,
+        "ink": "gold",
+        "example": "1ST EDITION SA-Z01",
+        "box_mm": {
+          "x": 5,
+          "y": 76.3,
+          "w": 31,
+          "h": 4.3
+        }
+      },
+      {
+        "id": "flavor",
+        "label": "Caption",
+        "side": "front",
+        "center_mm": [
+          31.5,
+          82.6
+        ],
+        "text_area_width_mm": 50,
+        "font_size_mm": 2.2,
+        "max_chars": 30,
+        "ink": "ink",
+        "example": "YEAR OF THE RAT",
+        "box_mm": {
+          "x": 5.5,
+          "y": 80.85,
+          "w": 52,
+          "h": 3.5
+        }
+      },
+      {
+        "id": "back_message",
+        "label": "Message",
+        "side": "back",
+        "center_mm": [
+          31.5,
+          77
+        ],
+        "text_area_width_mm": 45,
+        "font_size_mm": 2.4,
+        "max_chars": 24,
+        "ink": "gold",
+        "example": "",
+        "box_mm": {
+          "x": 7,
+          "y": 73.6,
+          "w": 49,
+          "h": 6.8
+        }
+      },
+      {
+        "id": "back_edition_no",
+        "label": "Edition",
+        "side": "back",
+        "center_mm": [
+          31.5,
+          83.2
+        ],
+        "text_area_width_mm": 46,
+        "font_size_mm": 2,
+        "max_chars": 24,
+        "ink": "ink",
+        "example": "1ST EDITION   -   No. ____ / 100",
+        "box_mm": {
+          "x": 8.5,
+          "y": 81.7,
+          "w": 46,
+          "h": 3
+        }
+      },
+      {
+        "id": "maker",
+        "label": "Maker mark",
+        "side": "back",
+        "center_mm": [
+          31.5,
+          44
+        ],
+        "text_area_width_mm": 43,
+        "font_size_mm": 3,
+        "max_chars": 18,
+        "ink": "ink",
+        "example": "",
+        "fixed_ink": true
+      }
+    ],
+    "elements": [
+      {
+        "id": "animal_art",
+        "label": "Rat illustration",
+        "default": true,
+        "region": {
+          "x": 4.9,
+          "y": 4.9,
+          "w": 53.2,
+          "h": 59.45
+        }
+      },
+      {
+        "id": "card_frame",
+        "label": "Frame",
+        "default": true
+      },
+      {
+        "id": "led_windows",
+        "label": "Light windows",
+        "default": true,
+        "bare": true
+      },
+      {
+        "id": "back_design",
+        "label": "Back artwork",
+        "default": true,
+        "back": true
+      }
+    ],
+    "nfc_keepout_mm": {
+      "x": 19,
+      "y": 24,
+      "w": 25,
+      "h": 40
+    },
+    "separation": {
+      "remainder": "card_frame"
+    },
+    "copper_edge_mm": 2.025,
+    "rules": {
+      "min_copper_width_mm": 0.127,
+      "min_copper_gap_mm": 0.127,
+      "copper_to_edge_mm": 0.4,
+      "min_silk_width_mm": 0.15
+    },
+    "price_estimates_usd": {
+      "5": 17.55,
+      "50": 54.04
+    }
+  },
+  {
+    "id": "sa-z02-ox",
+    "name": "Earth Ox",
+    "summary": "Plum branches frame an ox in a plowed field. The furrows curve around its hooves.",
+    "tone": "linen",
+    "zodiac": "Ox",
+    "code": "SA-Z02",
+    "outline": "rounded",
+    "size_mm": [
+      63,
+      88
+    ],
+    "mask": "Black",
+    "finish": "ENIG",
+    "sha256": "ff692b7dcb13dc821a958efd7b0b73cc7d8b1cb24652b09d367dcaeaf92dbd6a",
+    "text_slots": [
+      {
+        "id": "title",
+        "label": "Title",
+        "side": "front",
+        "center_mm": [
+          31.5,
+          69.7
+        ],
+        "text_area_width_mm": 48,
+        "font_size_mm": 5,
+        "max_chars": 12,
+        "ink": "gold",
+        "example": "EARTH OX",
+        "box_mm": {
+          "x": 5,
+          "y": 64.45,
+          "w": 53,
+          "h": 10.5
+        }
+      },
+      {
+        "id": "serial",
+        "label": "Serial plaque",
+        "side": "front",
+        "center_mm": [
+          20.5,
+          78.45
+        ],
+        "text_area_width_mm": 28.5,
+        "font_size_mm": 2.3,
+        "max_chars": 16,
+        "ink": "gold",
+        "example": "1ST EDITION SA-Z02",
+        "box_mm": {
+          "x": 5,
+          "y": 76.3,
+          "w": 31,
+          "h": 4.3
+        }
+      },
+      {
+        "id": "flavor",
+        "label": "Caption",
+        "side": "front",
+        "center_mm": [
+          31.5,
+          82.6
+        ],
+        "text_area_width_mm": 50,
+        "font_size_mm": 2.2,
+        "max_chars": 30,
+        "ink": "ink",
+        "example": "YEAR OF THE OX",
+        "box_mm": {
+          "x": 5.5,
+          "y": 80.85,
+          "w": 52,
+          "h": 3.5
+        }
+      },
+      {
+        "id": "back_message",
+        "label": "Message",
+        "side": "back",
+        "center_mm": [
+          31.5,
+          77
+        ],
+        "text_area_width_mm": 45,
+        "font_size_mm": 2.4,
+        "max_chars": 24,
+        "ink": "gold",
+        "example": "",
+        "box_mm": {
+          "x": 7,
+          "y": 73.6,
+          "w": 49,
+          "h": 6.8
+        }
+      },
+      {
+        "id": "back_edition_no",
+        "label": "Edition",
+        "side": "back",
+        "center_mm": [
+          31.5,
+          83.2
+        ],
+        "text_area_width_mm": 46,
+        "font_size_mm": 2,
+        "max_chars": 24,
+        "ink": "ink",
+        "example": "1ST EDITION   -   No. ____ / 100",
+        "box_mm": {
+          "x": 8.5,
+          "y": 81.7,
+          "w": 46,
+          "h": 3
+        }
+      },
+      {
+        "id": "maker",
+        "label": "Maker mark",
+        "side": "back",
+        "center_mm": [
+          31.5,
+          44
+        ],
+        "text_area_width_mm": 43,
+        "font_size_mm": 3,
+        "max_chars": 18,
+        "ink": "ink",
+        "example": "",
+        "fixed_ink": true
+      }
+    ],
+    "elements": [
+      {
+        "id": "animal_art",
+        "label": "Ox illustration",
+        "default": true,
+        "region": {
+          "x": 4.9,
+          "y": 4.9,
+          "w": 53.2,
+          "h": 59.45
+        }
+      },
+      {
+        "id": "card_frame",
+        "label": "Frame",
+        "default": true
+      },
+      {
+        "id": "led_windows",
+        "label": "Light windows",
+        "default": true,
+        "bare": true
+      },
+      {
+        "id": "back_design",
+        "label": "Back artwork",
+        "default": true,
+        "back": true
+      }
+    ],
+    "nfc_keepout_mm": {
+      "x": 19,
+      "y": 24,
+      "w": 25,
+      "h": 40
+    },
+    "separation": {
+      "remainder": "card_frame"
+    },
+    "copper_edge_mm": 2.025,
+    "rules": {
+      "min_copper_width_mm": 0.127,
+      "min_copper_gap_mm": 0.127,
+      "copper_to_edge_mm": 0.4,
+      "min_silk_width_mm": 0.15
+    },
+    "price_estimates_usd": {
+      "5": 17.55,
+      "50": 54.04
+    }
+  },
+  {
+    "id": "sa-z03-tiger",
+    "name": "Wood Tiger",
+    "summary": "A tiger sits among bamboo stems. White ink picks out the muzzle against green.",
+    "tone": "sage",
+    "zodiac": "Tiger",
+    "code": "SA-Z03",
+    "outline": "rounded",
+    "size_mm": [
+      63,
+      88
+    ],
+    "mask": "Green",
+    "finish": "ENIG",
+    "sha256": "af39ec05dfbb017f9a55adc73f099e994a1b137d4850eecc5b57e4bfe03aa0ad",
+    "text_slots": [
+      {
+        "id": "title",
+        "label": "Title",
+        "side": "front",
+        "center_mm": [
+          31.5,
+          69.7
+        ],
+        "text_area_width_mm": 48,
+        "font_size_mm": 5,
+        "max_chars": 12,
+        "ink": "gold",
+        "example": "WOOD TIGER",
+        "box_mm": {
+          "x": 5,
+          "y": 64.45,
+          "w": 53,
+          "h": 10.5
+        }
+      },
+      {
+        "id": "serial",
+        "label": "Serial plaque",
+        "side": "front",
+        "center_mm": [
+          20.5,
+          78.45
+        ],
+        "text_area_width_mm": 28.5,
+        "font_size_mm": 2.3,
+        "max_chars": 16,
+        "ink": "gold",
+        "example": "1ST EDITION SA-Z03",
+        "box_mm": {
+          "x": 5,
+          "y": 76.3,
+          "w": 31,
+          "h": 4.3
+        }
+      },
+      {
+        "id": "flavor",
+        "label": "Caption",
+        "side": "front",
+        "center_mm": [
+          31.5,
+          82.6
+        ],
+        "text_area_width_mm": 50,
+        "font_size_mm": 2.2,
+        "max_chars": 30,
+        "ink": "ink",
+        "example": "YEAR OF THE TIGER",
+        "box_mm": {
+          "x": 5.5,
+          "y": 80.85,
+          "w": 52,
+          "h": 3.5
+        }
+      },
+      {
+        "id": "back_message",
+        "label": "Message",
+        "side": "back",
+        "center_mm": [
+          31.5,
+          77
+        ],
+        "text_area_width_mm": 45,
+        "font_size_mm": 2.4,
+        "max_chars": 24,
+        "ink": "gold",
+        "example": "",
+        "box_mm": {
+          "x": 7,
+          "y": 73.6,
+          "w": 49,
+          "h": 6.8
+        }
+      },
+      {
+        "id": "back_edition_no",
+        "label": "Edition",
+        "side": "back",
+        "center_mm": [
+          31.5,
+          83.2
+        ],
+        "text_area_width_mm": 46,
+        "font_size_mm": 2,
+        "max_chars": 24,
+        "ink": "ink",
+        "example": "1ST EDITION   -   No. ____ / 100",
+        "box_mm": {
+          "x": 8.5,
+          "y": 81.7,
+          "w": 46,
+          "h": 3
+        }
+      },
+      {
+        "id": "maker",
+        "label": "Maker mark",
+        "side": "back",
+        "center_mm": [
+          31.5,
+          44
+        ],
+        "text_area_width_mm": 43,
+        "font_size_mm": 3,
+        "max_chars": 18,
+        "ink": "ink",
+        "example": "",
+        "fixed_ink": true
+      }
+    ],
+    "elements": [
+      {
+        "id": "animal_art",
+        "label": "Tiger illustration",
+        "default": true,
+        "region": {
+          "x": 4.9,
+          "y": 4.9,
+          "w": 53.2,
+          "h": 59.45
+        }
+      },
+      {
+        "id": "card_frame",
+        "label": "Frame",
+        "default": true
+      },
+      {
+        "id": "led_windows",
+        "label": "Light windows",
+        "default": true,
+        "bare": true
+      },
+      {
+        "id": "back_design",
+        "label": "Back artwork",
+        "default": true,
+        "back": true
+      }
+    ],
+    "nfc_keepout_mm": {
+      "x": 19,
+      "y": 24,
+      "w": 25,
+      "h": 40
+    },
+    "separation": {
+      "remainder": "card_frame"
+    },
+    "copper_edge_mm": 2.025,
+    "rules": {
+      "min_copper_width_mm": 0.127,
+      "min_copper_gap_mm": 0.127,
+      "copper_to_edge_mm": 0.4,
+      "min_silk_width_mm": 0.15
+    },
+    "price_estimates_usd": {
+      "5": 17.55,
+      "50": 54.04
+    },
+    "feature": 2
+  },
+  {
+    "id": "sa-z04-rabbit",
+    "name": "Wood Rabbit",
+    "summary": "A rabbit pauses beside a mortar and pestle. Fine gold clouds cross the moon.",
+    "tone": "peach",
+    "zodiac": "Rabbit",
+    "code": "SA-Z04",
+    "outline": "rounded",
+    "size_mm": [
+      63,
+      88
+    ],
+    "mask": "Green",
+    "finish": "ENIG",
+    "sha256": "1743fcadb9cf2bc3cd4598cab082c95e8712088e594fb2a539bd70e2304c06ea",
+    "text_slots": [
+      {
+        "id": "title",
+        "label": "Title",
+        "side": "front",
+        "center_mm": [
+          31.5,
+          69.7
+        ],
+        "text_area_width_mm": 48,
+        "font_size_mm": 5,
+        "max_chars": 12,
+        "ink": "gold",
+        "example": "WOOD RABBIT",
+        "box_mm": {
+          "x": 5,
+          "y": 64.45,
+          "w": 53,
+          "h": 10.5
+        }
+      },
+      {
+        "id": "serial",
+        "label": "Serial plaque",
+        "side": "front",
+        "center_mm": [
+          20.5,
+          78.45
+        ],
+        "text_area_width_mm": 28.5,
+        "font_size_mm": 2.3,
+        "max_chars": 16,
+        "ink": "gold",
+        "example": "1ST EDITION SA-Z04",
+        "box_mm": {
+          "x": 5,
+          "y": 76.3,
+          "w": 31,
+          "h": 4.3
+        }
+      },
+      {
+        "id": "flavor",
+        "label": "Caption",
+        "side": "front",
+        "center_mm": [
+          31.5,
+          82.6
+        ],
+        "text_area_width_mm": 50,
+        "font_size_mm": 2.2,
+        "max_chars": 30,
+        "ink": "ink",
+        "example": "YEAR OF THE RABBIT",
+        "box_mm": {
+          "x": 5.5,
+          "y": 80.85,
+          "w": 52,
+          "h": 3.5
+        }
+      },
+      {
+        "id": "back_message",
+        "label": "Message",
+        "side": "back",
+        "center_mm": [
+          31.5,
+          77
+        ],
+        "text_area_width_mm": 45,
+        "font_size_mm": 2.4,
+        "max_chars": 24,
+        "ink": "gold",
+        "example": "",
+        "box_mm": {
+          "x": 7,
+          "y": 73.6,
+          "w": 49,
+          "h": 6.8
+        }
+      },
+      {
+        "id": "back_edition_no",
+        "label": "Edition",
+        "side": "back",
+        "center_mm": [
+          31.5,
+          83.2
+        ],
+        "text_area_width_mm": 46,
+        "font_size_mm": 2,
+        "max_chars": 24,
+        "ink": "ink",
+        "example": "1ST EDITION   -   No. ____ / 100",
+        "box_mm": {
+          "x": 8.5,
+          "y": 81.7,
+          "w": 46,
+          "h": 3
+        }
+      },
+      {
+        "id": "maker",
+        "label": "Maker mark",
+        "side": "back",
+        "center_mm": [
+          31.5,
+          44
+        ],
+        "text_area_width_mm": 43,
+        "font_size_mm": 3,
+        "max_chars": 18,
+        "ink": "ink",
+        "example": "",
+        "fixed_ink": true
+      }
+    ],
+    "elements": [
+      {
+        "id": "animal_art",
+        "label": "Rabbit illustration",
+        "default": true,
+        "region": {
+          "x": 4.9,
+          "y": 4.9,
+          "w": 53.2,
+          "h": 59.45
+        }
+      },
+      {
+        "id": "card_frame",
+        "label": "Frame",
+        "default": true
+      },
+      {
+        "id": "led_windows",
+        "label": "Light windows",
+        "default": true,
+        "bare": true
+      },
+      {
+        "id": "back_design",
+        "label": "Back artwork",
+        "default": true,
+        "back": true
+      }
+    ],
+    "nfc_keepout_mm": {
+      "x": 19,
+      "y": 24,
+      "w": 25,
+      "h": 40
+    },
+    "separation": {
+      "remainder": "card_frame"
+    },
+    "copper_edge_mm": 2.025,
+    "rules": {
+      "min_copper_width_mm": 0.127,
+      "min_copper_gap_mm": 0.127,
+      "copper_to_edge_mm": 0.4,
+      "min_silk_width_mm": 0.15
+    },
+    "price_estimates_usd": {
+      "5": 17.55,
+      "50": 54.04
+    }
+  },
+  {
+    "id": "sa-z05-dragon",
+    "name": "Earth Dragon",
+    "summary": "A dragon curls around a ball of flame. Follow its scales down to the peaks below.",
+    "tone": "sky",
+    "zodiac": "Dragon",
+    "code": "SA-Z05",
+    "outline": "rounded",
+    "size_mm": [
+      63,
+      88
+    ],
+    "mask": "Black",
+    "finish": "ENIG",
+    "sha256": "edc561da3050ae16b5f589cc9f03596046c755340c1b37567c512c21698d7a34",
+    "text_slots": [
+      {
+        "id": "title",
+        "label": "Title",
+        "side": "front",
+        "center_mm": [
+          31.5,
+          69.7
+        ],
+        "text_area_width_mm": 48,
+        "font_size_mm": 5,
+        "max_chars": 12,
+        "ink": "gold",
+        "example": "EARTH DRAGON",
+        "box_mm": {
+          "x": 5,
+          "y": 64.45,
+          "w": 53,
+          "h": 10.5
+        }
+      },
+      {
+        "id": "serial",
+        "label": "Serial plaque",
+        "side": "front",
+        "center_mm": [
+          20.5,
+          78.45
+        ],
+        "text_area_width_mm": 28.5,
+        "font_size_mm": 2.3,
+        "max_chars": 16,
+        "ink": "gold",
+        "example": "1ST EDITION SA-Z05",
+        "box_mm": {
+          "x": 5,
+          "y": 76.3,
+          "w": 31,
+          "h": 4.3
+        }
+      },
+      {
+        "id": "flavor",
+        "label": "Caption",
+        "side": "front",
+        "center_mm": [
+          31.5,
+          82.6
+        ],
+        "text_area_width_mm": 50,
+        "font_size_mm": 2.2,
+        "max_chars": 30,
+        "ink": "ink",
+        "example": "YEAR OF THE DRAGON",
+        "box_mm": {
+          "x": 5.5,
+          "y": 80.85,
+          "w": 52,
+          "h": 3.5
+        }
+      },
+      {
+        "id": "back_message",
+        "label": "Message",
+        "side": "back",
+        "center_mm": [
+          31.5,
+          77
+        ],
+        "text_area_width_mm": 45,
+        "font_size_mm": 2.4,
+        "max_chars": 24,
+        "ink": "gold",
+        "example": "",
+        "box_mm": {
+          "x": 7,
+          "y": 73.6,
+          "w": 49,
+          "h": 6.8
+        }
+      },
+      {
+        "id": "back_edition_no",
+        "label": "Edition",
+        "side": "back",
+        "center_mm": [
+          31.5,
+          83.2
+        ],
+        "text_area_width_mm": 46,
+        "font_size_mm": 2,
+        "max_chars": 24,
+        "ink": "ink",
+        "example": "1ST EDITION   -   No. ____ / 100",
+        "box_mm": {
+          "x": 8.5,
+          "y": 81.7,
+          "w": 46,
+          "h": 3
+        }
+      },
+      {
+        "id": "maker",
+        "label": "Maker mark",
+        "side": "back",
+        "center_mm": [
+          31.5,
+          44
+        ],
+        "text_area_width_mm": 43,
+        "font_size_mm": 3,
+        "max_chars": 18,
+        "ink": "ink",
+        "example": "",
+        "fixed_ink": true
+      }
+    ],
+    "elements": [
+      {
+        "id": "animal_art",
+        "label": "Dragon illustration",
+        "default": true,
+        "region": {
+          "x": 4.9,
+          "y": 4.9,
+          "w": 53.2,
+          "h": 59.45
+        }
+      },
+      {
+        "id": "card_frame",
+        "label": "Frame",
+        "default": true
+      },
+      {
+        "id": "led_windows",
+        "label": "Light windows",
+        "default": true,
+        "bare": true
+      },
+      {
+        "id": "back_design",
+        "label": "Back artwork",
+        "default": true,
+        "back": true
+      }
+    ],
+    "nfc_keepout_mm": {
+      "x": 19,
+      "y": 24,
+      "w": 25,
+      "h": 40
+    },
+    "separation": {
+      "remainder": "card_frame"
+    },
+    "copper_edge_mm": 2.025,
+    "rules": {
+      "min_copper_width_mm": 0.127,
+      "min_copper_gap_mm": 0.127,
+      "copper_to_edge_mm": 0.4,
+      "min_silk_width_mm": 0.15
+    },
+    "price_estimates_usd": {
+      "5": 17.55,
+      "50": 54.04
+    },
+    "feature": 3
+  },
+  {
+    "id": "sa-z06-snake",
+    "name": "Fire Snake",
+    "summary": "A snake coils in front of a ring of fire. Red mask shows between each gold scale.",
+    "tone": "linen",
+    "zodiac": "Snake",
+    "code": "SA-Z06",
+    "outline": "rounded",
+    "size_mm": [
+      63,
+      88
+    ],
+    "mask": "Red",
+    "finish": "ENIG",
+    "sha256": "e3494e271f90f4eec0decc9489cf928e2170b91fcd490a4f3ac43b9fcef72f8b",
+    "text_slots": [
+      {
+        "id": "title",
+        "label": "Title",
+        "side": "front",
+        "center_mm": [
+          31.5,
+          69.7
+        ],
+        "text_area_width_mm": 48,
+        "font_size_mm": 5,
+        "max_chars": 12,
+        "ink": "gold",
+        "example": "FIRE SNAKE",
+        "box_mm": {
+          "x": 5,
+          "y": 64.45,
+          "w": 53,
+          "h": 10.5
+        }
+      },
+      {
+        "id": "serial",
+        "label": "Serial plaque",
+        "side": "front",
+        "center_mm": [
+          20.5,
+          78.45
+        ],
+        "text_area_width_mm": 28.5,
+        "font_size_mm": 2.3,
+        "max_chars": 16,
+        "ink": "gold",
+        "example": "1ST EDITION SA-Z06",
+        "box_mm": {
+          "x": 5,
+          "y": 76.3,
+          "w": 31,
+          "h": 4.3
+        }
+      },
+      {
+        "id": "flavor",
+        "label": "Caption",
+        "side": "front",
+        "center_mm": [
+          31.5,
+          82.6
+        ],
+        "text_area_width_mm": 50,
+        "font_size_mm": 2.2,
+        "max_chars": 30,
+        "ink": "ink",
+        "example": "YEAR OF THE SNAKE",
+        "box_mm": {
+          "x": 5.5,
+          "y": 80.85,
+          "w": 52,
+          "h": 3.5
+        }
+      },
+      {
+        "id": "back_message",
+        "label": "Message",
+        "side": "back",
+        "center_mm": [
+          31.5,
+          77
+        ],
+        "text_area_width_mm": 45,
+        "font_size_mm": 2.4,
+        "max_chars": 24,
+        "ink": "gold",
+        "example": "",
+        "box_mm": {
+          "x": 7,
+          "y": 73.6,
+          "w": 49,
+          "h": 6.8
+        }
+      },
+      {
+        "id": "back_edition_no",
+        "label": "Edition",
+        "side": "back",
+        "center_mm": [
+          31.5,
+          83.2
+        ],
+        "text_area_width_mm": 46,
+        "font_size_mm": 2,
+        "max_chars": 24,
+        "ink": "ink",
+        "example": "1ST EDITION   -   No. ____ / 100",
+        "box_mm": {
+          "x": 8.5,
+          "y": 81.7,
+          "w": 46,
+          "h": 3
+        }
+      },
+      {
+        "id": "maker",
+        "label": "Maker mark",
+        "side": "back",
+        "center_mm": [
+          31.5,
+          44
+        ],
+        "text_area_width_mm": 43,
+        "font_size_mm": 3,
+        "max_chars": 18,
+        "ink": "ink",
+        "example": "",
+        "fixed_ink": true
+      }
+    ],
+    "elements": [
+      {
+        "id": "animal_art",
+        "label": "Snake illustration",
+        "default": true,
+        "region": {
+          "x": 4.9,
+          "y": 4.9,
+          "w": 53.2,
+          "h": 59.45
+        }
+      },
+      {
+        "id": "card_frame",
+        "label": "Frame",
+        "default": true
+      },
+      {
+        "id": "led_windows",
+        "label": "Light windows",
+        "default": true,
+        "bare": true
+      },
+      {
+        "id": "back_design",
+        "label": "Back artwork",
+        "default": true,
+        "back": true
+      }
+    ],
+    "nfc_keepout_mm": {
+      "x": 19,
+      "y": 24,
+      "w": 25,
+      "h": 40
+    },
+    "separation": {
+      "remainder": "card_frame"
+    },
+    "copper_edge_mm": 2.025,
+    "rules": {
+      "min_copper_width_mm": 0.127,
+      "min_copper_gap_mm": 0.127,
+      "copper_to_edge_mm": 0.4,
+      "min_silk_width_mm": 0.15
+    },
+    "price_estimates_usd": {
+      "5": 17.55,
+      "50": 54.04
+    }
+  },
+  {
+    "id": "sa-z07-horse",
+    "name": "Fire Horse",
+    "summary": "A horse rears above curling waves. Its mane echoes the flame at its hoof.",
+    "tone": "sage",
+    "zodiac": "Horse",
+    "code": "SA-Z07",
+    "outline": "rounded",
+    "size_mm": [
+      63,
+      88
+    ],
+    "mask": "Red",
+    "finish": "ENIG",
+    "sha256": "0defd3d683193cbf7eb9d1d609c5fdf9bb2305faf61f7f1d77da8eb38f76488a",
+    "text_slots": [
+      {
+        "id": "title",
+        "label": "Title",
+        "side": "front",
+        "center_mm": [
+          31.5,
+          69.7
+        ],
+        "text_area_width_mm": 48,
+        "font_size_mm": 5,
+        "max_chars": 12,
+        "ink": "gold",
+        "example": "FIRE HORSE",
+        "box_mm": {
+          "x": 5,
+          "y": 64.45,
+          "w": 53,
+          "h": 10.5
+        }
+      },
+      {
+        "id": "serial",
+        "label": "Serial plaque",
+        "side": "front",
+        "center_mm": [
+          20.5,
+          78.45
+        ],
+        "text_area_width_mm": 28.5,
+        "font_size_mm": 2.3,
+        "max_chars": 16,
+        "ink": "gold",
+        "example": "1ST EDITION SA-Z07",
+        "box_mm": {
+          "x": 5,
+          "y": 76.3,
+          "w": 31,
+          "h": 4.3
+        }
+      },
+      {
+        "id": "flavor",
+        "label": "Caption",
+        "side": "front",
+        "center_mm": [
+          31.5,
+          82.6
+        ],
+        "text_area_width_mm": 50,
+        "font_size_mm": 2.2,
+        "max_chars": 30,
+        "ink": "ink",
+        "example": "YEAR OF THE HORSE",
+        "box_mm": {
+          "x": 5.5,
+          "y": 80.85,
+          "w": 52,
+          "h": 3.5
+        }
+      },
+      {
+        "id": "back_message",
+        "label": "Message",
+        "side": "back",
+        "center_mm": [
+          31.5,
+          77
+        ],
+        "text_area_width_mm": 45,
+        "font_size_mm": 2.4,
+        "max_chars": 24,
+        "ink": "gold",
+        "example": "",
+        "box_mm": {
+          "x": 7,
+          "y": 73.6,
+          "w": 49,
+          "h": 6.8
+        }
+      },
+      {
+        "id": "back_edition_no",
+        "label": "Edition",
+        "side": "back",
+        "center_mm": [
+          31.5,
+          83.2
+        ],
+        "text_area_width_mm": 46,
+        "font_size_mm": 2,
+        "max_chars": 24,
+        "ink": "ink",
+        "example": "1ST EDITION   -   No. ____ / 100",
+        "box_mm": {
+          "x": 8.5,
+          "y": 81.7,
+          "w": 46,
+          "h": 3
+        }
+      },
+      {
+        "id": "maker",
+        "label": "Maker mark",
+        "side": "back",
+        "center_mm": [
+          31.5,
+          44
+        ],
+        "text_area_width_mm": 43,
+        "font_size_mm": 3,
+        "max_chars": 18,
+        "ink": "ink",
+        "example": "",
+        "fixed_ink": true
+      }
+    ],
+    "elements": [
+      {
+        "id": "animal_art",
+        "label": "Horse illustration",
+        "default": true,
+        "region": {
+          "x": 4.9,
+          "y": 4.9,
+          "w": 53.2,
+          "h": 59.45
+        }
+      },
+      {
+        "id": "card_frame",
+        "label": "Frame",
+        "default": true
+      },
+      {
+        "id": "led_windows",
+        "label": "Light windows",
+        "default": true,
+        "bare": true
+      },
+      {
+        "id": "back_design",
+        "label": "Back artwork",
+        "default": true,
+        "back": true
+      }
+    ],
+    "nfc_keepout_mm": {
+      "x": 19,
+      "y": 24,
+      "w": 25,
+      "h": 40
+    },
+    "separation": {
+      "remainder": "card_frame"
+    },
+    "copper_edge_mm": 2.025,
+    "rules": {
+      "min_copper_width_mm": 0.127,
+      "min_copper_gap_mm": 0.127,
+      "copper_to_edge_mm": 0.4,
+      "min_silk_width_mm": 0.15
+    },
+    "price_estimates_usd": {
+      "5": 17.55,
+      "50": 54.04
+    }
+  },
+  {
+    "id": "sa-z08-goat",
+    "name": "Fire Goat 2027",
+    "summary": "A pair of lanterns frames a goat with sweeping horns. A peony opens below its hooves.",
+    "tone": "sage",
+    "zodiac": "Goat",
+    "code": "SA-Z08",
+    "outline": "rounded",
+    "size_mm": [
+      63,
+      88
+    ],
+    "mask": "Red",
+    "finish": "ENIG",
+    "sha256": "943dd649266991d855ab40060d68ba85ed38a762f37bdf810aad28ac2414fde6",
+    "text_slots": [
+      {
+        "id": "title",
+        "label": "Title",
+        "side": "front",
+        "center_mm": [
+          31.5,
+          69.7
+        ],
+        "text_area_width_mm": 48,
+        "font_size_mm": 5,
+        "max_chars": 12,
+        "ink": "gold",
+        "example": "FIRE GOAT 2027",
+        "box_mm": {
+          "x": 5,
+          "y": 64.45,
+          "w": 53,
+          "h": 10.5
+        }
+      },
+      {
+        "id": "serial",
+        "label": "Serial plaque",
+        "side": "front",
+        "center_mm": [
+          20.5,
+          78.45
+        ],
+        "text_area_width_mm": 28.5,
+        "font_size_mm": 2.3,
+        "max_chars": 16,
+        "ink": "gold",
+        "example": "1ST EDITION SA-Z08",
+        "box_mm": {
+          "x": 5,
+          "y": 76.3,
+          "w": 31,
+          "h": 4.3
+        }
+      },
+      {
+        "id": "flavor",
+        "label": "Caption",
+        "side": "front",
+        "center_mm": [
+          31.5,
+          82.6
+        ],
+        "text_area_width_mm": 50,
+        "font_size_mm": 2.2,
+        "max_chars": 30,
+        "ink": "ink",
+        "example": "YEAR OF THE FIRE GOAT",
+        "box_mm": {
+          "x": 5.5,
+          "y": 80.85,
+          "w": 52,
+          "h": 3.5
+        }
+      },
+      {
+        "id": "back_message",
+        "label": "Message",
+        "side": "back",
+        "center_mm": [
+          31.5,
+          77
+        ],
+        "text_area_width_mm": 45,
+        "font_size_mm": 2.4,
+        "max_chars": 24,
+        "ink": "gold",
+        "example": "",
+        "box_mm": {
+          "x": 7,
+          "y": 73.6,
+          "w": 49,
+          "h": 6.8
+        }
+      },
+      {
+        "id": "back_edition_no",
+        "label": "Edition",
+        "side": "back",
+        "center_mm": [
+          31.5,
+          83.2
+        ],
+        "text_area_width_mm": 46,
+        "font_size_mm": 2,
+        "max_chars": 24,
+        "ink": "ink",
+        "example": "1ST EDITION   -   No. ____ / 100",
+        "box_mm": {
+          "x": 8.5,
+          "y": 81.7,
+          "w": 46,
+          "h": 3
+        }
+      },
+      {
+        "id": "maker",
+        "label": "Maker mark",
+        "side": "back",
+        "center_mm": [
+          31.5,
+          44
+        ],
+        "text_area_width_mm": 43,
+        "font_size_mm": 3,
+        "max_chars": 18,
+        "ink": "ink",
+        "example": "",
+        "fixed_ink": true
+      }
+    ],
+    "elements": [
+      {
+        "id": "animal_art",
+        "label": "Goat illustration",
+        "default": true,
+        "region": {
+          "x": 4.9,
+          "y": 4.9,
+          "w": 53.2,
+          "h": 59.45
+        }
+      },
+      {
+        "id": "card_frame",
+        "label": "Frame",
+        "default": true
+      },
+      {
+        "id": "led_windows",
+        "label": "Light windows",
+        "default": true,
+        "bare": true
+      },
+      {
+        "id": "back_design",
+        "label": "Back artwork",
+        "default": true,
+        "back": true
+      }
+    ],
+    "nfc_keepout_mm": {
+      "x": 19,
+      "y": 24,
+      "w": 25,
+      "h": 40
+    },
+    "separation": {
+      "remainder": "card_frame"
+    },
+    "copper_edge_mm": 2.025,
+    "rules": {
+      "min_copper_width_mm": 0.127,
+      "min_copper_gap_mm": 0.127,
+      "copper_to_edge_mm": 0.4,
+      "min_silk_width_mm": 0.15
+    },
+    "price_estimates_usd": {
+      "5": 17.55,
+      "50": 54.04
+    },
+    "feature": 1
+  },
+  {
+    "id": "sa-z09-monkey",
+    "name": "Metal Monkey",
+    "summary": "A monkey reaches for a peach. Look for the spiral of its tail among the branches.",
+    "tone": "peach",
+    "zodiac": "Monkey",
+    "code": "SA-Z09",
+    "outline": "rounded",
+    "size_mm": [
+      63,
+      88
+    ],
+    "mask": "Black",
+    "finish": "ENIG",
+    "sha256": "8ab63696d32d98f9c9b1a92608adf4119a1de828f8a57ebc86648e90e2f42bf1",
+    "text_slots": [
+      {
+        "id": "title",
+        "label": "Title",
+        "side": "front",
+        "center_mm": [
+          31.5,
+          69.7
+        ],
+        "text_area_width_mm": 48,
+        "font_size_mm": 5,
+        "max_chars": 12,
+        "ink": "gold",
+        "example": "METAL MONKEY",
+        "box_mm": {
+          "x": 5,
+          "y": 64.45,
+          "w": 53,
+          "h": 10.5
+        }
+      },
+      {
+        "id": "serial",
+        "label": "Serial plaque",
+        "side": "front",
+        "center_mm": [
+          20.5,
+          78.45
+        ],
+        "text_area_width_mm": 28.5,
+        "font_size_mm": 2.3,
+        "max_chars": 16,
+        "ink": "gold",
+        "example": "1ST EDITION SA-Z09",
+        "box_mm": {
+          "x": 5,
+          "y": 76.3,
+          "w": 31,
+          "h": 4.3
+        }
+      },
+      {
+        "id": "flavor",
+        "label": "Caption",
+        "side": "front",
+        "center_mm": [
+          31.5,
+          82.6
+        ],
+        "text_area_width_mm": 50,
+        "font_size_mm": 2.2,
+        "max_chars": 30,
+        "ink": "ink",
+        "example": "YEAR OF THE MONKEY",
+        "box_mm": {
+          "x": 5.5,
+          "y": 80.85,
+          "w": 52,
+          "h": 3.5
+        }
+      },
+      {
+        "id": "back_message",
+        "label": "Message",
+        "side": "back",
+        "center_mm": [
+          31.5,
+          77
+        ],
+        "text_area_width_mm": 45,
+        "font_size_mm": 2.4,
+        "max_chars": 24,
+        "ink": "gold",
+        "example": "",
+        "box_mm": {
+          "x": 7,
+          "y": 73.6,
+          "w": 49,
+          "h": 6.8
+        }
+      },
+      {
+        "id": "back_edition_no",
+        "label": "Edition",
+        "side": "back",
+        "center_mm": [
+          31.5,
+          83.2
+        ],
+        "text_area_width_mm": 46,
+        "font_size_mm": 2,
+        "max_chars": 24,
+        "ink": "ink",
+        "example": "1ST EDITION   -   No. ____ / 100",
+        "box_mm": {
+          "x": 8.5,
+          "y": 81.7,
+          "w": 46,
+          "h": 3
+        }
+      },
+      {
+        "id": "maker",
+        "label": "Maker mark",
+        "side": "back",
+        "center_mm": [
+          31.5,
+          44
+        ],
+        "text_area_width_mm": 43,
+        "font_size_mm": 3,
+        "max_chars": 18,
+        "ink": "ink",
+        "example": "",
+        "fixed_ink": true
+      }
+    ],
+    "elements": [
+      {
+        "id": "animal_art",
+        "label": "Monkey illustration",
+        "default": true,
+        "region": {
+          "x": 4.9,
+          "y": 4.9,
+          "w": 53.2,
+          "h": 59.45
+        }
+      },
+      {
+        "id": "card_frame",
+        "label": "Frame",
+        "default": true
+      },
+      {
+        "id": "led_windows",
+        "label": "Light windows",
+        "default": true,
+        "bare": true
+      },
+      {
+        "id": "back_design",
+        "label": "Back artwork",
+        "default": true,
+        "back": true
+      }
+    ],
+    "nfc_keepout_mm": {
+      "x": 19,
+      "y": 24,
+      "w": 25,
+      "h": 40
+    },
+    "separation": {
+      "remainder": "card_frame"
+    },
+    "copper_edge_mm": 2.025,
+    "rules": {
+      "min_copper_width_mm": 0.127,
+      "min_copper_gap_mm": 0.127,
+      "copper_to_edge_mm": 0.4,
+      "min_silk_width_mm": 0.15
+    },
+    "price_estimates_usd": {
+      "5": 17.55,
+      "50": 54.04
+    }
+  },
+  {
+    "id": "sa-z10-rooster",
+    "name": "Metal Rooster",
+    "summary": "A rooster stands in the first rays of sunlight. Long gold feathers curl down its back.",
+    "tone": "sky",
+    "zodiac": "Rooster",
+    "code": "SA-Z10",
+    "outline": "rounded",
+    "size_mm": [
+      63,
+      88
+    ],
+    "mask": "Black",
+    "finish": "ENIG",
+    "sha256": "74080e314473088a633eb00e770349a85a4b3001910447fb70e9640668af23fb",
+    "text_slots": [
+      {
+        "id": "title",
+        "label": "Title",
+        "side": "front",
+        "center_mm": [
+          31.5,
+          69.7
+        ],
+        "text_area_width_mm": 48,
+        "font_size_mm": 5,
+        "max_chars": 12,
+        "ink": "gold",
+        "example": "METAL ROOSTER",
+        "box_mm": {
+          "x": 5,
+          "y": 64.45,
+          "w": 53,
+          "h": 10.5
+        }
+      },
+      {
+        "id": "serial",
+        "label": "Serial plaque",
+        "side": "front",
+        "center_mm": [
+          20.5,
+          78.45
+        ],
+        "text_area_width_mm": 28.5,
+        "font_size_mm": 2.3,
+        "max_chars": 16,
+        "ink": "gold",
+        "example": "1ST EDITION SA-Z10",
+        "box_mm": {
+          "x": 5,
+          "y": 76.3,
+          "w": 31,
+          "h": 4.3
+        }
+      },
+      {
+        "id": "flavor",
+        "label": "Caption",
+        "side": "front",
+        "center_mm": [
+          31.5,
+          82.6
+        ],
+        "text_area_width_mm": 50,
+        "font_size_mm": 2.2,
+        "max_chars": 30,
+        "ink": "ink",
+        "example": "YEAR OF THE ROOSTER",
+        "box_mm": {
+          "x": 5.5,
+          "y": 80.85,
+          "w": 52,
+          "h": 3.5
+        }
+      },
+      {
+        "id": "back_message",
+        "label": "Message",
+        "side": "back",
+        "center_mm": [
+          31.5,
+          77
+        ],
+        "text_area_width_mm": 45,
+        "font_size_mm": 2.4,
+        "max_chars": 24,
+        "ink": "gold",
+        "example": "",
+        "box_mm": {
+          "x": 7,
+          "y": 73.6,
+          "w": 49,
+          "h": 6.8
+        }
+      },
+      {
+        "id": "back_edition_no",
+        "label": "Edition",
+        "side": "back",
+        "center_mm": [
+          31.5,
+          83.2
+        ],
+        "text_area_width_mm": 46,
+        "font_size_mm": 2,
+        "max_chars": 24,
+        "ink": "ink",
+        "example": "1ST EDITION   -   No. ____ / 100",
+        "box_mm": {
+          "x": 8.5,
+          "y": 81.7,
+          "w": 46,
+          "h": 3
+        }
+      },
+      {
+        "id": "maker",
+        "label": "Maker mark",
+        "side": "back",
+        "center_mm": [
+          31.5,
+          44
+        ],
+        "text_area_width_mm": 43,
+        "font_size_mm": 3,
+        "max_chars": 18,
+        "ink": "ink",
+        "example": "",
+        "fixed_ink": true
+      }
+    ],
+    "elements": [
+      {
+        "id": "animal_art",
+        "label": "Rooster illustration",
+        "default": true,
+        "region": {
+          "x": 4.9,
+          "y": 4.9,
+          "w": 53.2,
+          "h": 59.45
+        }
+      },
+      {
+        "id": "card_frame",
+        "label": "Frame",
+        "default": true
+      },
+      {
+        "id": "led_windows",
+        "label": "Light windows",
+        "default": true,
+        "bare": true
+      },
+      {
+        "id": "back_design",
+        "label": "Back artwork",
+        "default": true,
+        "back": true
+      }
+    ],
+    "nfc_keepout_mm": {
+      "x": 19,
+      "y": 24,
+      "w": 25,
+      "h": 40
+    },
+    "separation": {
+      "remainder": "card_frame"
+    },
+    "copper_edge_mm": 2.025,
+    "rules": {
+      "min_copper_width_mm": 0.127,
+      "min_copper_gap_mm": 0.127,
+      "copper_to_edge_mm": 0.4,
+      "min_silk_width_mm": 0.15
+    },
+    "price_estimates_usd": {
+      "5": 17.55,
+      "50": 54.04
+    }
+  },
+  {
+    "id": "sa-z11-dog",
+    "name": "Earth Dog",
+    "summary": "A dog sits under a full moon. A trail of blossoms follows the curve of its tail.",
+    "tone": "linen",
+    "zodiac": "Dog",
+    "code": "SA-Z11",
+    "outline": "rounded",
+    "size_mm": [
+      63,
+      88
+    ],
+    "mask": "Black",
+    "finish": "ENIG",
+    "sha256": "c6d409bb537b10fbacfe04a8994c85269e73a85fc075bd1377bc4853bbb6bae1",
+    "text_slots": [
+      {
+        "id": "title",
+        "label": "Title",
+        "side": "front",
+        "center_mm": [
+          31.5,
+          69.7
+        ],
+        "text_area_width_mm": 48,
+        "font_size_mm": 5,
+        "max_chars": 12,
+        "ink": "gold",
+        "example": "EARTH DOG",
+        "box_mm": {
+          "x": 5,
+          "y": 64.45,
+          "w": 53,
+          "h": 10.5
+        }
+      },
+      {
+        "id": "serial",
+        "label": "Serial plaque",
+        "side": "front",
+        "center_mm": [
+          20.5,
+          78.45
+        ],
+        "text_area_width_mm": 28.5,
+        "font_size_mm": 2.3,
+        "max_chars": 16,
+        "ink": "gold",
+        "example": "1ST EDITION SA-Z11",
+        "box_mm": {
+          "x": 5,
+          "y": 76.3,
+          "w": 31,
+          "h": 4.3
+        }
+      },
+      {
+        "id": "flavor",
+        "label": "Caption",
+        "side": "front",
+        "center_mm": [
+          31.5,
+          82.6
+        ],
+        "text_area_width_mm": 50,
+        "font_size_mm": 2.2,
+        "max_chars": 30,
+        "ink": "ink",
+        "example": "YEAR OF THE DOG",
+        "box_mm": {
+          "x": 5.5,
+          "y": 80.85,
+          "w": 52,
+          "h": 3.5
+        }
+      },
+      {
+        "id": "back_message",
+        "label": "Message",
+        "side": "back",
+        "center_mm": [
+          31.5,
+          77
+        ],
+        "text_area_width_mm": 45,
+        "font_size_mm": 2.4,
+        "max_chars": 24,
+        "ink": "gold",
+        "example": "",
+        "box_mm": {
+          "x": 7,
+          "y": 73.6,
+          "w": 49,
+          "h": 6.8
+        }
+      },
+      {
+        "id": "back_edition_no",
+        "label": "Edition",
+        "side": "back",
+        "center_mm": [
+          31.5,
+          83.2
+        ],
+        "text_area_width_mm": 46,
+        "font_size_mm": 2,
+        "max_chars": 24,
+        "ink": "ink",
+        "example": "1ST EDITION   -   No. ____ / 100",
+        "box_mm": {
+          "x": 8.5,
+          "y": 81.7,
+          "w": 46,
+          "h": 3
+        }
+      },
+      {
+        "id": "maker",
+        "label": "Maker mark",
+        "side": "back",
+        "center_mm": [
+          31.5,
+          44
+        ],
+        "text_area_width_mm": 43,
+        "font_size_mm": 3,
+        "max_chars": 18,
+        "ink": "ink",
+        "example": "",
+        "fixed_ink": true
+      }
+    ],
+    "elements": [
+      {
+        "id": "animal_art",
+        "label": "Dog illustration",
+        "default": true,
+        "region": {
+          "x": 4.9,
+          "y": 4.9,
+          "w": 53.2,
+          "h": 59.45
+        }
+      },
+      {
+        "id": "card_frame",
+        "label": "Frame",
+        "default": true
+      },
+      {
+        "id": "led_windows",
+        "label": "Light windows",
+        "default": true,
+        "bare": true
+      },
+      {
+        "id": "back_design",
+        "label": "Back artwork",
+        "default": true,
+        "back": true
+      }
+    ],
+    "nfc_keepout_mm": {
+      "x": 19,
+      "y": 24,
+      "w": 25,
+      "h": 40
+    },
+    "separation": {
+      "remainder": "card_frame"
+    },
+    "copper_edge_mm": 2.025,
+    "rules": {
+      "min_copper_width_mm": 0.127,
+      "min_copper_gap_mm": 0.127,
+      "copper_to_edge_mm": 0.4,
+      "min_silk_width_mm": 0.15
+    },
+    "price_estimates_usd": {
+      "5": 17.55,
+      "50": 54.04
+    }
+  },
+  {
+    "id": "sa-z12-pig",
+    "name": "Water Pig",
+    "summary": "A pig wades through lotus flowers. White petals break up the deep blue water.",
+    "tone": "sage",
+    "zodiac": "Pig",
+    "code": "SA-Z12",
+    "outline": "rounded",
+    "size_mm": [
+      63,
+      88
+    ],
+    "mask": "Blue",
+    "finish": "ENIG",
+    "sha256": "227170684e34b37ca79d63efd32f06f5666dd3469bd012368a26983c5766f349",
+    "text_slots": [
+      {
+        "id": "title",
+        "label": "Title",
+        "side": "front",
+        "center_mm": [
+          31.5,
+          69.7
+        ],
+        "text_area_width_mm": 48,
+        "font_size_mm": 5,
+        "max_chars": 12,
+        "ink": "gold",
+        "example": "WATER PIG",
+        "box_mm": {
+          "x": 5,
+          "y": 64.45,
+          "w": 53,
+          "h": 10.5
+        }
+      },
+      {
+        "id": "serial",
+        "label": "Serial plaque",
+        "side": "front",
+        "center_mm": [
+          20.5,
+          78.45
+        ],
+        "text_area_width_mm": 28.5,
+        "font_size_mm": 2.3,
+        "max_chars": 16,
+        "ink": "gold",
+        "example": "1ST EDITION SA-Z12",
+        "box_mm": {
+          "x": 5,
+          "y": 76.3,
+          "w": 31,
+          "h": 4.3
+        }
+      },
+      {
+        "id": "flavor",
+        "label": "Caption",
+        "side": "front",
+        "center_mm": [
+          31.5,
+          82.6
+        ],
+        "text_area_width_mm": 50,
+        "font_size_mm": 2.2,
+        "max_chars": 30,
+        "ink": "ink",
+        "example": "YEAR OF THE PIG",
+        "box_mm": {
+          "x": 5.5,
+          "y": 80.85,
+          "w": 52,
+          "h": 3.5
+        }
+      },
+      {
+        "id": "back_message",
+        "label": "Message",
+        "side": "back",
+        "center_mm": [
+          31.5,
+          77
+        ],
+        "text_area_width_mm": 45,
+        "font_size_mm": 2.4,
+        "max_chars": 24,
+        "ink": "gold",
+        "example": "",
+        "box_mm": {
+          "x": 7,
+          "y": 73.6,
+          "w": 49,
+          "h": 6.8
+        }
+      },
+      {
+        "id": "back_edition_no",
+        "label": "Edition",
+        "side": "back",
+        "center_mm": [
+          31.5,
+          83.2
+        ],
+        "text_area_width_mm": 46,
+        "font_size_mm": 2,
+        "max_chars": 24,
+        "ink": "ink",
+        "example": "1ST EDITION   -   No. ____ / 100",
+        "box_mm": {
+          "x": 8.5,
+          "y": 81.7,
+          "w": 46,
+          "h": 3
+        }
+      },
+      {
+        "id": "maker",
+        "label": "Maker mark",
+        "side": "back",
+        "center_mm": [
+          31.5,
+          44
+        ],
+        "text_area_width_mm": 43,
+        "font_size_mm": 3,
+        "max_chars": 18,
+        "ink": "ink",
+        "example": "",
+        "fixed_ink": true
+      }
+    ],
+    "elements": [
+      {
+        "id": "animal_art",
+        "label": "Pig illustration",
+        "default": true,
+        "region": {
+          "x": 4.9,
+          "y": 4.9,
+          "w": 53.2,
+          "h": 59.45
+        }
+      },
+      {
+        "id": "card_frame",
+        "label": "Frame",
+        "default": true
+      },
+      {
+        "id": "led_windows",
+        "label": "Light windows",
+        "default": true,
+        "bare": true
+      },
+      {
+        "id": "back_design",
+        "label": "Back artwork",
+        "default": true,
+        "back": true
+      }
+    ],
+    "nfc_keepout_mm": {
+      "x": 19,
+      "y": 24,
+      "w": 25,
+      "h": 40
+    },
+    "separation": {
+      "remainder": "card_frame"
+    },
+    "copper_edge_mm": 2.025,
+    "rules": {
+      "min_copper_width_mm": 0.127,
+      "min_copper_gap_mm": 0.127,
+      "copper_to_edge_mm": 0.4,
+      "min_silk_width_mm": 0.15
+    },
+    "price_estimates_usd": {
+      "5": 17.55,
+      "50": 54.04
+    }
+  }
+]

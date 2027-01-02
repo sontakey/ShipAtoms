@@ -1,4 +1,5 @@
-import { geometry, starterPresets, starterPosters, templates } from "./design";
+import { geometry, starterPresets, starterPosters, formatName } from "./design";
+import { slotsFor } from "./templates";
 import {
   originalImage,
   originalPath,
@@ -17,14 +18,33 @@ export function printFor(item: Original) {
   const small = item.archive
     ? originalImage(item, "card")
     : poster + "-medium.webp";
+  const sourceWidth = item.zodiac
+    ? 745
+    : !item.archive
+      ? 1344
+      : h > w
+        ? 1320
+        : 1226;
   return {
     item,
     front,
     small,
+    srcSet:
+      small +
+      (item.archive ? " 720w, " : " 640w, ") +
+      front +
+      " " +
+      sourceWidth +
+      "w",
     w,
     h,
     thickness: d.thin,
-    format: templates[d.template],
+    format: formatName(d),
+    back: originalImage(item, "back"),
+    slots: [
+      ...(d.templateId ? [] : ["Title", "Subtitle", "QR"]),
+      ...slotsFor(d, w, h).map((s) => s.label),
+    ].join(" · "),
     mask: d.mask,
     finish: d.finish,
     silk: d.mask === "White" ? "Black" : "White",

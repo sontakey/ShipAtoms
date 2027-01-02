@@ -15,6 +15,24 @@ function followDrawer(popup: HTMLDivElement | null) {
     ?.closest(".pcbGrid")
     ?.querySelector<HTMLElement>(".pcbStage");
   if (!popup || !stage) return;
+  // WebKit exposes the drawer's focus guards as buttons so VoiceOver can
+  // move between the canvas and the sheet. Name them without changing
+  // their roles, focus handlers or tab order.
+  const guards = requestAnimationFrame(() => {
+    const frame = popup.closest(".pcbDrawerArea");
+    frame
+      ?.querySelectorAll<HTMLElement>(
+        '[data-base-ui-focus-guard][role="button"]:not([aria-label])',
+      )
+      .forEach((guard) => {
+        guard.setAttribute(
+          "aria-label",
+          guard.dataset.type === "inside"
+            ? "Leave board controls"
+            : "Enter board controls",
+        );
+      });
+  });
   const sync = () => {
     if (popup.hasAttribute("data-swiping")) {
       const offset = popup.style.getPropertyValue("--drawer-snap-point-offset");
@@ -25,6 +43,7 @@ function followDrawer(popup: HTMLDivElement | null) {
   const observer = new MutationObserver(sync);
   observer.observe(popup, { attributeFilter: ["data-swiping", "style"] });
   return () => {
+    cancelAnimationFrame(guards);
     observer.disconnect();
     stage.style.removeProperty("--pcb-travel");
   };

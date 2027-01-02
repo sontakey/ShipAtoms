@@ -99,13 +99,7 @@ export function paint(b: Board, film: Film = "All", back = false) {
     const e = b.edge(x, y);
     if (e < 0) continue;
     const dest = (back ? j * W + (W - 1 - i) : k) * 4;
-    let c = back
-      ? b.backInk?.[k]
-        ? INK
-        : cells[k] === GLASS
-          ? GLASS
-          : MASK
-      : cells[k];
+    let c = back ? (b.backInk?.[k] ? INK : b.backCells[k]) : cells[k];
     let hole = false,
       pad = false;
     for (const p of holes) {

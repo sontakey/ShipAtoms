@@ -6,13 +6,39 @@ Order opens the fab comparison from the desktop heading or the bottom right of t
 
 ## Marketplace
 
-`lib/pcb-art-studio/originals.ts` lists eight ShipAtoms Originals. The five illustrations come from `engravings.ts` and the three landmarks from `landmarks.ts`. The guide and its guest artists have no role in this inventory. `prints.ts` reads the physical specs from the editor presets. Each detail page links to `/tools/pcb-art-studio?starter=<slug>`. Opening a remix puts the previous local draft one Undo away.
+`lib/pcb-art-studio/originals.ts` lists 20 ShipAtoms Originals. The five illustrations come from `engravings.ts`, the three landmarks from `landmarks.ts` and the 12 zodiac cards from approved KiCad jobs. The guide and its guest artists have no role in this inventory. `prints.ts` reads the physical specs from the editor presets. Each detail page links to `/tools/pcb-art-studio?starter=<slug>`. Opening a remix puts the previous local draft one Undo away.
+
+The zodiac collection starts at Lunar New Year, February 6, 2027. Card 01 in the seasonal display is the red Fire Goat, printed series code SA-Z08. The countdown ends at midnight Central. All twelve designs are available to personalize. The sample edition number is for display. A fab makes the same number on each copy of a design. The site tracks no stock or reservations.
 
 The landmark stills, videos and Gerbers come from the supplied ShipAtoms KiCad exports. Run `node --import tsx scripts/pcb-art-media.mjs <approved-source-directory>` with one folder named for each landmark. The script requires Sharp and ffmpeg, strips the black surround from the front view and prepares the WebP, social preview and silent fast-start MP4. It refuses to copy a ZIP with an unreviewed fingerprint. Keep the reviewed hashes in the model registry and each archive hash in the inventory.
 
-The original Texas Capitol render and job file specify blue. The order panel calls out the matte black override. The other two jobs specify black. Confirm the matte finish on the shop proof. A landmark detail page downloads the original KiCad ZIP. Its design-rule result is supplied with the artwork. The browser checks the file hash, selected design and shop limits. It marks studio-only checks skipped. A studio remix exports new Gerbers on the 0.20 mm grid, so the finest lines can differ.
+The original Texas Capitol render and job file specify blue. The order panel calls out the matte black override. The other two landmark jobs specify black. Confirm the matte finish on the shop proof. For a landmark or zodiac card, an unchanged design downloads the original KiCad ZIP. Its design-rule result is supplied with the artwork. The browser checks the file hash, selected design and shop limits. It marks studio-only checks skipped. A studio remix exports new Gerbers on the 0.20 mm grid, so the finest lines can differ.
 
 The gallery and details use CreativeWork and ImageObject structured data. A fab quote is separate from ShipAtoms. No Stripe integration is active.
+
+### Adding a template
+
+The catalog is `data/pcb-art-templates.json`. New designs with a supported outline and layer format need data and artwork only. Start with the matching catalog record. Choose a permanent lowercase ID. IDs, element names and slot names identify saved designs. Keep them stable.
+
+1. Supply one folder per approved design. Use the folder ID for the KiCad project, `template.json` ID and Gerber ZIP prefix. Include `text-slot.json`, `build-report.json`, `drc-report.json`, the ZIP, the front render under `renders/` and a reader-facing `flat-back.png`. Keep source notes and work in progress outside the public directory.
+2. Record the archive SHA-256, mask, finish, size in mm, name, summary and tone. Use `rounded` for a 63 × 88 mm card or `die-cut` for a closed polygon with optional circular hanging holes. Landmark records use `chamfer` and the existing sample number. Include the source rules, copper clearance and rear keepout when provided. The optional `feature` ranks 1 through 3 select the seasonal spread. Rank 1 supplies the marketplace social image.
+3. Copy slot IDs, center, width, box, font size, example and maximum character count from the supplied slot file. Add a plain label, `front` or `back` side and `gold` or `ink` material. Coordinates start at the top left when reading that face. The studio mirrors the back once for production. `fixed_ink` reserves a copper-free maker mark. Entering a message replaces the sample within its band. Clearing the field restores the sample.
+4. Map each element ID to a label, default and physical layer. Regions use millimetres. Use `bare` for light windows, `back` for rear artwork and `hole` for an optional cutout. For overlapping features, supply isolated variants or a grayscale PNG at five cells per mm in `file`. Pixel values 0 through 4 mean empty, covered copper, exposed metal, ink and bare glass. A plate supports up to 31 element IDs. The optional underlying film restores the base artwork when a feature is hidden.
+5. Run the commands below against a reviewed folder set. Inspect the faces, cuts, back alignment, 3D and social images before recording hashes in the PCB Art Studio entry of `data/3d-models-registry.json`. The integrity check rejects orphaned layers, extra public files, stale social pages and changed hashes. Remove all associated files and links when withdrawing a template.
+
+```sh
+node --import tsx scripts/pcb-art-plates.mjs <approved-source-directory>
+node --import tsx scripts/pcb-art-assets.mjs --editions
+node --import tsx scripts/pcb-art-editions.mjs <approved-source-directory>
+npm run verify:integrity
+node --import tsx --test scripts/pcb-art-studio.test.ts
+```
+
+The importer checks the source and reports before publishing any ZIP. It plots the KiCad layers with Tracespace and samples them for editing. `data/pcb-art-plates.json` stores the compressed material and element values for each face. The two-sided preview, layer inspector, social card, worker and export all use these films. An empty center on the back can accommodate an external tag. No NFC hardware or LED is included.
+
+### Event badge requests
+
+`/pcb-art/event-badges` posts a quote request to `/api/pcb-art-event-badges`. The endpoint checks input length, date, email, quantity, rate limits and a honeypot. Only the production Vercel environment with a Resend key can send to hello@shipatoms.com. Set `NEWSLETTER_MODE=mock` for a local preview. Browser tests intercept this route. Unit tests stub the transport, including the production path. Never send a live request to test the form.
 
 ## Rendering
 
@@ -60,6 +86,10 @@ Limits were reviewed on 2027-01-01 for two-layer, 1 oz FR-4. The values in `lib/
 
 ### Price estimates and upload
 
+Zodiac originals use 0.127 mm copper lines and spacing. The 20 percent allowance leaves 0.1016 mm. PCBWay and JLCPCB accept 0.10 mm. Elecrow requires Advanced PCB at 3 mil. OSH Park needs 0.1524 mm and a redesigned plate. Changing the mask to purple cannot make this set eligible. These service choices follow the template into remixes, the exported order settings and the receipt.
+
+The supplied tscircuit estimates use the December 22, 2026 JLCPCB table for one 1.6 mm ENIG design. Five cost an estimated $17.55 and 50 cost $54.04. Twelve separate designs cost $210.60 or $648.48 at those quantities. Confirm mask surcharges, shipping, duties and taxes. The order panel requests a quote for ten cards, a different stack or Elecrow Advanced. PCBWay shows its base rate before finish upgrades.
+
 The panel compares five or ten boards. Its USD estimates use published starting prices reviewed January 1, 2027. [PCBWay](https://www.pcbway.com/) starts at $5 per ten. [Elecrow](https://www.elecrow.com/) starts at $1 per five. [JLCPCB](https://jlcpcb.com/) starts at $2 per five. We count full batches and multiply the starting rate by the enclosing area divided by 100 cm² if that area exceeds 100 cm². This is a budgeting assumption. A board longer than 100 mm needs a size-specific quote even if it covers less than 100 cm².
 
 [OSH Park](https://oshpark.com/) uses $5 per square inch for three copies. The estimate uses the enclosing rectangle even for a coaster and rounds orders up to six or twelve. The published production times exclude delivery. Confirm the exact board, mask, finish, shipping, tax and delivery date with the shop before paying.
@@ -87,6 +117,8 @@ In a second shell, run the checks below. The browser checks write evidence under
 ```sh
 node --import tsx scripts/pcb-art-marketplace.mjs
 node --import tsx scripts/pcb-art-marketplace.mjs --webkit-handoffs
+node --import tsx scripts/pcb-art-marketplace.mjs --editions
+node --import tsx scripts/pcb-art-marketplace.mjs --webkit --editions
 node scripts/pcb-art-mobile.mjs
 node scripts/pcb-art-coverage.mjs
 node --import tsx scripts/pcb-art-browser.mjs --gallery
@@ -106,4 +138,4 @@ node scripts/pcb-art-lighthouse.mjs
 BASE=http://127.0.0.1:3598 node scripts/scenes.test.mjs
 ```
 
-To rebuild the posters and social cards, use `node --import tsx scripts/pcb-art-assets.mjs`. Use `--landmarks-only` for the three matte black WebGL poster sets. Inspect all eight plates, their responsive variants and each 1200 by 630 social card. Record the reviewed SHA-256 values and date in the PCB Art Studio entry of `data/3d-models-registry.json` before running `npm run verify:integrity`.
+To rebuild the original five posters and three landmark sets, use `node --import tsx scripts/pcb-art-assets.mjs`. Use `--landmarks-only` for the three matte black WebGL poster sets or follow the template steps above for new editions. Inspect the responsive variants and each 1200 by 630 social card before updating the registry.

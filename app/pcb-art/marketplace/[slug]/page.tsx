@@ -8,6 +8,7 @@ import { base, pageInfo } from "@/lib";
 import {
   originals,
   originalPath,
+  zodiacSet,
   findOriginal,
   marketPath,
   originator,
@@ -34,7 +35,11 @@ export default async function OriginalPage({ params }: Props) {
   const item = findOriginal((await params).slug);
   if (!item) notFound();
   const work = printFor(item);
-  const next = originals[(originals.indexOf(item) + 1) % originals.length];
+  const seriesIndex = zodiacSet.findIndex((slot) => slot.item === item);
+  const next =
+    (seriesIndex >= 0 &&
+      zodiacSet[(seriesIndex + 1) % zodiacSet.length].item) ||
+    originals[(originals.indexOf(item) + 1) % originals.length];
   return (
     <div className="wrap artMarket artDetail">
       <Schema path={originalPath(item)} objects={[printSchema(item, base)]} />
@@ -42,7 +47,14 @@ export default async function OriginalPage({ params }: Props) {
         {item.name}
       </Breadcrumb>
       <DetailIntro
-        context={<div className="artByline">{originator}</div>}
+        context={
+          <div className="artByline">
+            {originator}
+            {item.zodiac && (
+              <span> · Card {String(seriesIndex + 1).padStart(2, "0")}</span>
+            )}
+          </div>
+        }
         title={
           <>
             {item.name}
@@ -66,7 +78,12 @@ export default async function OriginalPage({ params }: Props) {
           </ActionLink>
         </div>
         <p className="artSpec">{work.label}</p>
-        {item.archive?.mask === "Blue" && (
+        <div className="artEdition">
+          <span className="artEditionBadge">Numbered edition</span>
+          <span aria-label="Sample edition number">07 / 100</span>
+          <small>Example only. Add your own number on the back.</small>
+        </div>
+        {item.archive?.mask === "Blue" && work.mask !== "Blue" && (
           <p className="artColor">
             Blue shown. The 3D preview and order settings use matte black.
           </p>
@@ -74,14 +91,16 @@ export default async function OriginalPage({ params }: Props) {
       </DetailIntro>
       <div className="artBuild">
         <section className="artFacts">
-          <h2>Board specs</h2>
+          <h2>What’s on it</h2>
           <Specs
             rows={[
+              ["Format", work.format],
               ["Dimensions", work.w + " × " + work.h + " mm"],
               ["Solder mask", work.mask],
               ["Surface finish", work.finish],
               ["Silkscreen", work.silk],
               ["Copper layers", "2 · 1 oz each"],
+              ["Personalize", work.slots],
               ["Thickness", work.thickness + " mm FR-4"],
               [
                 "Design rules",
@@ -91,6 +110,7 @@ export default async function OriginalPage({ params }: Props) {
               ],
             ]}
           />
+          {item.code && <p>Printed series code · {item.code}</p>}
           {item.archive ? (
             <p>
               Download the original KiCad Gerbers here. The studio exports a
@@ -110,6 +130,7 @@ export default async function OriginalPage({ params }: Props) {
       </div>
       <SectionNav label="Browse original designs" wrap>
         <a href={marketPath}>All designs</a>
+        {item.zodiac && <a href={marketPath + "#zodiac"}>Zodiac Card Set</a>}
         <a href={originalPath(next)}>
           Next · {next.name} <PcbIcon name="arrow" size={16} />
         </a>

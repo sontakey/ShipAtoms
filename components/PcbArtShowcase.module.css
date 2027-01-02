@@ -209,3 +209,51 @@
     padding: 24px 18px;
   }
 }
+
+.showcase .lead .copy p {
+  margin-bottom: 14px;
+}
+.countdown {
+  display: flex;
+  color: #16513e;
+  align-items: center;
+  gap: 10px;
+  font: 500 clamp(12px, 1vw, 14px)/1.55 var(--mono);
+  margin: 0 0 20px;
+}
+.countdown::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: #bd5531;
+  box-shadow: 4px -3px #efaa7c;
+}
+.countdown time {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px 16px;
+  align-items: baseline;
+}
+.countdown strong {
+  font-weight: 600;
+  color: #732d18;
+  font-variant-numeric: tabular-nums;
+}
+.hero img {
+  height: 83%;
+  top: 3%;
+  transform: perspective(980px) rotateX(8deg) rotateZ(8deg);
+}
+@media (max-width: 800px) {
+  .hero img {
+    height: 79%;
+    top: 4%;
+  }
+  .hero span {
+    font-size: 11px;
+  }
+  .countdown {
+    letter-spacing: -0.025em;
+  }
+}

@@ -1184,6 +1184,13 @@ main .pcbApp .pcbFab .btn:hover { background: var(--lime); }
   }
   .pcbRates strong { font-size: 13px; }
 }
+@container (width < 305px) {
+  .pcbRates button {
+    min-height: 44px;
+    padding-block: 5px;
+    row-gap: 2px;
+  }
+}
 .pcbSheet {
   position: fixed;
   margin: auto;
@@ -2132,4 +2139,96 @@ main .pcbApp .pcbFab .btn:hover { background: var(--lime); }
       padding-inline: 4px;
     }
   }
+}
+
+/* The label and its ink choice stay together above the mobile keyboard. */
+.pcbSlot .pcbField {
+  min-width: 0;
+}
+.pcbSlot .pcbField > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pcbSlot .pcbField small {
+  margin: 0;
+  font: 12px/1.4 var(--mono);
+}
+.pcbSlot .seg {
+  margin-top: 7px;
+}
+.pcbSlot input {
+  min-width: 0;
+  scroll-margin-block: 12px 90px;
+}
+.pcbSlot > small {
+  margin-top: 7px;
+}
+.pcbLiveCheck {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  color: var(--green);
+  font: 500 12px/1.5 var(--mono);
+  margin-block: 10px 15px;
+}
+.pcbLiveCheck svg {
+  flex: none;
+}
+.pcbLiveCheck[data-error="true"] {
+  color: light-dark(#8e341f, #ffc493);
+}
+.pcbElements {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.pcbElements button {
+  min-height: 46px;
+  min-width: 44px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font: 500 14px/1.25 var(--sans);
+  text-align: left;
+  color: var(--dim);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--line);
+  border-radius: 0;
+}
+.pcbElements button[aria-pressed="true"] {
+  border-inline-start-color: var(--green);
+  color: var(--green);
+  background: var(--selected);
+  font-weight: 650;
+}
+.pcbElements span {
+  display: grid;
+  width: 15px;
+  flex: none;
+}
+.pcbApp .pcbExtraType summary {
+  min-height: 46px;
+  font-size: 14px;
+}
+.pcbApp .pcbExtraType {
+  margin-top: 14px;
+}
+.pcbApp .pcbPreset[aria-pressed="true"] {
+  border-radius: 0;
+  box-shadow: inset 3px 0 var(--green);
+}
+.pcbApp .pcbPreset[aria-pressed="true"] .pcbTileLabel {
+  font-weight: 700;
+}
+.pcbPanel .pcbOriginals + .seg {
+  margin-bottom: 12px;
+}
+.pcbSlot + .pcbSlot {
+  margin-top: 16px;
 }

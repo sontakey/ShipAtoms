@@ -1,11 +1,14 @@
 import {
   initial,
   templates,
+  formatName,
+  geometry,
   masks,
   samples,
   presets,
   type Design,
 } from "./design";
+import { designName, slotsFor, templateFor } from "./templates";
 import type { Artwork } from "./artwork";
 
 const SITE = "https://shipatoms.com";
@@ -78,6 +81,10 @@ const fields = [
   "cropY",
   "engraving",
   "clipCorners",
+  "templateId",
+  "inscriptions",
+  "inks",
+  "toggles",
 ] as const satisfies readonly (keyof Design)[];
 export const textLimits = { title: 80, subtitle: 100, lines: 240, qr: 300 };
 export function cleanText(s: string) {
@@ -96,6 +103,8 @@ export function restoreDesign(value: unknown): Design {
     if (!Object.hasOwn(data, key)) continue;
     const v = data[key];
     if (typeof v !== typeof initial[key]) throw Error("Invalid field.");
+    if (typeof v === "object" && (!v || Array.isArray(v)))
+      throw Error("Invalid personalization.");
     if (typeof v === "number") {
       if (key === "thin") {
         if (![0.8, 1, 1.6].includes(v)) throw Error("Invalid thickness.");
@@ -106,7 +115,10 @@ export function restoreDesign(value: unknown): Design {
       }
     }
     if (typeof v === "string") {
-      if (key in choices) {
+      if (key === "templateId") {
+        if (v && !templateFor({ templateId: v }))
+          throw Error("Unknown art template.");
+      } else if (key in choices) {
         if (!choices[key as keyof typeof choices].includes(v))
           throw Error("Unknown finish or option.");
       } else if (
@@ -116,6 +128,48 @@ export function restoreDesign(value: unknown): Design {
         throw Error("Invalid text.");
     }
     Object.assign(d, { [key]: v });
+  }
+  const spec = templateFor(d);
+  if (
+    spec &&
+    (d.template !== (spec.outline === "rounded" ? 5 : 3) ||
+      d.sample !== (spec.sample ?? 0) ||
+      d.bites ||
+      d.mark ||
+      d.qr ||
+      d.title ||
+      d.subtitle ||
+      d.lines ||
+      d.clipCorners !== (spec.outline === "chamfer"))
+  )
+    throw Error("Settings do not match this art template.");
+  for (const [id, on] of Object.entries(d.toggles)) {
+    if (typeof on !== "boolean" || !spec?.elements.some((e) => e.id === id))
+      throw Error("Unknown template element.");
+  }
+  if (Object.keys(d.inscriptions).length || Object.keys(d.inks).length) {
+    const { w, h } = geometry(d);
+    const slots = slotsFor(d, w, h);
+    for (const [id, value] of Object.entries(d.inscriptions)) {
+      const slot = slots.find((s) => s.id === id);
+      if (
+        !slot ||
+        typeof value !== "string" ||
+        value.length > slot.max_chars ||
+        cleanText(value) !== value ||
+        /[\x00-\x1f]/.test(value)
+      )
+        throw Error("Invalid lettering.");
+    }
+    for (const [id, value] of Object.entries(d.inks)) {
+      const slot = slots.find((s) => s.id === id);
+      if (
+        !slot ||
+        (slot.fixed_ink && value !== slot.ink) ||
+        (value !== "ink" && value !== "gold")
+      )
+        throw Error("Unknown lettering material.");
+    }
   }
   return d;
 }
@@ -157,7 +211,10 @@ export function encodeDesign(d: Design) {
   const base = presets[d.template],
     diff: unknown[] = [];
   fields.forEach((key, i) => {
-    if (d[key] !== base[key]) diff.push(i, d[key]);
+    const value = d[key];
+    if (typeof value === "object") {
+      if (Object.keys(value).length) diff.push(i, value);
+    } else if (value !== base[key]) diff.push(i, value);
   });
   return (
     "v2" +
@@ -170,7 +227,7 @@ export function encodeDesign(d: Design) {
 export function parseDesign(code: string): Design {
   if (!code || typeof code !== "string" || code.length > 4096)
     throw Error("Invalid design link.");
-  const v2 = /^v2([0-4])(?:_([a-zA-Z0-9_-]+))?$/.exec(code);
+  const v2 = /^v2([0-5])(?:_([a-zA-Z0-9_-]+))?$/.exec(code);
   if (v2 && !v2[2]) return { ...presets[+v2[1]] };
   const value = JSON.parse(
     new TextDecoder("utf8", { fatal: true }).decode(unpack(v2 ? v2[2] : code)),
@@ -204,8 +261,8 @@ export function decodeDesign(code: string | null | undefined) {
 }
 
 export function designSummary(d: Design) {
-  const template = templates[d.template];
-  const label = d.title.trim() || template;
+  const template = formatName(d);
+  const label = designName(d) || template;
   const title =
     label + " · " + d.mask + " & " + d.finish + " PCB Art | ShipAtoms";
   const description =
@@ -255,7 +312,7 @@ export function xShareIntentUrl(d: Design, origin = SITE, code?: string) {
     " and " +
     d.finish +
     " " +
-    templates[d.template].toLowerCase() +
+    formatName(d).toLowerCase() +
     " in @ShipAtoms PCB Art Studio. Spin it in 3D or make it yours.";
   return "https://x.com/intent/tweet?" + new URLSearchParams({ text, url });
 }

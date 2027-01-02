@@ -2,7 +2,7 @@ import { zipSync, strToU8 } from "fflate";
 import {
   type Board,
   type Point,
-  templates,
+  formatName,
   METAL,
   COVERED,
   GLASS,
@@ -13,6 +13,7 @@ import {
   copiesFor,
   defaultFab,
   processFor,
+  serviceFor,
   rulesVersion,
   type Fab,
   type Batch,
@@ -25,7 +26,7 @@ export function settings(
   batch?: Batch,
 ) {
   return (
-    templates[d.template] +
+    formatName(d) +
     " / " +
     w +
     " x " +
@@ -41,7 +42,8 @@ export function settings(
     " silk / " +
     copiesFor(fab, batch) +
     " copies / " +
-    fab
+    fab +
+    (serviceFor(fab, d) === "advanced" ? " Advanced PCB" : "")
   );
 }
 // The router follows the centre of the thin stroke. Two semicircles
@@ -61,7 +63,7 @@ function slotOutline({ x, y, slot, r }: Board["holes"][number]): Point[] {
 export function archive(b: JobBoard, fab: Fab = defaultFab, batch?: Batch) {
   if (b.errors.length) throw Error(b.errors.join(" "));
   const { cells, W, H, h, holes, outline } = b;
-  const routed = processFor(fab, b.d.mask).slotFile === "outline";
+  const routed = processFor(fab, b.d.mask, b.d).slotFile === "outline";
   const cuts = holes.filter((p) => p.slot && routed);
   const drills = holes.filter((p) => !p.slot || !routed);
   const files: Record<string, Uint8Array> = {};
@@ -107,9 +109,9 @@ export function archive(b: JobBoard, fab: Fab = defaultFab, batch?: Batch) {
     save(name, head + defs + body + "M02*");
   }
   layer("F_Cu.gtl", [METAL, COVERED], 1.8);
-  layer("B_Cu.gbl", [], 1.8);
+  layer("B_Cu.gbl", [METAL, COVERED], 1.8, b.backCells);
   layer("F_Mask.gts", [METAL, GLASS], 2);
-  layer("B_Mask.gbs", [GLASS], 2);
+  layer("B_Mask.gbs", [METAL, GLASS], 2, b.backCells);
   layer("F_Silkscreen.gto", [INK]);
   layer("B_Silkscreen.gbo", b.backInk ? [1] : [], 0, b.backInk);
   save(

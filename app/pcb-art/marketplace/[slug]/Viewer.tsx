@@ -13,9 +13,13 @@ const LiveBoard = dynamic(() => import("../LiveBoard"), {
 
 export default function Viewer({ work }: { work: Print }) {
   const { item } = work;
-  const items = item.archive
-    ? ["Front", "Angle", "3D", "Light sweep"]
-    : ["Render", "3D"];
+  const items = [
+    "Face",
+    "Back",
+    "3D",
+    ...(item.sweep ? ["Light sweep"] : []),
+    "Angle",
+  ];
   const [index, select] = useState(0);
   const view = items[index];
   const video = useRef<HTMLVideoElement>(null);
@@ -37,16 +41,31 @@ export default function Viewer({ work }: { work: Print }) {
     };
   }, [view]);
   return (
-    <div className="artViewer">
-      <div className="artMat" data-view={view} data-tone={item.tone}>
+    <figure className="artViewer">
+      <div
+        className="artMat"
+        data-view={view}
+        data-tone={item.tone}
+        data-photo={!!item.sweep || !!item.photoAngle}
+      >
         {view === "3D" ? (
           <LiveBoard work={work} />
+        ) : view === "Back" || (view === "Face" && !item.archive) ? (
+          <img
+            className="artPrint"
+            data-landmark={view === "Back" && !!item.zodiac}
+            width={1180}
+            height={920}
+            src={view === "Back" ? work.back : originalImage(item)}
+            decoding="async"
+            alt={(view === "Back" ? "Back of " : "Face of ") + item.name}
+          />
         ) : view === "Angle" ? (
           <img
             className="artMacro"
             width="1600"
             height="1200"
-            src={originalImage(item, "angled")}
+            src={item.archive ? originalImage(item, "angled") : work.front}
             alt={"Angled detail of " + work.alt}
           />
         ) : view === "Light sweep" && !error ? (
@@ -71,15 +90,20 @@ export default function Viewer({ work }: { work: Print }) {
           </span>
         )}
       </div>
-      <ChoiceStrip
-        label="Board view"
-        items={items}
-        value={index}
-        onChange={(i) => {
-          setError(false);
-          select(i);
-        }}
-      />
-    </div>
+      <figcaption>
+        <span aria-live="polite">
+          Fig. {String(index + 1).padStart(2, "0")} {view}
+        </span>
+        <ChoiceStrip
+          label="Board view"
+          items={items}
+          value={index}
+          onChange={(i) => {
+            setError(false);
+            select(i);
+          }}
+        />
+      </figcaption>
+    </figure>
   );
 }

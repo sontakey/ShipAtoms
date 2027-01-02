@@ -1,15 +1,26 @@
-import { geometry, masks, pitch, type LetterBox } from "./design";
+import {
+  geometry,
+  masks,
+  pitch,
+  COVERED,
+  METAL,
+  GLASS,
+  INK,
+  type LetterBox,
+} from "./design";
+import { hasText, templateFor } from "./templates";
 import { signatureLetters } from "./signature";
-import { etchAllowance, processFor, type Fab } from "./fabricators";
+import { etchAllowance, processFor, serviceFor, type Fab } from "./fabricators";
 import type { JobBoard } from "./gerber";
-import type { Checks, CheckId } from "./checks";
+import { Checks, type CheckId } from "./checks";
 
 export type Films = { copper: Uint8Array; mask: Uint8Array; ink: Uint8Array };
 const mm = (n: number) => +n.toFixed(4) + " mm";
 const atLeast = (n: number, min: number) => n + 1e-6 >= min;
 
 export function checkProcess(checks: Checks, b: JobBoard, fab: Fab) {
-  const p = processFor(fab, b.d.mask);
+  const p = processFor(fab, b.d.mask, b.d);
+  const service = serviceFor(fab, b.d);
   const { w, h, thickness, d } = b;
   const [min, short, long] = p.size;
   checks.test(
@@ -44,6 +55,23 @@ export function checkProcess(checks: Checks, b: JobBoard, fab: Fab) {
       "finish",
       "failed",
       "Choose a listed mask and surface finish.",
+    );
+  else if (service === "unavailable")
+    checks.record(
+      "finish",
+      "failed",
+      fab +
+        " needs " +
+        mm(p.trace) +
+        " lines. This artwork uses " +
+        mm(templateFor(d)!.rules!.min_copper_width_mm) +
+        ". Choose a different shop.",
+    );
+  else if (service === "advanced")
+    checks.record(
+      "finish",
+      "warning",
+      "Choose Elecrow Advanced PCB. The fine copper lines require the advanced service.",
     );
   else if (
     fab === "OSH Park" &&
@@ -131,7 +159,7 @@ export function checkFilms(
   front: Films,
   back: Films,
 ) {
-  const p = processFor(fab, b.d.mask);
+  const p = processFor(fab, b.d.mask, b.d);
   const { W, H, d, holes } = b;
   const { edge } = geometry(d);
   const pads = holes.filter((h) => h.pad);
@@ -148,6 +176,18 @@ export function checkFilms(
   let overlaps = false,
     adjacent = false;
   const half = pitch / 2;
+  const reserve = templateFor(d)?.nfc_keepout_mm;
+  let inReserve = false;
+  for (let k = 0; k < front.mask.length; k++) {
+    const clear = front.mask[k] && !front.copper[k];
+    if (clear && back.ink[k]) overlaps = true;
+    if (!!clear !== !!(back.mask[k] && !back.copper[k]))
+      checks.record(
+        "B_Mask.gbs",
+        "failed",
+        "A back opening does not line up with the front window.",
+      );
+  }
   for (const film of [front, back]) {
     const cu = measureRuns(film.copper, W);
     copper = Math.min(copper, cu.line);
@@ -167,6 +207,16 @@ export function checkFilms(
       // Conservative distance from every point of the square to the
       // perimeter, allowing 5 microns for the polygonal router contour.
       edgeGap = Math.min(edgeGap, edge(x, y) - half * Math.SQRT2 - 0.005);
+      if (
+        film === back &&
+        metal &&
+        reserve &&
+        x + half > reserve.x &&
+        x - half < reserve.x + reserve.w &&
+        y + half > reserve.y &&
+        y - half < reserve.y + reserve.h
+      )
+        inReserve = true;
       if (silk) {
         if (opening) overlaps = true;
         if (
@@ -197,6 +247,12 @@ export function checkFilms(
     }
   }
 
+  if (inReserve)
+    checks.record(
+      "design",
+      "failed",
+      "Move back copper outside the reserved area.",
+    );
   let toolEdge = Infinity,
     spacing = Infinity,
     ring = Infinity;
@@ -362,9 +418,24 @@ export function checkFilms(
     "Thicken the stroke or increase the type size.",
   );
   let height = Infinity;
-  for (const box of b.letters)
-    height = Math.min(height, printedHeight(front.ink, W, box));
-  if ((d.title + d.subtitle + d.lines).trim() && !b.letters.length) height = 0;
+  for (const box of b.letters) {
+    const side = box.rear ? back : front;
+    height = Math.min(
+      height,
+      printedHeight(box.metal ? side.copper : side.ink, W, box),
+    );
+  }
+  if (
+    hasText(d) &&
+    (
+      d.title +
+      d.subtitle +
+      d.lines +
+      Object.values(d.inscriptions).join("")
+    ).trim() &&
+    !b.letters.length
+  )
+    height = 0;
   if (d.mark)
     for (const box of signatureLetters(W, H, d.template))
       height = Math.min(height, printedHeight(back.ink, W, box));
@@ -415,3 +486,28 @@ export function checkFilms(
         : "No copper squares meet only at a corner.",
     );
 }
+
+// Fast feedback during editing. File readback and hashing deliberately
+// remain separate and cannot be satisfied by an in-memory preview.
+export function inspectPreview(b: JobBoard, fab: Fab) {
+  const checks = new Checks();
+  checkProcess(checks, b, fab);
+  function films(cells: Uint8Array, back = false): Films {
+    const copper = new Uint8Array(cells.length),
+      mask = new Uint8Array(cells.length),
+      ink = new Uint8Array(cells.length);
+    for (let i = 0; i < cells.length; i++) {
+      const c = cells[i];
+      if (c === METAL || c === COVERED) copper[i] = 1;
+      if (c === METAL || c === GLASS) mask[i] = 1;
+      if (back ? b.backInk?.[i] : c === INK) ink[i] = 1;
+    }
+    return { copper, mask, ink };
+  }
+  checkFilms(checks, b, fab, films(b.cells), films(b.backCells, true));
+  const issues = checks
+    .list()
+    .filter((c) => c.status === "failed" || c.status === "warning");
+  return { fab, issues };
+}
+export type PlacementReview = ReturnType<typeof inspectPreview>;

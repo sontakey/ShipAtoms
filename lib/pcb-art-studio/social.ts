@@ -1,3 +1,4 @@
+import { hasText, designName } from "./templates";
 import { join } from "node:path";
 import { readFileSync } from "node:fs";
 import sharp from "sharp";
@@ -9,7 +10,7 @@ import {
   GLASS,
   METAL,
   INK,
-  templates,
+  formatName,
   samples,
   slugs,
   type Design,
@@ -27,10 +28,7 @@ const photoWidth = 768,
 // the actual CAM plane and its bevel and drill walls. No user markup, fonts
 // from the host, or remote images enter the SVG.
 async function project(d: Design, art?: Artwork) {
-  const b = compose(
-    { design: d, art },
-    d.title || d.subtitle || d.lines ? silkFont() : undefined,
-  );
+  const b = compose({ design: d, art }, hasText(d) ? silkFont() : undefined);
   const { w, h, thickness, holes } = b;
   const { c, s, z, nx, ny, nz, D, rx, rz, dx, dy, dz, halfWidth, halfHeight } =
     studioProjection(b);
@@ -183,7 +181,8 @@ const captions: Record<string, [string, string, string]> = {
 };
 export async function artworkCard(d: Design, art?: Artwork, name?: string) {
   const { w, h, thickness } = geometry(d);
-  const preset = !art && encodeDesign(d) === "v2" + d.template;
+  const preset =
+    d.template < 5 && !art && encodeDesign(d) === "v2" + d.template;
   const photo = preset
     ? await sharp(
         join(
@@ -197,8 +196,8 @@ export async function artworkCard(d: Design, art?: Artwork, name?: string) {
         .toBuffer()
     : await project(d, art);
   const heading = name ? captions[name] : undefined;
-  const label = d.title.trim() || (art ? "Custom artwork" : samples[d.sample]);
-  const sub = templates[d.template];
+  const label = designName(d) || (art ? "Custom artwork" : samples[d.sample]);
+  const sub = formatName(d);
   const details =
     d.mask + "  /  " + (d.finish === "ENIG Gold" ? "ENIG Gold" : "HASL Silver");
   const text = heading

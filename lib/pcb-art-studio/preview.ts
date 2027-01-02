@@ -1,3 +1,5 @@
+import { inspectPreview, type PlacementReview } from "./dfm";
+import { hasText } from "./templates";
 import { compose, type Draft } from "./artwork";
 import { geometry } from "./design";
 import { studioFont } from "./render";
@@ -8,6 +10,7 @@ export type PreviewFrame = {
   draft: Draft;
   b: ReturnType<typeof compose>;
   maps?: PlateMaps;
+  review?: PlacementReview;
 };
 type Request = PreviewJob & {
   ready: (p: PreviewFrame) => void;
@@ -24,11 +27,17 @@ export function previewQueue() {
   let sync = typeof Worker === "undefined";
 
   async function local(request: Request) {
-    const { draft } = request,
-      { title, subtitle, lines } = draft.design;
+    const { draft } = request;
     try {
-      const font = title || subtitle || lines ? await studioFont() : undefined;
-      if (!request.cancelled) request.ready({ draft, b: compose(draft, font) });
+      const font = hasText(draft.design) ? await studioFont() : undefined;
+      if (!request.cancelled) {
+        const b = compose(draft, font);
+        request.ready({
+          draft,
+          b,
+          review: request.fab ? inspectPreview(b, request.fab) : undefined,
+        });
+      }
     } catch {
       if (!request.cancelled) request.failed();
     }
@@ -40,7 +49,12 @@ export function previewQueue() {
       if (frame) {
         const { draft } = request;
         const { edge } = geometry(draft.design);
-        request.ready({ draft, b: { ...frame.board, edge }, maps: frame.maps });
+        request.ready({
+          draft,
+          b: { ...frame.board, edge },
+          maps: frame.maps,
+          review: frame.review,
+        });
       } else void local(request);
     }
     pump();
@@ -77,6 +91,7 @@ export function previewQueue() {
       worker.postMessage({
         draft: request.draft,
         mode: request.mode,
+        fab: request.fab,
       } satisfies PreviewJob);
     } catch {
       fallback();
@@ -89,9 +104,11 @@ export function previewQueue() {
       mode: PreviewJob["mode"] | "poster",
       ready: Request["ready"],
       failed: Request["failed"],
+      fab?: Request["fab"],
     ) {
       const request: Request = {
         draft,
+        fab,
         mode: mode === "poster" ? "files" : mode,
         ready,
         failed,

@@ -1,5 +1,12 @@
 import { engraving } from "./engravings";
 import { landmarkSamples, landmarkPosters } from "./landmarks";
+import {
+  artTemplates,
+  emptyPersonalization,
+  enabled,
+  templateFor,
+} from "./templates";
+import { contour, readPlate } from "./plates";
 import { signature } from "./signature";
 import QRCode from "qrcode";
 export const templates = [
@@ -8,6 +15,7 @@ export const templates = [
   "Coaster",
   "Wall art",
   "Backlit lamp",
+  "Trading card",
 ];
 export const samples = [
   "Circuit wave",
@@ -31,6 +39,7 @@ export const masks = {
   Purple: "#582878",
 };
 export const initial = {
+  ...emptyPersonalization,
   template: 0,
   sample: 0,
   mask: "Black",
@@ -80,30 +89,47 @@ export const slugs = [
   "coaster",
   "wall-art",
   "backlit-lamp",
+  "trading-card",
 ];
 export const presets: Design[] = templates.map((_, template) => ({
   ...initial,
   template,
-  sample: template + 4,
+  sample: template === 5 ? 4 : template + 4,
   thin: template === 0 ? 0.8 : 1.6,
-  mask: ["Black", "Purple", "Green", "Blue", "Matte Black"][template],
+  mask: ["Black", "Purple", "Green", "Blue", "Matte Black", "Red"][template],
   finish: template === 3 ? "Lead-free HASL Silver" : "ENIG Gold",
   windows: template === 4,
   light: template === 4,
 }));
-// Landmark starters sit on the wall-art template at the board's real size.
-export const landmarkPresets: Design[] = [9, 10, 11].map((sample) => ({
+export function formatName(d: Design) {
+  return templateFor(d)?.outline === "die-cut"
+    ? "Ornament"
+    : templates[d.template];
+}
+// Plate IDs travel in the URL. Numeric starter positions are local to the
+// current catalogue, so adding a print cannot reinterpret a saved board.
+const personalized = artTemplates.map((t): Design => ({
   ...initial,
-  template: 3,
-  sample,
+  templateId: t.id,
+  template: t.outline === "rounded" ? 5 : 3,
+  sample: t.sample ?? 0,
   thin: 1.6,
-  width: 99,
-  height: sample === 9 ? 140 : 99,
-  clipCorners: true,
-  mask: "Matte Black",
+  mask: t.mask,
+  clipCorners: t.outline === "chamfer",
+  windows: t.elements.some((e) => e.bare),
+  ...(t.sample != null ? { width: t.size_mm[0], height: t.size_mm[1] } : {}),
 }));
-export const starterPresets: Design[] = [...presets, ...landmarkPresets];
-export const starterPosters = [...slugs, ...landmarkPosters];
+export const landmarkPresets = personalized.filter((d) => d.sample >= 9);
+export const starterPresets: Design[] = [
+  ...presets.slice(0, 5),
+  ...personalized,
+];
+export const starterPosters = [
+  ...slugs.slice(0, 5),
+  ...artTemplates.map((t) =>
+    t.sample != null ? landmarkPosters[t.sample - 9] : t.id,
+  ),
+];
 
 export type Point = [number, number];
 export const pitch = 0.2;
@@ -140,13 +166,17 @@ function routNotch(path: Point[], cx: number, cy: number) {
   path.splice(from.index + 1, to.index - from.index, ...arc);
 }
 export function geometry(d: Design) {
-  const [w, h] = [
-    [85, 55],
-    [75, 95],
-    [d.diameter, d.diameter],
-    [d.width, d.height],
-    [120, 160],
-  ][d.template];
+  const spec = templateFor(d);
+  const [w, h] =
+    spec?.size_mm ??
+    [
+      [85, 55],
+      [75, 95],
+      [d.diameter, d.diameter],
+      [d.width, d.height],
+      [120, 160],
+      [63, 88],
+    ][d.template];
   const thickness = d.thin;
   const holes: {
     x: number;
@@ -157,6 +187,13 @@ export function geometry(d: Design) {
   }[] = [];
   function drill(x: number, y: number, r = 1.6, slot = 0, pad = false) {
     holes.push({ x, y, r, slot, pad });
+  }
+  if (spec?.outline === "die-cut") {
+    for (const p of spec.holes ?? []) {
+      const toggle = spec.elements.find((e) => e.id === p.id);
+      if (!toggle || enabled(d, toggle)) drill(p.x, p.y, p.r);
+    }
+    return { w, h, holes, thickness, ...contour(spec.id) };
   }
   if (!d.template && d.hole) drill(6, 6);
   if (d.template === 1) {
@@ -183,8 +220,9 @@ export function geometry(d: Design) {
         ? 8
         : 0;
   const outline: Point[] = [];
-  if (circle || !d.template) {
-    const r = circle ? w / 2 : 3;
+  const corner = d.template === 5 ? 2 : !d.template ? 3 : 0;
+  if (circle || corner) {
+    const r = circle ? w / 2 : corner;
     for (let j = 0; j < 4; j++)
       for (let i = 0; i <= 64; i++) {
         if (circle && j && i === 0) continue;
@@ -224,8 +262,8 @@ export function geometry(d: Design) {
       b = Math.min(y, h - y);
     const distance = circle
       ? w / 2 - Math.hypot(x - w / 2, y - h / 2)
-      : !d.template && a < 3 && b < 3
-        ? 3 - Math.hypot(a - 3, b - 3)
+      : corner && a < corner && b < corner
+        ? corner - Math.hypot(a - corner, b - corner)
         : Math.min(
             a,
             b,
@@ -297,6 +335,8 @@ function letteringMargin(bits: Uint8Array, W: number, H: number) {
 // Half-open cell bounds identify the lettering in the exported silk. The
 // validator reads the printed rows inside each box from the plotted files.
 export type LetterBox = {
+  rear?: boolean;
+  metal?: boolean;
   left: number;
   right: number;
   top: number;
@@ -307,15 +347,27 @@ export function board(
   image?: Uint8Array,
   text?: Uint8Array,
   letters: LetterBox[] = [],
+  backText?: Uint8Array,
 ) {
   const g = geometry(d),
     { w, h, holes, edge } = g,
-    W = w * 5,
-    H = h * 5;
-  image ??= engraving(d, W, H);
+    W = Math.round(w * 5),
+    H = Math.round(h * 5);
+  const spec = templateFor(d);
+  const plate = spec ? readPlate(spec, d, W, H) : undefined;
+  if (!plate) image ??= engraving(d, W, H);
   const keepout = d.wideMargin ? 0.9 : 0.65;
   const marginForInk = text ? letteringMargin(text, W, H) : undefined;
-  const backInk = d.mark ? signature(W, H, d.template) : undefined;
+  const backMargin = backText ? letteringMargin(backText, W, H) : undefined;
+  const rear = plate?.rear;
+  const backInk = d.mark
+    ? signature(W, H, d.template)
+    : rear || backText
+      ? new Uint8Array(W * H)
+      : undefined;
+  // Separate reverse copper and openings from the mirrored ink stencil.
+  const backCells = new Uint8Array(W * H);
+  const reserve = spec?.nfc_keepout_mm;
   const cells = new Uint8Array(W * H),
     errors: string[] = [],
     warnings: string[] = [];
@@ -362,7 +414,7 @@ export function board(
         header
       ) {
         if (code) collision = true;
-        if (text?.[k]) trim = true;
+        if (text?.[k] || backText?.[k]) trim = true;
         if (
           header &&
           (Math.hypot(x - 6.4, y - 11) < 0.55 ||
@@ -376,103 +428,107 @@ export function board(
         } else if (e >= 0) counts[MASK]++;
         continue;
       }
-      const u = (((x - w / 2) / Math.min(w, h)) * 100) / d.scale,
-        v = (((y - h / 2) / Math.min(w, h)) * 100) / d.scale;
-      const r = !image || d.shape === "Circle" ? Math.hypot(u, v) : 0;
-      let n = image?.[k] ?? 0;
-      if (!image) {
-        if (d.sample === 0) {
-          const t =
-            (v +
-              0.12 * Math.sin(6 * u + 2 * v) +
-              0.055 * Math.sin(9 * u - 3 * v)) *
-            29;
-          n =
-            Math.abs(t) < 7 &&
-            Math.abs(u) < 0.72 &&
-            Math.abs(t - Math.round(t)) < 0.15
-              ? Math.round(t) % 4 === 0
-                ? 255
-                : 175
-              : Math.abs(t) < 9
-                ? 90
-                : 0;
-          if (Math.hypot(u - 0.42, v + 0.26) < 0.092) n = 175;
-        } else if (d.sample === 1)
-          n =
-            r < 0.145
-              ? 180
-              : r < 0.19
-                ? 85
-                : r < 0.44 && Math.cos(Math.atan2(v, u) * 32 + r * 12) > 0.1
-                  ? r > 0.39
-                    ? 255
-                    : 180
+      let c = plate?.cells[k] ?? MASK;
+      if (!plate) {
+        const u = (((x - w / 2) / Math.min(w, h)) * 100) / d.scale,
+          v = (((y - h / 2) / Math.min(w, h)) * 100) / d.scale;
+        const r = !image || d.shape === "Circle" ? Math.hypot(u, v) : 0;
+        let n = image?.[k] ?? 0;
+        if (!image) {
+          if (d.sample === 0) {
+            const t =
+              (v +
+                0.12 * Math.sin(6 * u + 2 * v) +
+                0.055 * Math.sin(9 * u - 3 * v)) *
+              29;
+            n =
+              Math.abs(t) < 7 &&
+              Math.abs(u) < 0.72 &&
+              Math.abs(t - Math.round(t)) < 0.15
+                ? Math.round(t) % 4 === 0
+                  ? 255
+                  : 175
+                : Math.abs(t) < 9
+                  ? 90
                   : 0;
-        else if (d.sample === 2) {
-          const row = [
-            "001000100",
-            "000101000",
-            "011111110",
-            "110111011",
-            "111111111",
-            "101111101",
-            "101000101",
-            "001101100",
-          ][Math.floor(v * 11 + 4)];
-          n =
-            row?.[Math.floor(u * 11 + 4.5)] === "1"
-              ? 180
-              : Math.abs(v) < 0.38 && Math.abs(u) < 0.42
-                ? 80
-                : 0;
-        } else
-          n =
-            v > 0.14 + 0.09 * Math.cos(13 * u)
-              ? 0
-              : v > -0.03 + 0.1 * Math.sin(11 * u)
-                ? 90
-                : v > -0.13 + 0.12 * Math.sin(16 * u)
-                  ? 170
-                  : Math.hypot(u - 0.18, v + 0.31) < 0.11
-                    ? 255
-                    : 75;
+            if (Math.hypot(u - 0.42, v + 0.26) < 0.092) n = 175;
+          } else if (d.sample === 1)
+            n =
+              r < 0.145
+                ? 180
+                : r < 0.19
+                  ? 85
+                  : r < 0.44 && Math.cos(Math.atan2(v, u) * 32 + r * 12) > 0.1
+                    ? r > 0.39
+                      ? 255
+                      : 180
+                    : 0;
+          else if (d.sample === 2) {
+            const row = [
+              "001000100",
+              "000101000",
+              "011111110",
+              "110111011",
+              "111111111",
+              "101111101",
+              "101000101",
+              "001101100",
+            ][Math.floor(v * 11 + 4)];
+            n =
+              row?.[Math.floor(u * 11 + 4.5)] === "1"
+                ? 180
+                : Math.abs(v) < 0.38 && Math.abs(u) < 0.42
+                  ? 80
+                  : 0;
+          } else
+            n =
+              v > 0.14 + 0.09 * Math.cos(13 * u)
+                ? 0
+                : v > -0.03 + 0.1 * Math.sin(11 * u)
+                  ? 90
+                  : v > -0.13 + 0.12 * Math.sin(16 * u)
+                    ? 170
+                    : Math.hypot(u - 0.18, v + 0.31) < 0.11
+                      ? 255
+                      : 75;
+        }
+        if (d.contrast !== 100)
+          n = Math.max(0, Math.min(255, 128 + ((n - 128) * d.contrast) / 100));
+        if (d.invert) n = 255 - n;
+        c =
+          n < d.low
+            ? MASK
+            : d.bands >= 4 && n < d.mid
+              ? COVERED
+              : d.bands >= 3 && n >= d.high
+                ? d.windows
+                  ? GLASS
+                  : INK
+                : METAL;
+        // Carve 0.4 mm bands in the plate before adding labels and hardware.
+        // Highlights stay solid and lettering never inherits this texture.
+        if (d.engraving !== "Solid" && (c === METAL || c === COVERED)) {
+          const pitchCells = 7;
+          const hatch = (i + j) % pitchCells < 2;
+          const cross =
+            d.engraving === "Crosshatch" &&
+            (i - j + H * pitchCells) % pitchCells < 2;
+          if (hatch || cross) c = MASK;
+        }
+        if (
+          (d.template === 2 && d.ring && e > 1 && e < 1.6) ||
+          (d.shape === "Frame" && e < 1.6 && e > 1) ||
+          (d.shape === "Corners" &&
+            e < 2 &&
+            e > 1 &&
+            Math.min(x, w - x) + Math.min(y, h - y) < 12) ||
+          (d.shape === "Circle" &&
+            Math.abs(r - 0.31) * Math.min(w, h) < 0.35) ||
+          (d.shape === "Line" && Math.abs(v - 0.27) < 0.006)
+        )
+          c = METAL;
       }
-      if (d.contrast !== 100)
-        n = Math.max(0, Math.min(255, 128 + ((n - 128) * d.contrast) / 100));
-      if (d.invert) n = 255 - n;
-      let c =
-        n < d.low
-          ? MASK
-          : d.bands >= 4 && n < d.mid
-            ? COVERED
-            : d.bands >= 3 && n >= d.high
-              ? d.windows
-                ? GLASS
-                : INK
-              : METAL;
-      // Carve 0.4 mm bands in the plate before adding labels and hardware.
-      // Highlights stay solid and lettering never inherits this texture.
-      if (d.engraving !== "Solid" && (c === METAL || c === COVERED)) {
-        const pitchCells = 7;
-        const hatch = (i + j) % pitchCells < 2;
-        const cross =
-          d.engraving === "Crosshatch" &&
-          (i - j + H * pitchCells) % pitchCells < 2;
-        if (hatch || cross) c = MASK;
-      }
-      if (
-        (d.template === 2 && d.ring && e > 1 && e < 1.6) ||
-        (d.shape === "Frame" && e < 1.6 && e > 1) ||
-        (d.shape === "Corners" &&
-          e < 2 &&
-          e > 1 &&
-          Math.min(x, w - x) + Math.min(y, h - y) < 12) ||
-        (d.shape === "Circle" && Math.abs(r - 0.31) * Math.min(w, h) < 0.35) ||
-        (d.shape === "Line" && Math.abs(v - 0.27) < 0.006)
-      )
-        c = METAL;
-      if (text?.[k]) c = INK;
+      if (text?.[k]) c = text[k] === METAL ? METAL : INK;
       else if (marginForInk?.[k]) c = MASK;
       if (code && qr) {
         if (text?.[k]) trim = true;
@@ -486,8 +542,23 @@ export function board(
           qr.get(row, col);
         c = dark ? (d.mask === "White" ? INK : METAL) : MASK;
       }
-      if (c === GLASS && backInk?.[k]) c = MASK;
-      if (c)
+      let rev = backText?.[k] || (backMargin?.[k] ? MASK : (rear?.[k] ?? MASK));
+      if (rev === INK && backInk) backInk[k] = 1;
+      if (backInk?.[k]) rev = MASK;
+      if (
+        reserve &&
+        (rev === METAL || rev === COVERED) &&
+        x + pitch / 2 > reserve.x &&
+        x - pitch / 2 < reserve.x + reserve.w &&
+        y + pitch / 2 > reserve.y &&
+        y - pitch / 2 < reserve.y + reserve.h
+      ) {
+        if (backText?.[k]) trim = true;
+        rev = MASK;
+      }
+      if (c === GLASS && (backInk?.[k] || rev || backMargin?.[k])) c = MASK;
+      backCells[k] = c === GLASS ? GLASS : rev;
+      if (c || backCells[k] || backInk?.[k])
         clearance = Math.min(clearance, e - (Math.SQRT2 * pitch) / 2 - 0.005);
       cells[k] = c;
       counts[c]++;
@@ -499,6 +570,7 @@ export function board(
     );
   const copper = Math.min(
     minimumRun(cells, W, false),
+    minimumRun(backCells, W, false),
     ...holes.filter((p) => p.pad).map((p) => 0.9 - p.r),
   );
   const silk = Math.min(minimumRun(cells, W, true), backInk ? pitch : Infinity);
@@ -541,6 +613,7 @@ export function board(
     ...g,
     cells,
     backInk,
+    backCells,
     letters,
     W,
     H,

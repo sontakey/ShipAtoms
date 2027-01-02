@@ -4,14 +4,23 @@ import { build } from "esbuild";
 import { chromium } from "playwright";
 import { mkdirSync, writeFileSync } from "node:fs";
 import sharp from "sharp";
-import { slugs, presets, starterPosters } from "../lib/pcb-art-studio/design.ts";
+import {
+  slugs,
+  presets,
+  starterPosters,
+  starterPresets,
+} from "../lib/pcb-art-studio/design.ts";
 
+import { templateFor } from "../lib/pcb-art-studio/templates.ts";
+const editions = process.argv.includes("--editions");
 const landmarksOnly = process.argv.includes("--landmarks-only");
 
 const dir = "public/pcb-art";
 mkdirSync(dir + "/cards", { recursive: true });
 mkdirSync(dir + "/og", { recursive: true });
-const proof = "verification/pcb-art-v2";
+const proof = editions
+  ? ".cache/pcb-templates/webgl"
+  : "verification/pcb-art-v2";
 mkdirSync(proof, { recursive: true });
 const bundle = await build({
   stdin: {
@@ -28,8 +37,9 @@ const bundle = await build({
       const d={...starterPresets[i],...override};
       root.render(<Board active spec={boardToSpec(board(d))} ref={ref} enableRayTracing={false} posterAlt="PCB art" />);
     };
-    window.photo=async()=> {
-      const image=await ref.current.captureStudioPng({width:2048,height:1600,transparent:true,includeWordmark:false,reset:true});
+    window.photo=async(side)=> {
+      if(side) ref.current.resetView(side);
+      const image=await ref.current.captureStudioPng({width:2048,height:1600,transparent:true,includeWordmark:false,reset:!side});
       const r=new FileReader();
       return new Promise(resolve=>{r.onload=()=>resolve(r.result);r.readAsDataURL(image)});
     };
@@ -60,7 +70,9 @@ try {
   );
   await page.addScriptTag({ content: bundle.outputFiles[0].text });
   for (const [i, name] of starterPosters.entries()) {
-    if (landmarksOnly && i < slugs.length) continue;
+    const spec = templateFor(starterPresets[i]);
+    if (landmarksOnly && spec?.sample == null) continue;
+    if (!editions && spec?.sha256) continue;
     await page.evaluate((i) => window.show(i), i);
     await page.waitForSelector('[data-ready="1"]', {
       state: "attached",
@@ -75,6 +87,16 @@ try {
     const src = await page.evaluate(() => window.photo());
     const raw = Buffer.from(src.split(",")[1], "base64");
     writeFileSync(proof + "/" + name + "-webgl.png", raw);
+    if (editions) {
+      for (const side of ["front", "back"]) {
+        const face = await page.evaluate((side) => window.photo(side), side);
+        writeFileSync(
+          proof + "/" + name + "-" + side + ".png",
+          Buffer.from(face.split(",")[1], "base64"),
+        );
+      }
+      if (!spec?.sha256) continue;
+    }
     const info = await sharp(raw)
       .resize({ width: 1344 })
       .webp({ quality: 85, alphaQuality: 82, effort: 6 })
@@ -92,9 +114,14 @@ try {
 } finally {
   await browser.close();
 }
-if (!landmarksOnly && !process.argv.includes("--cards-only")) {
+if (!editions && !landmarksOnly && !process.argv.includes("--cards-only")) {
   const { artworkCard } = await import("../lib/pcb-art-studio/social.ts");
-  for (const name of [...slugs, "studio", "converter", "guide-pillar"]) {
+  for (const name of [
+    ...slugs.slice(0, 5),
+    "studio",
+    "converter",
+    "guide-pillar",
+  ]) {
     const i = slugs.indexOf(name);
     const d =
       presets[

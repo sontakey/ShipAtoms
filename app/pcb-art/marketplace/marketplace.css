@@ -305,10 +305,6 @@ main .artDetail .detail-lead {
 .artViewer .artMat {
   aspect-ratio: 1.15;
 }
-.artViewer .artMat[data-view="Front"] .artPrint {
-  height: 85%;
-  width: 90%;
-}
 .artViewer .artMat[data-view="Angle"] {
   background: #000;
 }
@@ -557,22 +553,11 @@ main .artFacts .spec-list {
   }
 }
 @media (max-width: 389px) {
-  main .artMarket .artGallery .filter-chips > button {
-    padding-inline: 5px 8px;
-  }
   main .artMarket .artCard .artSpec {
     text-wrap: balance;
   }
 }
 @media (max-width: 359px) {
-  main .artMarket .filter-chips {
-    gap: 2px;
-  }
-  main .artMarket .artGallery .filter-chips > button {
-    font-size: 13px;
-    letter-spacing: -0.015em;
-    padding-inline: 2px 5px;
-  }
   .artDetail .lead-actions svg {
     display: none;
   }
@@ -631,5 +616,510 @@ main .artFacts .spec-list {
   }
   .artDetail .lead-actions svg {
     display: none;
+  }
+}
+
+/* Keep the cards at their printed aspect ratio as the fan scales down. */
+main .artLibrary .detail-lead {
+  padding-block: 10px 22px;
+}
+main .artLibrary .detail-lead h1 {
+  font-size: clamp(36px, 4.5vw, 66px);
+  letter-spacing: -0.055em;
+}
+.artLibrary .artByline {
+  margin-bottom: 8px;
+}
+.artDrop,
+.artEvents {
+  display: grid;
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(118deg, #faf5e9, #f9e8d7 51%, #efc8ad);
+  color: #292b21;
+  border-radius: var(--radius-card);
+  align-items: center;
+  grid-template-columns: 0.88fr 1.12fr;
+}
+.artDrop:before,
+.artEvents:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(#93382038 0.7px, transparent 1px) 0 0/15px 15px;
+  mask-image: linear-gradient(120deg, #0002 15%, transparent 55%, #000b);
+}
+.artDropCopy {
+  padding: clamp(32px, 4.7vw, 78px) 0 clamp(32px, 4.7vw, 78px)
+    clamp(28px, 4.7vw, 76px);
+  z-index: 1;
+}
+.artDrop .artByline {
+  color: #82331d;
+  letter-spacing: 0.055em;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.artDrop .artByline:before {
+  background: #873419;
+  box-shadow:
+    6px -3px #cd6444,
+    6px 3px #e89c62;
+}
+main .artDrop h2 {
+  font: 550 clamp(54px, 6.1vw, 90px)/0.98 var(--sans);
+  letter-spacing: -0.062em;
+  margin: 18px 0;
+  color: #472116;
+}
+main .artDrop p {
+  max-width: 32ch;
+  font-size: clamp(16px, 1.35vw, 20px);
+  color: #663c2c;
+  line-height: 1.4;
+  margin: 0 0 24px;
+}
+.artDropStage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  min-height: clamp(410px, 40vw, 600px);
+}
+.artDropStage:before {
+  content: "";
+  width: 64%;
+  aspect-ratio: 1;
+  position: absolute;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffeec8ad, #fab58477);
+  box-shadow:
+    0 0 0 1px #fff4d8ae,
+    0 0 0 11px #fff4d830,
+    0 0 0 12px #fff4d87d;
+}
+.artDropStage a {
+  position: absolute;
+  width: 37%;
+  height: 76%;
+  top: 12%;
+  display: grid;
+  place-items: center;
+  transform: rotate(-3deg);
+}
+.artDropStage a:first-child {
+  left: 7%;
+  top: 14%;
+  transform: rotate(-17deg);
+}
+.artDropStage a:nth-child(2) {
+  right: 8%;
+  top: 12%;
+  transform: rotate(15deg);
+}
+.artDropStage a:last-child {
+  width: 40%;
+  height: 82%;
+  top: 10%;
+}
+.artDropStage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 0 #a97346) drop-shadow(1px 5px 3px #471f1038)
+    drop-shadow(6px 19px 13px #612d193b);
+}
+.artDropLinks {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+main .artDropLinks a.btn:any-link,
+main .artEvents a.btn:any-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  min-height: 46px;
+  margin: 0;
+  background: #fff9ee;
+  color: #672a16;
+  border: 1px solid #bb816950;
+  padding: 10px 18px;
+}
+main .artDropLinks a.btn.primary:any-link {
+  color: #fff9ed;
+  background: #832e18;
+  border-color: #832e18;
+}
+.artGallery {
+  margin-block: clamp(24px, 3vw, 42px) 54px;
+}
+main .artLibrary .filter-chips {
+  flex-wrap: wrap;
+}
+.artAlbumHead {
+  display: flex;
+  gap: 8px 20px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 34px 0 18px;
+}
+#zodiac {
+  scroll-margin-top: 96px;
+}
+main .artAlbumHead h2,
+main .artMore,
+main .artEvents h2 {
+  font-size: clamp(30px, 3.4vw, 50px);
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+  font-weight: 550;
+  margin: 0;
+}
+main .artMore {
+  margin-block: 54px 24px;
+}
+.artAlbumHead span,
+.artNumber,
+.artUpcoming span {
+  color: var(--dim);
+  font: 500 13px/1.4 var(--mono);
+}
+.artAlbum .artGrid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  row-gap: 28px;
+}
+.artSlot {
+  min-width: 0;
+}
+.artSetCost {
+  margin-top: 24px;
+  border-block: 1px solid var(--line);
+}
+.artSetCost summary {
+  padding-block: 15px;
+  min-height: 48px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.artSetCost p {
+  margin: 0 0 14px;
+  max-width: 62ch;
+  color: var(--dim);
+}
+.artNumber {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+.artAlbum .artMat {
+  aspect-ratio: 0.88;
+}
+.artAlbum .artCard .artPrint[data-landmark="true"] {
+  transform: perspective(900px) rotateX(8deg) rotateZ(-5deg);
+  height: 80%;
+  width: 84%;
+}
+.artSlot:nth-child(even) .artCard .artPrint[data-landmark="true"] {
+  transform: perspective(900px) rotateX(8deg) rotateZ(4deg);
+}
+.artUpcoming {
+  aspect-ratio: 0.88;
+  display: grid;
+  gap: 6px;
+  place-content: center;
+  text-align: center;
+  background: var(--mist);
+  border: var(--hairline);
+  font-size: 22px;
+  border-radius: var(--radius-media);
+}
+.artEvents {
+  background: linear-gradient(124deg, #e5f5e7, #d2e7df 78%, #ffe9df);
+  grid-template-columns: 0.9fr 1.2fr;
+  gap: 12px;
+  padding: 16px clamp(18px, 4vw, 52px);
+}
+.artEvents img {
+  width: 100%;
+  height: auto;
+  max-height: 280px;
+  object-fit: contain;
+}
+main .artEvents h2 {
+  margin: 0 0 20px;
+  color: #143b2e;
+}
+.artEvents .artByline {
+  color: #175242;
+}
+main .artEvents a.btn:any-link {
+  color: #fff;
+  background: #115c43;
+  border-color: transparent;
+}
+.artDetail .artViewer {
+  min-width: 0;
+  margin: 0;
+  position: relative;
+  align-self: start;
+}
+.artViewer .artMat[data-view="Face"] .artPrint,
+.artViewer .artMat[data-view="Back"] .artPrint {
+  height: 89%;
+  width: 93%;
+}
+.artViewer .artMat[data-view="Face"] .artPrint[data-landmark="true"],
+.artViewer .artMat[data-view="Back"] .artPrint[data-landmark="true"] {
+  height: 84%;
+}
+.artViewer .artMat[data-photo="false"][data-view="Angle"],
+.artViewer .artMat[data-photo="false"] .artMacro {
+  background: linear-gradient(124deg, var(--art-top), var(--art-bottom));
+  object-fit: contain;
+}
+.artViewer figcaption > span {
+  position: absolute;
+  top: 9px;
+  left: 14px;
+  z-index: 1;
+  padding: 3px 6px;
+  color: #17362d;
+  background: #fffffff0;
+  font: 500 12px/1.3 var(--mono);
+  pointer-events: none;
+}
+.artDetail .artEdition {
+  display: flex;
+  align-items: baseline;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  font: 500 13px var(--mono);
+  color: var(--text);
+}
+.artEditionBadge {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  font: 500 13px/1.35 var(--sans);
+  background: var(--selected);
+  color: var(--green);
+  padding: 5px 9px;
+}
+.artEditionBadge[data-edition="collab"] {
+  color: #843717;
+  background: #fce4d2;
+}
+.artEditionBadge[data-edition="collab"]::before {
+  content: "";
+  height: 7px;
+  width: 7px;
+  background: #ae5b37;
+  box-shadow: 4px -3px #e5a37d;
+}
+.artEdition small {
+  flex-basis: 100%;
+  font: 400 14px/1.4 var(--sans);
+  color: var(--dim);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .artDropStage img {
+    transition: transform 0.25s ease-out;
+  }
+  .artDropStage a:hover img,
+  .artDropStage a:focus-visible img {
+    transform: translateY(-5px) scale(1.035);
+  }
+}
+@media (max-width: 1000px) {
+  .artAlbum .artGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .artDropCopy {
+    padding: 32px 0 32px 26px;
+  }
+  .artDropStage {
+    min-height: 300px;
+  }
+  .artDropLinks {
+    gap: 6px;
+  }
+  main .artDropLinks a.btn:any-link {
+    padding-inline: 11px;
+  }
+}
+@media (max-width: 800px) {
+  .artDetail .artEdition {
+    order: 2;
+    margin-top: 12px;
+  }
+  .artDetail .artByline {
+    font-size: 11px;
+    gap: 5px;
+    letter-spacing: 0.04em;
+  }
+  .artAlbum .artGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  main .artLibrary .filter-chips {
+    display: flex;
+    overflow: visible;
+  }
+}
+@media (max-width: 700px) {
+  main .artLibrary .detail-lead {
+    padding-block: 4px 16px;
+  }
+  main .artLibrary .detail-lead h1 {
+    font-size: clamp(29px, 7.7vw, 38px);
+  }
+  .artDrop {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .artDropStage {
+    grid-row: 1;
+    min-height: 0;
+    height: clamp(195px, 66vw, 365px);
+    width: 96%;
+    margin: 3% auto 0;
+  }
+  .artDropCopy {
+    padding: 12px 22px 24px;
+  }
+  main .artDrop h2 {
+    font-size: clamp(32px, 8vw, 45px);
+    margin: 8px 0 16px;
+  }
+  .artDrop h2 br,
+  .artDrop p {
+    display: none;
+  }
+  .artDrop .artByline {
+    font-size: 11px;
+    letter-spacing: 0.025em;
+  }
+  .artDropLinks {
+    gap: 8px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .artDropLinks a {
+    font-size: 14px;
+  }
+  .artEvents {
+    grid-template-columns: 0.95fr 1.1fr;
+    padding: 20px 15px 20px 0;
+    gap: 0;
+  }
+  .artEvents .artByline {
+    display: none;
+  }
+  .artEvents img {
+    width: 122%;
+    margin-left: -13%;
+  }
+  main .artEvents h2 {
+    font-size: 24px;
+    margin-bottom: 12px;
+  }
+  main .artEvents a.btn:any-link {
+    font-size: 14px;
+    padding-inline: 9px;
+  }
+  .artAlbum .artCard .artSpec {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .artAlbum .artCaption svg {
+    display: none;
+  }
+  main .artAlbum .artCaption h2 {
+    font-size: 18px;
+    letter-spacing: -0.03em;
+  }
+  .artAlbum .artPlay {
+    inset: 2px 2px auto auto;
+    background: radial-gradient(circle, #fffffff0 47%, transparent 50%);
+    box-shadow: none;
+    border: 0;
+  }
+  .artAlbum .artGrid {
+    gap: 20px 12px;
+  }
+  .artAlbumHead {
+    margin-top: 23px;
+  }
+  .artNumber {
+    font-size: 11px;
+    margin-bottom: 5px;
+  }
+  .artViewer figcaption > span {
+    top: 6px;
+    left: 9px;
+    font-size: 11px;
+    padding: 1px 4px;
+  }
+  .artViewer .artMat:is([data-view="Face"], [data-view="Back"]) {
+    padding-top: 12px;
+  }
+  main .artDetail .artViewer .seg {
+    gap: 2px;
+    display: flex;
+    justify-content: space-between;
+  }
+  main .artDetail .artViewer .seg button {
+    padding-inline: 5px;
+    flex: auto;
+    font-size: 13px;
+  }
+}
+@media (max-width: 380px) {
+  .artDropCopy {
+    padding: 10px 14px 18px;
+  }
+  .artDrop .artByline {
+    gap: 3px;
+  }
+  main .artDropLinks a.btn:any-link {
+    padding-inline: 5px;
+  }
+  .artDropLinks .btn svg,
+  .artEvents .btn svg,
+  .artDetail .artByline span {
+    display: none;
+  }
+  main .artDetail .artViewer .seg button {
+    padding-inline: 2px;
+    letter-spacing: -0.025em;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Align both rows when a label wraps or the selection changes. */
+  main .artLibrary .artGallery .filter-chips {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3px 0;
+    align-items: stretch;
+  }
+  main .artLibrary .artGallery .filter-chips > button {
+    font-size: clamp(12px, 3.5vw, 14px);
+    line-height: 1.12;
+    padding: 4px 1px;
+    min-width: 44px;
+    white-space: normal;
+    text-align: center;
+    justify-content: center;
+    letter-spacing: -0.015em;
   }
 }

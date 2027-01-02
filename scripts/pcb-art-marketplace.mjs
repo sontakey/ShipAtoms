@@ -5,7 +5,10 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { unzipSync, strFromU8 } from "fflate";
+import sharp from "sharp";
 import {
+  badgePath,
+  findOriginal,
   originalPath,
   originalZip,
   originals,
@@ -14,6 +17,10 @@ import {
   categories,
 } from "../lib/pcb-art-studio/originals.ts";
 import { starterPresets } from "../lib/pcb-art-studio/design.ts";
+import { compose } from "../lib/pcb-art-studio/artwork.ts";
+import { silkFont } from "../lib/pcb-art-studio/lettering.server.ts";
+import { inspectArchive } from "../lib/pcb-art-studio/validate.ts";
+import { templateFor } from "../lib/pcb-art-studio/templates.ts";
 import { parseDesign, studioPath } from "../lib/pcb-art-studio/share.ts";
 import { printFor } from "../lib/pcb-art-studio/prints.ts";
 import { merchant } from "../lib/merchant.ts";
@@ -23,12 +30,14 @@ const site = process.env.BASE || "http://127.0.0.1:3598";
 const folder = process.env.PCB_EVIDENCE || "verification/pcb-marketplace";
 mkdirSync(folder, { recursive: true });
 const webkitHandoffs = process.argv.includes("--webkit-handoffs");
-const browser = webkitHandoffs
-  ? await webkit.launch()
-  : await chromium.launch({
-      channel: "chrome",
-      args: ["--disable-background-networking"],
-    });
+const editionChecks = process.argv.includes("--editions");
+const browser =
+  webkitHandoffs || process.argv.includes("--webkit")
+    ? await webkit.launch()
+    : await chromium.launch({
+        channel: "chrome",
+        args: ["--disable-background-networking"],
+      });
 const report = {
   site,
   pages: {},
@@ -38,6 +47,7 @@ const report = {
   audits: [],
   errors: [],
   blocked: [],
+  remixes: [],
 };
 const quotes = ["PCBWay", "Elecrow", "JLCPCB"];
 const quoteUrls = quotes.map(
@@ -113,7 +123,7 @@ async function visit(page, path) {
         }),
       );
     const works = schema.filter((n) => n["@type"] === "CreativeWork");
-    assert.equal(works.length, path === marketPath ? 8 : 1);
+    assert.equal(works.length, path === marketPath ? originals.length : 1);
     for (const w of works) {
       assert.equal(w.image["@type"], "ImageObject");
       assert.equal(w.creator.name, "ShipAtoms Originals");
@@ -135,7 +145,11 @@ async function audit(page, name) {
     await page.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
   const selector = name.endsWith("-home")
     ? 'section[aria-labelledby="pcb-art"]'
-    : ".artMarket";
+    : name.includes("badge-quote")
+      ? "main article"
+      : name.includes("-edit-")
+        ? ".pcbApp"
+        : ".artMarket";
   const violations = await page.evaluate(async (sel) => {
     const result = await window.axe.run(sel, {
       runOnly: {
@@ -157,7 +171,7 @@ async function shot(page, name) {
   const layout = await page.evaluate(() => {
     const visible = [
       ...document.querySelectorAll(
-        ".artMarket button,.artMarket .btn,.artMarket a, .pcbSteps button",
+        ".artMarket button,.artMarket .btn,.artMarket a,.pcbSteps button,.pcbElements button,.pcbSlot .seg button,.pcbSlot input,main article form button,main article form input:not([hidden])",
       ),
     ].filter((el) => el.getClientRects().length && !el.closest("[inert]"));
     const short = visible
@@ -243,12 +257,26 @@ async function chooseFab(page, name) {
 async function gallery(page) {
   await visit(page, marketPath);
   await page.locator(".artCard").first().waitFor();
-  assert.equal(await page.locator(".artCard").count(), 8);
+  assert.equal(await page.locator(".artSlot").count(), 12);
+  assert.equal(await page.locator(".artUpcoming").count(), 0);
+  assert.equal(
+    await page.locator(".artDropLinks a").first().getAttribute("href"),
+    marketPath + "/sa-z08-goat",
+  );
+  assert.equal(
+    await page.locator(".artSlot .artCard").count(),
+    originals.filter((i) => i.zodiac).length,
+  );
+  assert.equal(
+    await page.locator(".artUpcoming a,.artUpcoming img").count(),
+    0,
+  );
+  assert.equal(await page.locator(".artCard").count(), originals.length);
   assert.deepEqual(
     await page
       .locator(".artCard > a")
-      .evaluateAll((els) => els.map((el) => el.pathname)),
-    originals.map(originalPath),
+      .evaluateAll((els) => els.map((el) => el.pathname).sort()),
+    originals.map(originalPath).sort(),
   );
   assert.equal(await page.locator(".artCard video").count(), 0);
   const program = await page.locator(".artCreators").innerText();
@@ -266,8 +294,8 @@ async function gallery(page) {
     assert.deepEqual(
       await page
         .locator(".artCard")
-        .evaluateAll((els) => els.map((el) => el.dataset.slug)),
-      rows.map((item) => item.slug),
+        .evaluateAll((els) => els.map((el) => el.dataset.slug).sort()),
+      rows.map((item) => item.slug).sort(),
     );
     report.filters[c] = rows.length;
   }
@@ -289,18 +317,22 @@ async function gallery(page) {
   );
   await btn(page, "All").click();
   await page.mouse.move(1, 1);
-  await page.locator(".artCard").first().hover();
+  await page.locator(".artCard[data-slug=texas-capitol-first-frost]").hover();
   await page.waitForTimeout(300);
   assert.equal(
     await page.locator(".artCard video").count(),
     0,
     "reduced motion starts on click only",
   );
-  await page.locator(".artCard .artPlay").nth(1).click();
+  await page
+    .locator(".artCard[data-slug=mount-fuji-torii-reflection] .artPlay")
+    .click();
   await page.waitForFunction(
     () => document.querySelector(".artCard video")?.currentTime > 0.1,
   );
-  await page.locator(".artCard .artPlay").nth(1).click();
+  await page
+    .locator(".artCard[data-slug=mount-fuji-torii-reflection] .artPlay")
+    .click();
   assert.equal(await page.locator(".artCard video").count(), 0);
   const starter = page.locator(".artCard").nth(3);
   await starter.locator(".artPlay").click();
@@ -309,7 +341,7 @@ async function gallery(page) {
   await page.keyboard.press("Escape");
   await starter.locator(".artLive").waitFor({ state: "detached" });
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.locator(".artCard").first().hover();
+  await page.locator(".artCard[data-slug=texas-capitol-first-frost]").hover();
   await page.waitForFunction(
     () => document.querySelector(".artCard video")?.currentTime > 0.45,
   );
@@ -327,15 +359,21 @@ async function detail(page, item, index) {
   assert.ok(
     (await page.locator(".artSpec").first().innerText()).includes(work.label),
   );
-  assert.equal(await page.locator(".spec-list > div").count(), 7);
+  assert.equal(await page.locator(".spec-list > div").count(), 9);
   await page
     .locator(".artPrint")
     .first()
     .evaluate((el) => el.decode());
   if (index < 3 || index === 6) await shot(page, "desktop-" + item.slug);
-  if (item.archive) {
-    await btn(page, "Angle").click();
-    await page.locator(".artMacro").evaluate((el) => el.decode());
+  await btn(page, "Back").click();
+  await page.locator(".artViewer .artPrint").evaluate((el) => el.decode());
+  assert.equal(
+    await page.locator(".artViewer figcaption > span").textContent(),
+    "Fig. 02 Back",
+  );
+  await btn(page, "Angle").click();
+  await page.locator(".artMacro").evaluate((el) => el.decode());
+  if (item.sweep) {
     await btn(page, "Light sweep").click();
     await page.waitForFunction(
       () => document.querySelector(".artViewer video")?.currentTime > 0.25,
@@ -465,6 +503,191 @@ async function mobileHandoffs(page, item) {
   );
   report.reopened = file.suggestedFilename();
 }
+async function quoteTest(page, width) {
+  await visit(page, badgePath);
+  const form = page.getByRole("form", { name: "Badge quote request" });
+  // Never send a real quote, including on localhost. Route validation and
+  // Resend error handling have separate tests with a stubbed transport.
+  let posted;
+  await page.route("**/api/pcb-art-event-badges", async (route) => {
+    assert.equal(route.request().method(), "POST");
+    posted = route.request().postDataJSON();
+    await route.fulfill({
+      json: { mock: true, message: "Preview only. No email was sent." },
+    });
+  });
+  await shot(page, width + "-badge-quote");
+  const fields = {
+    name: "Morgan",
+    email: "morgan@example.test",
+    event: "Hardware meetup",
+    date: "2099-02-06",
+    quantity: "100",
+    notes: "Purple mask and a lanyard slot.",
+  };
+  for (const [name, value] of Object.entries(fields))
+    await form.locator('[name="' + name + '"]').fill(value);
+  await form.getByRole("button", { name: "Request a quote" }).click();
+  await form.getByText("Preview only. No email was sent.").waitFor();
+  assert.deepEqual(posted, { ...fields, website_confirm: "" });
+  await shot(page, width + "-badge-quote-mock");
+}
+async function personalize(width, height, slug) {
+  const page = await setup(width, height);
+  const item = findOriginal(slug),
+    spec = templateFor(starterPresets[item.starter]);
+  const label = width + "-" + slug;
+  console.log("Personalize", label);
+  await visit(page, originalPath(item));
+  await page.locator(".artViewer .artPrint").evaluate((el) => el.decode());
+  await shot(page, label + "-listing");
+  await btn(page, "Back").click();
+  await page.locator(".artViewer .artPrint").evaluate((el) => el.decode());
+  await shot(page, label + "-reverse");
+  await page.getByRole("link", { name: "Personalize", exact: true }).click();
+  const step = (index) => page.locator(".pcbSteps button").nth(index).click();
+  const settled = async () => {
+    await page.locator('.pcbStage[aria-busy="false"]').waitFor();
+    await page.locator(".pcbLiveCheck[data-error=false]").waitFor();
+    await page.locator('.pcbLive [data-ready="1"]').waitFor();
+  };
+  await settled();
+  const title = page.getByLabel(spec.text_slots[0].label, { exact: true });
+  await title.fill("ALEX 2027");
+  await page
+    .locator(".pcbSlot")
+    .first()
+    .getByText("White ink", { exact: true })
+    .click();
+  await settled();
+  await shot(page, label + "-edit-front");
+  const element = spec.elements.find((e) => e.bare) ?? spec.elements[0];
+  const toggle = page
+    .locator(".pcbElements button")
+    .filter({ hasText: element.label });
+  await toggle.click();
+  await settled();
+  assert.equal(await toggle.getAttribute("aria-pressed"), "false");
+  await btn(page, "Back side").click();
+  for (const [name, value] of [
+    ["Maker mark", "SA"],
+    ["Edition", "07 / 100"],
+    ["Message", "Made for Alex"],
+  ])
+    await page.getByLabel(name, { exact: true }).fill(value);
+  await settled();
+  const visible = await page
+    .getByLabel("Message", { exact: true })
+    .evaluate((input) => {
+      const r = input.getBoundingClientRect(),
+        v = input.closest(".pcbScroll").getBoundingClientRect();
+      return r.top >= v.top && r.bottom <= v.bottom && r.bottom <= innerHeight;
+    });
+  assert.ok(visible, label + " focused message is clipped");
+  await shot(page, label + "-edit-back");
+  if (width > 850) await btn(page, "Share").click();
+  else {
+    await step(4);
+    await btn(page, "Share a remix link or PNG").click();
+  }
+  const url = new URL(await page.getByLabel("Remix link").inputValue());
+  const code = url.pathname.split("/").at(-1);
+  const design = parseDesign(code);
+  assert.equal(design.templateId, slug);
+  assert.equal(design.inscriptions[spec.text_slots[0].id], "ALEX 2027");
+  assert.equal(design.inks[spec.text_slots[0].id], "ink");
+  assert.equal(design.inscriptions.back_message, "Made for Alex");
+  assert.equal(design.inscriptions.back_edition_no, "07 / 100");
+  assert.equal(design.inscriptions.maker, "SA");
+  assert.equal(design.toggles[element.id], false);
+  await visit(page, url.pathname);
+  await btn(page, "Remix this board").waitFor();
+  await settled();
+  assert.equal(await title.inputValue(), "ALEX 2027");
+  await shot(page, label + "-edit-shared");
+  const og = new URL(
+    await page
+      .locator('meta[property="og:image"]')
+      .first()
+      .getAttribute("content"),
+  );
+  assert.equal(og.searchParams.get("code"), code);
+  assert.equal(
+    await page.locator('meta[name="twitter:card"]').getAttribute("content"),
+    "summary_large_image",
+  );
+  const image = await page.request.get(og.pathname + og.search);
+  assert.equal(image.status(), 200);
+  const pixels = await image.body(),
+    meta = await sharp(pixels).metadata();
+  assert.deepEqual([meta.width, meta.height, meta.format], [1200, 630, "png"]);
+  writeFileSync(folder + "/" + label + "-og.png", pixels);
+  await title.fill("ALEX 2028");
+  await page.locator(".pcbRemix").waitFor({ state: "detached" });
+  await settled();
+  assert.equal(new URL(page.url()).pathname, studioPath);
+  if (!(await btn(page, "Undo").count())) await btn(page, "More").click();
+  await btn(page, "Undo").click();
+  await settled();
+  assert.equal(await title.inputValue(), "ALEX 2027");
+  await step(5);
+  await ready(page);
+  await shot(page, label + "-edit-order");
+  if (item.zodiac) {
+    const list = page.locator(".pcbRates");
+    assert.match(await list.innerText(), /\$17\.55/);
+    assert.match(await list.innerText(), /Advanced only/);
+    await chooseFab(page, "OSH Park");
+    await page.locator(".pcbProof[data-ready=no]").waitFor();
+    assert.match(
+      await page.locator(".pcbProof").innerText(),
+      /0\.1524 mm.*0\.127 mm/,
+    );
+    assert.equal(await page.locator(".pcbFab a").count(), 0);
+    assert.equal(await btn(page, "Use purple, 1.6 mm and gold").count(), 0);
+    assert.ok(await btn(page, "Download Gerber ZIP").isDisabled());
+    await chooseFab(page, "Elecrow");
+    await ready(page);
+    assert.match(
+      await page.locator(".pcbHandoff .pcbJob").innerText(),
+      /Elecrow Advanced PCB/,
+    );
+    if (width <= 390) {
+      const order = await page.locator(".pcbFab a").boundingBox();
+      const steps = await page.locator(".pcbSteps").boundingBox();
+      assert.ok(
+        order.height >= 44 && order.y + order.height <= steps.y,
+        label + " quote link is clipped",
+      );
+    }
+    await shot(page, label + "-edit-advanced");
+    await chooseFab(page, "PCBWay");
+    await ready(page);
+  }
+  const [file] = await Promise.all([
+    page.waitForEvent("download"),
+    btn(page, "Download Gerber ZIP").click(),
+  ]);
+  const bytes = readFileSync(await file.path());
+  const hash = createHash("sha256").update(bytes).digest("hex");
+  assert.notEqual(hash, item.archive.sha256);
+  const b = compose({ design }, silkFont());
+  const proof = inspectArchive(bytes, b, "PCBWay", 5);
+  assert.equal(
+    proof.readyToHash,
+    true,
+    JSON.stringify(proof.list().filter((c) => c.status === "failed")),
+  );
+  report.remixes.push({
+    width,
+    slug,
+    hash,
+    bytes: bytes.length,
+    checks: proof.list(),
+  });
+  if (width === 390 || width === 1440) await quoteTest(page, width);
+  await page.context().close();
+}
 async function layout(width, height, theme = "light") {
   const page = await setup(width, height, theme);
   const prefix = width + "-" + theme;
@@ -488,11 +711,15 @@ async function layout(width, height, theme = "light") {
   }
   const fuji = originals[1];
   if (width === 390 && theme === "light") {
-    await page.locator(".artPlay").first().tap();
+    await page
+      .locator(".artCard[data-slug=mount-fuji-torii-reflection] .artPlay")
+      .tap();
     await page.waitForFunction(
       () => document.querySelector(".artCard video")?.currentTime > 0,
     );
-    await page.locator(".artPlay").first().tap();
+    await page
+      .locator(".artCard[data-slug=mount-fuji-torii-reflection] .artPlay")
+      .tap();
   }
   await visit(page, originalPath(fuji));
   await page
@@ -550,6 +777,22 @@ async function wizard() {
         ];
       });
     assert.ok(rule[0] === "0px" && rule[1] >= 2 && rule[2] >= 600);
+    if (name === "Start") {
+      const presets = page.locator(".pcbGallery .pcbPreset");
+      const cards = originals.filter((o) => o.zodiac);
+      assert.equal(await presets.count(), 6);
+      assert.match(await presets.first().innerText(), /Fire Goat 2027/i);
+      await btn(page, "Zodiac").tap();
+      assert.equal(await presets.count(), cards.length);
+      for (const card of cards) {
+        const spec = templateFor(starterPresets[card.starter]);
+        assert.equal(await presets.filter({ hasText: spec.name }).count(), 1);
+      }
+      await shot(page, "390-edit-starters");
+      await btn(page, "Classic").tap();
+      assert.equal(await presets.count(), 5);
+      await btn(page, "Personalize").tap();
+    }
     if (name === "Art") {
       await btn(page, "Hatch").tap();
       await page.getByLabel("Contrast", { exact: true }).press("ArrowRight");
@@ -574,7 +817,15 @@ async function wizard() {
   await page.context().close();
 }
 try {
-  if (webkitHandoffs) {
+  if (editionChecks) {
+    for (const [width, height, slug] of [
+      [390, 844, "sa-z08-goat"],
+      [1440, 900, "sa-z05-dragon"],
+      [320, 640, "sa-z03-tiger"],
+      [844, 390, "mount-fuji-torii-reflection"],
+    ])
+      await personalize(width, height, slug);
+  } else if (webkitHandoffs) {
     const page = await setup(390, 844);
     const fuji = originals[1];
     await visit(page, originalPath(fuji));
@@ -593,7 +844,7 @@ try {
     await page.context().close();
     await wizard();
   }
-  if (!webkitHandoffs && !process.argv.includes("--flow")) {
+  if (!editionChecks && !webkitHandoffs && !process.argv.includes("--flow")) {
     for (const [w, h] of [
       [1440, 900],
       [390, 844],

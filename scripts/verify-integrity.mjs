@@ -157,20 +157,126 @@ export function shoppingErrors(source) {
 const studioModule = "lib/pcbBoard3D.ts";
 export function pcbArtErrors(registry) {
   const errors = [];
-  const entry = registry.find(m => m.slug === "pcb-art-studio");
-  if (entry?.kind !== "abstract-brand" || entry.modulePath !== studioModule ||
-      !valid(entry.description) || !Number.isFinite(Date.parse(entry.reviewedAt)))
+  const entry = registry.find((m) => m.slug === "pcb-art-studio");
+  if (
+    entry?.kind !== "abstract-brand" ||
+    entry.modulePath !== studioModule ||
+    !valid(entry.description) ||
+    !Number.isFinite(Date.parse(entry.reviewedAt))
+  )
     errors.push("pcb-art-studio: missing registered original artwork");
-  const plates = ["business-card", "conference-badge", "coaster", "wall-art", "backlit-lamp"];
+  const plates = [
+    "business-card",
+    "conference-badge",
+    "coaster",
+    "wall-art",
+    "backlit-lamp",
+  ];
   const landmarkPlates = ["texas-capitol", "mount-fuji", "lake-travis"];
+  const templates = JSON.parse(read("data/pcb-art-templates.json"));
+  const layers = JSON.parse(read("data/pcb-art-plates.json"));
+  const route = "/pcb-art/marketplace";
+  const images = JSON.parse(read("data/share-images.json"));
+  const approved = new Set(templates.map((t) => t.id));
+  if (
+    approved.size !== templates.length ||
+    Object.keys(layers).some((id) => !approved.has(id))
+  )
+    errors.push("pcb-art-studio: duplicate template ID or unlisted layer art");
+  const features = templates
+    .filter((t) => t.feature != null)
+    .sort((a, b) => a.feature - b.feature);
+  if (
+    features.map((t) => t.feature).join() !== "1,2,3" ||
+    features.some((t) => !t.zodiac) ||
+    images[route] !== images[route + "/" + features[0]?.id]
+  )
+    errors.push(
+      "pcb-art-studio: select three issued cards and share the lead image",
+    );
+  for (const { id, sha256 } of templates) {
+    if (
+      !/^[a-z0-9-]+$/.test(id) ||
+      !layers[id]?.front ||
+      images[route + "/" + id] !== route + "/" + id + "-og.jpg" ||
+      (sha256 &&
+        sha256 !== entry?.files?.["marketplace/gerbers/" + id + "-gerbers.zip"])
+    )
+      errors.push(
+        "pcb-art-studio: missing layer art or archive mismatch for " + id,
+      );
+  }
+  for (const path of [
+    "data/pcb-art-templates.json",
+    "data/pcb-art-plates.json",
+  ])
+    if (hash(path) !== entry?.plateSources?.[path])
+      errors.push(path + ": unreviewed plate source");
   const expected = [
-    ...["texas-capitol-first-frost", "mount-fuji-torii-reflection", "lake-travis-night-skyline"].flatMap(slug => [
-      ...["front.webp", "angled.webp", "card.webp", "light-sweep.mp4", "og.jpg"].map(s => "marketplace/" + slug + "-" + s),
+    ...["afterglow", "luna", "helios", "undercurrent", "nocturne"].flatMap(
+      (id) =>
+        ["front", "back"].map(
+          (side) => "marketplace/" + id + "-" + side + ".webp",
+        ),
+    ),
+    ...templates.map((t) => "marketplace/" + t.id + "-back.webp"),
+    ...templates
+      .filter((t) => t.sha256)
+      .flatMap(({ id }) => [
+        ...["", "-small", "-medium"].map((s) => "cards/" + id + s + ".webp"),
+        ...["front.webp", "card.webp", "angled.webp", "og.jpg"].map(
+          (s) => "marketplace/" + id + "-" + s,
+        ),
+        "marketplace/gerbers/" + id + "-gerbers.zip",
+      ]),
+    "og/trading-card.png",
+    ...[
+      "texas-capitol-first-frost",
+      "mount-fuji-torii-reflection",
+      "lake-travis-night-skyline",
+    ].flatMap((slug) => [
+      ...[
+        "front.webp",
+        "angled.webp",
+        "card.webp",
+        "light-sweep.mp4",
+        "og.jpg",
+      ].map((s) => "marketplace/" + slug + "-" + s),
       "marketplace/gerbers/" + slug + "-gerbers.zip",
     ]),
-    ...[...plates, ...landmarkPlates].flatMap(slug => ["", "-medium", "-small"].map(s => "cards/" + slug + s + ".webp")),
-    ...[...plates, "studio", "converter", "guide-pillar"].map(slug => "og/" + slug + ".png"),
+    ...[...plates, ...landmarkPlates].flatMap((slug) =>
+      ["", "-medium", "-small"].map((s) => "cards/" + slug + s + ".webp"),
+    ),
+    ...[...plates, "studio", "converter", "guide-pillar"].map(
+      (slug) => "og/" + slug + ".png",
+    ),
   ];
+  // Removing a template must also remove its files, social card and registry
+  // entry. A stray file under public/ remains downloadable without a listing.
+  const known = new Set(expected);
+  const publicFiles = fs
+    .readdirSync("public/pcb-art", { recursive: true })
+    .filter((name) => file("public/pcb-art/" + name));
+  for (const name of new Set([
+    ...publicFiles,
+    ...Object.keys(entry?.files ?? {}),
+  ]))
+    if (!known.has(name)) errors.push("Unlisted PCB artwork: " + name);
+  for (const [key, value] of Object.entries(images)) {
+    if (
+      key.startsWith(route + "/") &&
+      !approved.has(key.slice(route.length + 1)) &&
+      !["afterglow", "luna", "helios", "undercurrent", "nocturne"].includes(
+        key.slice(route.length + 1),
+      )
+    )
+      errors.push("Unlisted PCB social page: " + key);
+    if (
+      value.startsWith("/pcb-art/") &&
+      !known.has(value.slice("/pcb-art/".length))
+    )
+      errors.push("Unlisted PCB social image: " + value);
+  }
   for (const name of expected) {
     const path = "public/pcb-art/" + name;
     if (!file(path) || hash(path) !== entry?.files?.[name])

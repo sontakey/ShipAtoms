@@ -1,11 +1,11 @@
 "use client";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { FilterSelect } from "@/components/Filters";
 import { ActionLink, ChoiceStrip } from "@/components/ShellKit";
 import PcbBoard3D from "@/components/PcbBoard3D";
 import { PcbIcon as Icon } from "@/components/PcbIcon";
 import {
-  board,
+  formatName,
   masks,
   presets,
   starterPresets,
@@ -23,7 +23,14 @@ import {
   textLimits,
 } from "@/lib/pcb-art-studio/share";
 import { boardToSpec } from "@/lib/pcb-art-studio/surface";
-import { marketPath } from "@/lib/pcb-art-studio/originals";
+import {
+  templateFor,
+  emptyPersonalization,
+} from "@/lib/pcb-art-studio/templates";
+import { previewQueue, type PreviewFrame } from "@/lib/pcb-art-studio/preview";
+import type { PlacementReview } from "@/lib/pcb-art-studio/dfm";
+import { Personalize } from "./Personalize";
+import { marketPath, badgePath } from "@/lib/pcb-art-studio/originals";
 import { fabs, type Fab } from "@/lib/pcb-art-studio/fabricators";
 import { track } from "@/lib/analytics";
 
@@ -71,10 +78,25 @@ function Preset({
 }) {
   const [active, set] = useState(false);
   const d = starterPresets[index],
-    name = samples[d.sample];
+    template = templateFor(d);
+  const name = template?.name ?? samples[d.sample];
+  const [frame, setFrame] = useState<PreviewFrame>();
+  useEffect(() => {
+    if (!active) return;
+    const queue = previewQueue();
+    const timer = setTimeout(
+      () => queue.request({ design: d }, "card", setFrame, () => {}),
+      130,
+    );
+    return () => {
+      clearTimeout(timer);
+      queue.dispose();
+      setFrame(undefined);
+    };
+  }, [active, d]);
   const spec = useMemo(
-    () => (active ? boardToSpec(board(d)) : null),
-    [active, d],
+    () => (frame ? { ...boardToSpec(frame.b), prepared: frame.maps } : null),
+    [frame],
   );
   return (
     <button
@@ -86,7 +108,9 @@ function Preset({
         if (e.pointerType === "mouse") set(true);
       }}
       onPointerLeave={() => set(false)}
-      onPointerDown={() => set(true)}
+      onPointerDown={(e) => {
+        if (e.pointerType === "mouse") set(true);
+      }}
       onFocus={() => set(true)}
       onBlur={() => set(false)}
     >
@@ -100,7 +124,7 @@ function Preset({
         />
       </span>
       <span className="pcbTileLabel">
-        {name} <small>{templates[d.template]}</small>
+        {name} <small>{formatName(d)}</small>
       </span>
       {selected && (
         <span className="pcbSelected">
@@ -177,6 +201,20 @@ export function StartPanel(
   props: UploadProps & { replace: (draft: Draft) => void },
 ) {
   const { draft, replace } = props;
+  const selected = templateFor(draft.design);
+  const [collection, select] = useState(
+    selected?.zodiac && !selected.feature ? 1 : 0,
+  );
+  const entries = starterPresets
+    .map((d, i) => ({ d, i, spec: templateFor(d) }))
+    .filter(({ spec }) => {
+      if (collection === 2) return !spec;
+      if (collection === 1) return !!spec?.zodiac;
+      return spec && (!spec.zodiac || spec.feature);
+    })
+    .sort(
+      (a, b) => (a.spec?.feature ?? Infinity) - (b.spec?.feature ?? Infinity),
+    );
   return (
     <>
       <h2>Choose your artwork</h2>
@@ -187,25 +225,35 @@ export function StartPanel(
           Marketplace <Icon name="arrow" size={16} />
         </ActionLink>
       </div>
+      <ChoiceStrip
+        label="Starter collection"
+        items={["Personalize", "Zodiac", "Classic"]}
+        value={collection}
+        onChange={select}
+      />
       <div className="pcbGallery">
-        {starterPresets.map((d, i) => (
+        {entries.map(({ d, i }) => (
           <Preset
             key={i}
             index={i}
             selected={
               !draft.art &&
+              draft.design.templateId === d.templateId &&
               draft.design.sample === d.sample &&
               draft.design.template === d.template
             }
             select={() => {
               replace({ design: d });
               track("studio_template_select", {
-                template: templates[d.template],
+                template: formatName(d),
               });
             }}
           />
         ))}
       </div>
+      <ActionLink className="pcbWide" href={badgePath}>
+        Badges for your event <Icon name="arrow" size={16} />
+      </ActionLink>
       <label className="pcbField">
         More patterns
         <FilterSelect
@@ -217,13 +265,19 @@ export function StartPanel(
             ),
           }}
           value={
-            !draft.art && draft.design.sample < 4
+            !draft.art && !draft.design.templateId && draft.design.sample < 4
               ? String(draft.design.sample)
               : "none"
           }
           onSelect={(value) => {
             if (value !== "none")
-              replace({ design: { ...draft.design, sample: +value } });
+              replace({
+                design: {
+                  ...draft.design,
+                  ...emptyPersonalization,
+                  sample: +value,
+                },
+              });
           }}
         />
       </label>
@@ -305,58 +359,72 @@ function controls({ d, change, commit }: Options) {
   }
   return { range, check, choice, field };
 }
-export function ArtPanel(props: Options & UploadProps) {
+export function ArtPanel(
+  props: Options &
+    UploadProps & {
+      rear: boolean;
+      face: (rear: boolean) => void;
+      review?: PlacementReview;
+    },
+) {
   const { d, change, draft } = props;
   const { range, field, choice } = controls(props);
   return (
     <>
-      <h2>Edit your art</h2>
-      <Upload {...props} />
-      <h3>Image fit</h3>
-      <ChoiceStrip
-        label="Image fit"
-        items={choices.fit}
-        value={choices.fit.indexOf(d.fit)}
-        onChange={(i) => change({ fit: choices.fit[i] })}
-      />
-      {range("scale", "Scale", "%")}
-      {draft.art && (
+      <Personalize {...props} />
+      {!props.rear && !d.templateId && (
         <>
-          {range("cropX", "Pan across", "%")}
-          {range("cropY", "Pan down", "%")}
-        </>
-      )}
-      {range("contrast", "Contrast", "%")}
-      <h3>Engraving</h3>
-      <ChoiceStrip
-        label="Engraving"
-        items={choices.engraving}
-        value={choices.engraving.indexOf(d.engraving)}
-        onChange={(index) => change({ engraving: choices.engraving[index] })}
-      />
-      <h3>Silkscreen text</h3>
-      {field("title", "Title")}
-      {field("subtitle", "Subtitle")}
-      {field("lines", "Extra lines")}
-      {(d.title || d.subtitle || d.lines) && (
-        <>
-          <p className="pcbNote">
-            A 0.6 mm border of plain mask keeps the lettering clear.
-          </p>
-          {range("x", "Horizontal", "%")}
-          {range("y", "Baseline", "%")}
-          {range("size", "Type size", " mm")}
-        </>
-      )}
-      <h3>QR code</h3>
-      {field("qr", "URL or text")}
-      {d.qr && (
-        <>
-          {range("qrSize", "Maximum side", " mm")}
-          {choice("corner", "Placement")}
-          <p className="pcbNote">
-            Four clear modules surround the code. Scan a proof before ordering.
-          </p>
+          <Upload {...props} />
+          <h3>Image fit</h3>
+          <ChoiceStrip
+            label="Image fit"
+            items={choices.fit}
+            value={choices.fit.indexOf(d.fit)}
+            onChange={(i) => change({ fit: choices.fit[i] })}
+          />
+          {range("scale", "Scale", "%")}
+          {draft.art && (
+            <>
+              {range("cropX", "Pan across", "%")}
+              {range("cropY", "Pan down", "%")}
+            </>
+          )}
+          {range("contrast", "Contrast", "%")}
+          <h3>Engraving</h3>
+          <ChoiceStrip
+            label="Engraving"
+            items={choices.engraving}
+            value={choices.engraving.indexOf(d.engraving)}
+            onChange={(index) =>
+              change({ engraving: choices.engraving[index] })
+            }
+          />
+          <h3>Silkscreen text</h3>
+          {field("title", "Title")}
+          {field("subtitle", "Subtitle")}
+          {field("lines", "Extra lines")}
+          {(d.title || d.subtitle || d.lines) && (
+            <>
+              <p className="pcbNote">
+                A 0.6 mm border of plain mask keeps the lettering clear.
+              </p>
+              {range("x", "Horizontal", "%")}
+              {range("y", "Baseline", "%")}
+              {range("size", "Type size", " mm")}
+            </>
+          )}
+          <h3>QR code</h3>
+          {field("qr", "URL or text")}
+          {d.qr && (
+            <>
+              {range("qrSize", "Maximum side", " mm")}
+              {choice("corner", "Placement")}
+              <p className="pcbNote">
+                Four clear modules surround the code. Scan a proof before
+                ordering.
+              </p>
+            </>
+          )}
         </>
       )}
     </>
@@ -374,34 +442,38 @@ export function StylePanel(props: Options & { b?: Preview }) {
   return (
     <>
       <h2>Choose a palette</h2>
-      <h3>Style presets</h3>
-      <ChoiceStrip
-        label="Style presets"
-        items={looks.map((look) => look.name)}
-        value={looks.findIndex(
-          (look) =>
-            look.mask === d.mask &&
-            look.bands === d.bands &&
-            look.windows === d.windows &&
-            d.low === 55 &&
-            d.mid === 130 &&
-            d.high === 215 &&
-            !d.invert,
-        )}
-        onChange={(index) => {
-          const { mask, bands, windows } = looks[index];
-          change({
-            mask,
-            bands,
-            windows,
-            light: windows,
-            invert: false,
-            low: 55,
-            mid: 130,
-            high: 215,
-          });
-        }}
-      />
+      {!d.templateId && (
+        <>
+          <h3>Style presets</h3>
+          <ChoiceStrip
+            label="Style presets"
+            items={looks.map((look) => look.name)}
+            value={looks.findIndex(
+              (look) =>
+                look.mask === d.mask &&
+                look.bands === d.bands &&
+                look.windows === d.windows &&
+                d.low === 55 &&
+                d.mid === 130 &&
+                d.high === 215 &&
+                !d.invert,
+            )}
+            onChange={(index) => {
+              const { mask, bands, windows } = looks[index];
+              change({
+                mask,
+                bands,
+                windows,
+                light: windows,
+                invert: false,
+                low: 55,
+                mid: 130,
+                high: 215,
+              });
+            }}
+          />
+        </>
+      )}
       <h3>Soldermask</h3>
       <div className="pcbMasks" role="group" aria-label="Soldermask">
         {Object.entries(masks).map(([name, hex]) => (
@@ -441,36 +513,44 @@ export function StylePanel(props: Options & { b?: Preview }) {
           )[d.mask]
         }
       </p>
-      <h3>Highlights</h3>
-      <ChoiceStrip
-        label="Highlight material"
-        items={["Metal", "Silkscreen", "Windows"]}
-        value={d.bands === 2 ? 0 : d.windows ? 2 : 1}
-        onChange={(i) =>
-          change({
-            bands: i === 0 ? 2 : Math.max(3, d.bands),
-            windows: i === 2,
-            light: i === 2,
-          })
-        }
-      />
+      {!d.templateId && (
+        <>
+          <h3>Highlights</h3>
+          <ChoiceStrip
+            label="Highlight material"
+            items={["Metal", "Silkscreen", "Windows"]}
+            value={d.bands === 2 ? 0 : d.windows ? 2 : 1}
+            onChange={(i) =>
+              change({
+                bands: i === 0 ? 2 : Math.max(3, d.bands),
+                windows: i === 2,
+                light: i === 2,
+              })
+            }
+          />
+        </>
+      )}
       <p className="pcbNote">
         {d.mask === "White" ? "Black" : "White"} ink sits above the mask. Thin
         strips of mask can wash away between metal details.
       </p>
-      {check("invert", "Invert brightness")}
+      {!d.templateId && check("invert", "Invert brightness")}
       {d.bands >= 3 && d.windows && check("light", "Simulate a warm backlight")}
       {b && <LayerBalance b={b} />}
-      <h3>Tonal layers</h3>
-      <ChoiceStrip
-        label="Tonal layers"
-        items={["2 tones", "3 tones", "4 tones"]}
-        value={d.bands - 2}
-        onChange={(i) => change({ bands: i + 2 })}
-      />
-      {range("low", "Mask cutoff")}
-      {d.bands === 4 && range("mid", "Covered copper cutoff")}
-      {d.bands >= 3 && range("high", "Highlight cutoff")}
+      {!d.templateId && (
+        <>
+          <h3>Tonal layers</h3>
+          <ChoiceStrip
+            label="Tonal layers"
+            items={["2 tones", "3 tones", "4 tones"]}
+            value={d.bands - 2}
+            onChange={(i) => change({ bands: i + 2 })}
+          />
+          {range("low", "Mask cutoff")}
+          {d.bands === 4 && range("mid", "Covered copper cutoff")}
+          {d.bands >= 3 && range("high", "Highlight cutoff")}
+        </>
+      )}
     </>
   );
 }
@@ -481,33 +561,40 @@ export function BoardPanel(
   const { d, change, fab, select } = props,
     { range, check, choice } = controls(props);
   const { w, h } = geometry(d);
+  const rules = templateFor(d)?.rules;
   const t = d.template,
     thicknesses = [0.8, 1, 1.6];
   return (
     <>
       <h2>Board &amp; finish</h2>
-      <label className="pcbField">
-        Board shape
-        <FilterSelect
-          label="Board shape"
-          options={Object.fromEntries(templates.map((n, i) => [i, n]))}
-          value={String(t)}
-          onSelect={(v) => {
-            const template = +v;
-            change({
-              template,
-              thin: presets[template].thin,
-              ...(template === 4 ? { windows: true, light: true } : {}),
-            });
-            track("studio_template_select", { template: templates[template] });
-          }}
-        />
-      </label>
+      {d.templateId ? (
+        <h3>{formatName(d)}</h3>
+      ) : (
+        <label className="pcbField">
+          Board shape
+          <FilterSelect
+            label="Board shape"
+            options={Object.fromEntries(templates.map((n, i) => [i, n]))}
+            value={String(t)}
+            onSelect={(v) => {
+              const template = +v;
+              change({
+                template,
+                thin: presets[template].thin,
+                ...(template === 4 ? { windows: true, light: true } : {}),
+              });
+              track("studio_template_select", {
+                template: templates[template],
+              });
+            }}
+          />
+        </label>
+      )}
       <p className="pcbNote">
         {w} × {h} mm · Two copper layers
       </p>
       {t === 2 && range("diameter", "Diameter", " mm")}
-      {t === 3 && (
+      {!d.templateId && t === 3 && (
         <>
           {range("width", "Width", " mm")}
           {range("height", "Height", " mm")}
@@ -530,42 +617,57 @@ export function BoardPanel(
           onSelect={(v) => select(v as Fab)}
         />
       </label>
+      {rules && (
+        <p className="pcbNote">
+          The original uses {rules.min_copper_width_mm} mm lines. Choose PCBWay,
+          JLCPCB or Elecrow Advanced. OSH Park needs thicker lines.
+        </p>
+      )}
       <h3>Board details</h3>
-      {t === 0 && check("hole", "3.2 mm lanyard hole")}
-      {t === 1 && (
+      {!d.templateId && (
         <>
-          {check("chamfer", "Chamfer top corners")}
-          {check("sao", "Add six plated SAO pads")}
-          <p className="pcbNote">
-            14 × 3.2 mm lanyard slot. The optional 2 × 3 header has 1 mm drills
-            on a 2.54 mm pitch. Pin 1 is marked. No power or data routing.
-          </p>
+          {t === 0 && check("hole", "3.2 mm lanyard hole")}
+          {t === 1 && (
+            <>
+              {check("chamfer", "Chamfer top corners")}
+              {check("sao", "Add six plated SAO pads")}
+              <p className="pcbNote">
+                14 × 3.2 mm lanyard slot. The optional 2 × 3 header has 1 mm
+                drills on a 2.54 mm pitch. Pin 1 is marked. No power or data
+                routing.
+              </p>
+            </>
+          )}
+          {t === 2 && check("ring", "Metal border ring")}
+          {t === 3 &&
+            (d.sample >= 9 ? (
+              check("clipCorners", "Clip all four corners")
+            ) : (
+              <p className="pcbNote">
+                Four 3.2 mm mounting holes, 6.5 mm from each edge.
+              </p>
+            ))}
+          {t === 4 && check("stand", "Leave 10 mm clear for a stand")}
         </>
       )}
-      {t === 2 && check("ring", "Metal border ring")}
-      {t === 3 &&
-        (d.sample >= 9 ? (
-          check("clipCorners", "Clip all four corners")
-        ) : (
-          <p className="pcbNote">
-            Four 3.2 mm mounting holes, 6.5 mm from each edge.
-          </p>
-        ))}
-      {t === 4 && check("stand", "Leave 10 mm clear for a stand")}
       {check("wideMargin", "Wide margins")}
       <p className="pcbNote">
         Trim art around edges and holes to leave at least 0.7 mm for routing.
         Useful for Elecrow.
       </p>
-      {check("bites", "Mouse-bite perforations")}
-      {d.bites && (
-        <p className="pcbNote">
-          Routed notches flank two rows of 0.5 mm non-plated holes. Confirm tab
-          placement with your fabricator.
-        </p>
+      {!d.templateId && (
+        <>
+          {check("bites", "Mouse-bite perforations")}
+          {d.bites && (
+            <p className="pcbNote">
+              Routed notches flank two rows of 0.5 mm non-plated holes. Confirm
+              tab placement with your fabricator.
+            </p>
+          )}
+          {check("mark", "Made at ShipAtoms · back silk")}
+          {choice("shape", "Metal accent")}
+        </>
       )}
-      {check("mark", "Made at ShipAtoms · back silk")}
-      {choice("shape", "Metal accent")}
     </>
   );
 }

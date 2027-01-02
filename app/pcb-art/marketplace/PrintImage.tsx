@@ -14,16 +14,7 @@ export default function PrintImage({
       className="artPrint"
       data-landmark={!!work.item.archive}
       src={hero ? work.front : work.small}
-      srcSet={
-        work.small +
-        " " +
-        (work.item.archive ? 720 : 640) +
-        "w, " +
-        work.front +
-        " " +
-        (work.item.archive ? (work.h > work.w ? 1320 : 1226) : 1344) +
-        "w"
-      }
+      srcSet={work.srcSet}
       sizes={
         hero
           ? "(max-width: 800px) 90vw, 54vw"

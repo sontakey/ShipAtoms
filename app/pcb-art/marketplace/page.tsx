@@ -5,6 +5,9 @@ import { PcbIcon } from "@/components/PcbIcon";
 import { base, pageInfo } from "@/lib";
 import {
   marketPath,
+  badgePath,
+  originalImage,
+  features,
   originals,
   originator,
   originalPath,
@@ -16,6 +19,51 @@ import Gallery from "./Gallery";
 import "./marketplace.css";
 
 export const metadata = pageInfo(marketPath);
+function SeasonalDrop() {
+  const [lead, left, right] = features;
+  return (
+    <section className="artDrop" aria-labelledby="new-year">
+      <div className="artDropCopy">
+        <div className="artByline">
+          Lunar New Year · <time dateTime="2027-02-06">Feb 6, 2027</time>
+        </div>
+        <h2 id="new-year">
+          Year of the
+          <br /> {lead.name.replace(/ 20\d\d$/, "")}
+        </h2>
+        <p>Add a name in gold or white ink and a note on the back.</p>
+        <div className="artDropLinks">
+          <ActionLink primary href={originalPath(lead)}>
+            View card <PcbIcon name="arrow" size={16} />
+          </ActionLink>
+          <ActionLink href={marketPath + "#zodiac"}>
+            See the set <PcbIcon name="down" size={16} />
+          </ActionLink>
+        </div>
+      </div>
+      <div className="artDropStage">
+        {[left, right, lead].map((item) => (
+          <a
+            key={item.slug}
+            href={originalPath(item)}
+            aria-label={"Explore " + item.name}
+          >
+            <img
+              alt={printFor(item).alt}
+              width="630"
+              height="880"
+              src={originalImage(item, "card")}
+              srcSet={printFor(item).srcSet}
+              sizes="(max-width: 700px) 38vw, 21vw"
+              fetchPriority={item === lead ? "high" : "auto"}
+              decoding="async"
+            />
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
 export default function MarketplacePage() {
   const collection = {
     "@type": "ItemList",
@@ -25,7 +73,7 @@ export default function MarketplacePage() {
     })),
   };
   return (
-    <div className="wrap artMarket">
+    <div className="wrap artMarket artLibrary">
       <Schema
         path={marketPath}
         objects={[
@@ -39,14 +87,30 @@ export default function MarketplacePage() {
       <DetailIntro
         context={<div className="artByline">{originator}</div>}
         title="PCB Art Marketplace"
-        summary="Pick a board to remix or send to a fabricator."
         media={
           <ActionLink primary href={studioPath}>
             Design your own <PcbIcon name="arrow" />
           </ActionLink>
         }
       />
+      <SeasonalDrop />
       <Gallery works={originals.map(printFor)} />
+      <section className="artEvents">
+        <img
+          src="/pcb-art/cards/conference-badge-medium.webp"
+          width="640"
+          height="500"
+          loading="lazy"
+          alt="Luna circuit board badge with a lanyard slot"
+        />
+        <div>
+          <div className="artByline">Custom boards</div>
+          <h2>Badges for your event</h2>
+          <ActionLink href={badgePath}>
+            Request a quote <PcbIcon name="arrow" size={17} />
+          </ActionLink>
+        </div>
+      </section>
       <section className="artCreators" aria-labelledby="creators">
         <div>
           <div className="artByline">ShipAtoms Creator Program</div>
@@ -77,6 +141,7 @@ export default function MarketplacePage() {
       </section>
       <SectionNav label="PCB art resources">
         <a href={studioPath}>PCB Art Studio</a>
+        <a href={badgePath}>Event badges</a>
         <a href="/guides/pcb-art">PCB art guide</a>
         <a href="/tools/pcb-art">Image converter</a>
       </SectionNav>

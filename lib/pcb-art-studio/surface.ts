@@ -46,6 +46,7 @@ export type PcbBoardSpec = Pick<
   | "holes"
   | "cells"
   | "backInk"
+  | "backCells"
   | "thickness"
 > &
   Pick<Board["d"], "mask" | "finish" | "light" | "windows"> & {
@@ -57,7 +58,8 @@ export type PlateMaps = [
   ReturnType<typeof surface>,
 ];
 export function textureDensity(s: PcbBoardSpec, back: boolean, card = false) {
-  return card || (back && !s.windows && !s.backInk)
+  return card ||
+    (back && !s.windows && !s.backInk && !s.backCells.some(Boolean))
     ? 1
     : Math.max(1, Math.min(3, Math.floor(1510 / Math.max(s.W, s.H))));
 }
@@ -72,6 +74,7 @@ export function boardToSpec(b: Board): PcbBoardSpec {
     holes,
     cells,
     backInk,
+    backCells,
     thickness,
     d: { mask, finish, light, windows },
   } = b;
@@ -85,6 +88,7 @@ export function boardToSpec(b: Board): PcbBoardSpec {
     holes,
     cells,
     backInk,
+    backCells,
     thickness,
     mask,
     finish,
@@ -197,9 +201,7 @@ export function surface(s: PcbBoardSpec, back = false, density = 1) {
       const cell = back
         ? backInk?.[src]
           ? INK
-          : cells[src] === GLASS
-            ? GLASS
-            : 0
+          : s.backCells[src]
         : cells[src];
       const m = cell === METAL,
         window = cell === GLASS;

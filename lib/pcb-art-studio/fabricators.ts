@@ -1,10 +1,11 @@
 import { merchant } from "../merchant";
-import type { Board } from "./design";
+import type { Board, Design } from "./design";
+import { templateFor } from "./templates";
 
 // Two outside 1 oz layers on routed FR-4. These are studio guardrails for
 // prototypes, not the limits of every service. Sources and margins are in
 // docs/pcb-art-studio.md. Units are millimetres unless otherwise indicated.
-export const rulesVersion = "2027-01-01.1";
+export const rulesVersion = "2027-01-02.1";
 export const etchAllowance = 0.2;
 export const fabs = ["PCBWay", "Elecrow", "JLCPCB", "OSH Park"] as const;
 export type Fab = (typeof fabs)[number];
@@ -108,10 +109,34 @@ const profiles: Record<Fab, Process> = {
   },
 };
 
-export function processFor(fab: Fab, mask: string): Process {
+// The minimum line and space in the original artwork determine the required
+// service. Preserve that choice through editing, readback and the order receipt.
+type Selection = Pick<Design, "templateId">;
+export function serviceFor(fab: Fab, d: Selection) {
+  const source = templateFor(d)?.rules;
+  if (!source) return "standard";
+  const limit = profiles[fab];
+  const fits = (trace: number, gap: number) =>
+    source.min_copper_width_mm * (1 - etchAllowance) >= trace &&
+    source.min_copper_gap_mm * (1 - etchAllowance) >= gap;
+  if (fits(limit.trace, limit.gap)) return "standard";
+  if (fab === "Elecrow" && fits(advancedLine, advancedLine)) return "advanced";
+  return "unavailable";
+}
+const advancedLine = 3 * 0.0254; // Elecrow Advanced, 3 mil.
+
+export function processFor(fab: Fab, mask: string, d?: Selection): Process {
   if (!Object.hasOwn(profiles, fab))
     throw Error("Choose a supported fabrication profile.");
   const rules = profiles[fab];
+  if (d && serviceFor(fab, d) === "advanced")
+    return {
+      ...rules,
+      trace: advancedLine,
+      gap: advancedLine,
+      lead: "Ask Elecrow for an Advanced PCB production date.",
+      stock: "Elecrow Advanced PCB. Confirm the fine copper lines and spacing.",
+    };
   if (fab === "JLCPCB" && ["Black", "White", "Matte Black"].includes(mask))
     return { ...rules, maskWeb: 0.13 };
   return rules;
@@ -171,14 +196,60 @@ export function priceGuide(
   const oversized = !osh && Math.max(w, h) > 100;
   const factor = osh ? (w * h) / 25.4 ** 2 : Math.max(1, (w * h) / 10000);
   const total = Math.round(price * multiples * factor * 100) / 100;
+  const process = processFor(fab, d.mask, d);
+  const service = serviceFor(fab, d);
+  const plate = templateFor(d);
+  const estimate = plate?.price_estimates_usd;
+  const matches =
+    estimate &&
+    d.finish === "ENIG Gold" &&
+    d.thin === 1.6 &&
+    d.mask === plate?.mask;
+  // No advanced Elecrow rate or ten-card JLCPCB figure was supplied.
+  // Do not scale regular-service rates into estimates for a different job.
+  if (service !== "standard" || (estimate && fab === "JLCPCB")) {
+    const amount =
+      service === "standard" && matches && batch === 5
+        ? estimate[5]
+        : undefined;
+    return {
+      service,
+      amount,
+      copies,
+      oversized,
+      lead: process.lead,
+      display:
+        service === "unavailable"
+          ? "No fit"
+          : amount == null
+            ? "Quote"
+            : "$" + amount.toFixed(2),
+      time:
+        service === "unavailable"
+          ? "6 mil minimum"
+          : service === "advanced"
+            ? "Advanced only"
+            : time,
+      upload:
+        service === "advanced"
+          ? "Choose Advanced PCB before uploading the ZIP. Check line spacing, price and production date."
+          : service === "unavailable"
+            ? ""
+            : upload,
+    };
+  }
   return {
+    service,
     amount: total,
-    display: "$" + (Number.isInteger(total) ? total : total.toFixed(2)),
-    time,
+    display:
+      "$" +
+      (Number.isInteger(total) ? total : total.toFixed(2)) +
+      (estimate ? "+" : ""),
+    time: estimate ? "Base · " + time : time,
     upload,
     copies,
     oversized,
-    lead: processFor(fab, d.mask).lead,
+    lead: process.lead,
   };
 }
 

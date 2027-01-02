@@ -14,12 +14,14 @@ import { downloadFile } from "@/components/PcbShareSheet";
 import { ActionButton, ChoiceStrip } from "@/components/ShellKit";
 import { track } from "@/lib/analytics";
 import { templates, type Board } from "@/lib/pcb-art-studio/design";
+import { templateFor } from "@/lib/pcb-art-studio/templates";
 import { Checks, summarize, type Check } from "@/lib/pcb-art-studio/checks";
 import {
   fabs,
   orderDestination,
   priceGuide,
   processFor,
+  serviceFor,
   type Fab,
   type Batch,
 } from "@/lib/pcb-art-studio/fabricators";
@@ -272,6 +274,7 @@ function Estimates({
   batch,
   setBatch,
 }: Pick<Props, "fab" | "select" | "batch" | "setBatch"> & { b: Board }) {
+  const plate = templateFor(b.d);
   return (
     <>
       <ChoiceStrip
@@ -294,16 +297,25 @@ function Estimates({
               <strong>{price.display}</strong>
               <small>
                 {price.time}
-                {price.copies !== batch ? " · " + price.copies + " boards" : ""}
+                {price.service !== "unavailable" && price.copies !== batch
+                  ? " · " + price.copies + " boards"
+                  : ""}
               </small>
             </button>
           );
         })}
       </div>
-      <p className="pcbNote">
-        USD estimates from published prototype pricing. Finish and shipping can
-        cost extra.
-      </p>
+      {plate?.rules ? (
+        <p className="pcbNote">
+          {plate.rules.min_copper_width_mm} mm lines. USD estimates exclude
+          shipping and tax.
+        </p>
+      ) : (
+        <p className="pcbNote">
+          USD estimates from published prototype pricing. Finish and shipping
+          can cost extra.
+        </p>
+      )}
       {Math.max(b.w, b.h) > 100 && (
         <p className="pcbNote">
           Over 100 mm. We scale the base by area above 100 cm². Ask for a
@@ -331,7 +343,7 @@ function Handoff({
 }) {
   const [copied, setCopied] = useState("");
   const price = priceGuide(b, fab, batch);
-  const profile = processFor(fab, b.d.mask);
+  const profile = processFor(fab, b.d.mask, b.d);
   const href = orderDestination(fab);
   const job = settings(b, fab, batch);
   useEffect(() => setCopied(""), [job]);
@@ -342,7 +354,7 @@ function Handoff({
           {fab} · {price.copies} boards
         </h3>
       )}
-      {original?.archive?.mask === "Blue" && (
+      {original?.archive?.mask === "Blue" && b.d.mask !== "Blue" && (
         <p className="pcbColorNote">
           The render and KiCad file use blue. Ask the fab to change the mask to
           matte black.
@@ -424,7 +436,12 @@ export default function OrderPanel({
   setBatch,
   notify,
 }: Props) {
-  const hasArtwork = b?.counts.slice(1).some(Boolean);
+  const hasArtwork =
+    b &&
+    (b.counts.slice(1).some(Boolean) ||
+      b.backCells.some(Boolean) ||
+      b.backInk?.some(Boolean));
+  const estimate = b && templateFor(b.d)?.price_estimates_usd;
   const { current, retry } = useReview(
     stale || !hasArtwork ? undefined : b,
     fab,
@@ -601,6 +618,7 @@ export default function OrderPanel({
           )}
         {change &&
           fab === "OSH Park" &&
+          serviceFor(fab, b.d) !== "unavailable" &&
           failures.some((c) => ["stock", "finish"].includes(c.id)) && (
             <ActionButton
               className="pcbWide"
@@ -630,15 +648,32 @@ export default function OrderPanel({
       {!zip && downloadButton}
       <details className="pcbAssumptions">
         <summary>How we estimate</summary>
-        <p>
-          Jan 2027 rates for standard two-layer boards. PCBWay starts at $5 for
-          ten, even when you need five. Elecrow starts at $1 for five, JLCPCB at
-          $2. We double five-board rates for ten.
-        </p>
-        <p>
-          OSH Park charges $5 per square inch for three purple ENIG boards. We
-          round up to full sets of three and use the outer dimensions.
-        </p>
+        {estimate ? (
+          <>
+            <p>
+              One design on 1.6 mm FR-4 with ENIG at JLCPCB costs an estimated $
+              {estimate[5].toFixed(2)} for five or ${estimate[50].toFixed(2)}{" "}
+              for 50. The tscircuit estimate uses Dec 22, 2026 rates. Mask
+              surcharges may apply.
+            </p>
+            <p>
+              PCBWay starts at $5 for ten before finish upgrades. Ask Elecrow
+              for an Advanced PCB quote.
+            </p>
+          </>
+        ) : (
+          <>
+            <p>
+              Jan 2027 rates for standard two-layer boards. PCBWay starts at $5
+              for ten, even when you need five. Elecrow starts at $1 for five,
+              JLCPCB at $2. We double five-board rates for ten.
+            </p>
+            <p>
+              OSH Park charges $5 per square inch for three purple ENIG boards.
+              We round up to full sets of three and use the outer dimensions.
+            </p>
+          </>
+        )}
         <p>
           Matte mask, ENIG and large gold areas can cost more. Lead times
           exclude shipping. Confirm the final price and date with the shop.

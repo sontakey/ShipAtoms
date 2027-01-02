@@ -6,6 +6,8 @@ import { useBrowseState } from "@/components/useBrowseState";
 import { PcbIcon } from "@/components/PcbIcon";
 import {
   categories,
+  zodiacSet,
+  setEstimate,
   originalMovie,
   originalPath,
   originalTitle,
@@ -86,7 +88,7 @@ function ArtCard({
         <div className="artMat" data-tone={item.tone} data-motion={active}>
           <PrintImage work={work} eager={eager} />
           {active &&
-            (item.archive ? (
+            (item.sweep ? (
               <video
                 aria-hidden="true"
                 data-playing={loaded}
@@ -116,7 +118,7 @@ function ArtCard({
         </div>
         <p className="artSpec">
           {work.label}
-          {item.archive?.mask === "Blue" && (
+          {item.archive?.mask === "Blue" && work.mask !== "Blue" && (
             <>
               {" "}
               · <span>Blue shown</span>
@@ -151,8 +153,27 @@ export default function Gallery({ works }: { works: Print[] }) {
   const filtered = works.filter(
     ({ item }) => category === "All" || item.categories.includes(category),
   );
+  const showCards = category === "All" || category === "Trading cards";
+  const rest = filtered.filter(
+    (w) => !zodiacSet.some((slot) => slot.item?.slug === w.item.slug),
+  );
+  function print(work: Print) {
+    return (
+      <ArtCard
+        key={work.item.slug}
+        work={work}
+        eager={false}
+        active={active === work.item.slug}
+        play={(start) =>
+          setActive((current) =>
+            start ? work.item.slug : current === work.item.slug ? "" : current,
+          )
+        }
+      />
+    );
+  }
   return (
-    <div className="artGallery">
+    <div className="artGallery" id="designs">
       <FilterChips
         label="Board categories"
         value={category}
@@ -166,25 +187,57 @@ export default function Gallery({ works }: { works: Print[] }) {
           {filtered.length} {filtered.length === 1 ? "design" : "designs"}
         </span>
       </FilterChips>
-      <div className="artGrid">
-        {filtered.map((work, index) => (
-          <ArtCard
-            key={work.item.slug}
-            work={work}
-            eager={index < 3}
-            active={active === work.item.slug}
-            play={(start) =>
-              setActive((current) =>
-                start
-                  ? work.item.slug
-                  : current === work.item.slug
-                    ? ""
-                    : current,
-              )
-            }
-          />
-        ))}
-      </div>
+      {showCards && (
+        <section className="artAlbum" aria-labelledby="zodiac">
+          <div className="artAlbumHead">
+            <h2 id="zodiac">Zodiac Card Set</h2>
+            <span>12 cards · 63 × 88 mm</span>
+          </div>
+          <div className="artGrid">
+            {zodiacSet
+              .map((slot, i) => ({ ...slot, i }))
+              .sort((a, b) => Number(!!b.item) - Number(!!a.item))
+              .map(({ animal, item, i }) => {
+                const work = filtered.find((w) => w.item.slug === item?.slug);
+                return (
+                  <div key={animal} className="artSlot">
+                    <div className="artNumber">
+                      Card {String(i + 1).padStart(2, "0")}
+                    </div>
+                    {work ? (
+                      print(work)
+                    ) : (
+                      <div className="artUpcoming">
+                        {animal}
+                        <span>Coming soon</span>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+          </div>
+          {setEstimate(5) && setEstimate(50) && (
+            <details className="artSetCost">
+              <summary>What would the full set cost?</summary>
+              <p>
+                Upload each design separately. JLCPCB estimates come to{" "}
+                {setEstimate(5)} for five of each card or {setEstimate(50)} for
+                50 of each.
+              </p>
+              <p>
+                These are tscircuit estimates for bare boards. Allow for color
+                fees, shipping and taxes.
+              </p>
+            </details>
+          )}
+        </section>
+      )}
+      {rest.length > 0 && (
+        <>
+          {showCards && <h2 className="artMore">More from ShipAtoms</h2>}
+          <div className="artGrid">{rest.map(print)}</div>
+        </>
+      )}
     </div>
   );
 }

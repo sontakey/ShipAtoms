@@ -21,11 +21,15 @@ import {
   geometry,
   presets,
   starterPresets,
-  templates,
+  formatName,
   samples,
   starterPosters,
   type Design,
 } from "@/lib/pcb-art-studio/design";
+import {
+  designName,
+  emptyPersonalization,
+} from "@/lib/pcb-art-studio/templates";
 import { compose, type Draft } from "@/lib/pcb-art-studio/artwork";
 import {
   importImage,
@@ -132,12 +136,15 @@ function FilmLegend({
   }[film];
   const hasArt =
     film === "Copper"
-      ? pads || (!rear && (b.counts[1] || b.counts[2]))
+      ? pads ||
+        (rear
+          ? b.backCells.some((c) => c === 1 || c === 2)
+          : b.counts[1] || b.counts[2])
       : film === "Mask"
-        ? pads || b.counts[4] || (!rear && b.counts[2])
+        ? pads || b.counts[4] || (rear ? b.backCells.includes(2) : b.counts[2])
         : film === "Ink"
           ? rear
-            ? b.backInk
+            ? b.backInk?.some(Boolean)
             : b.counts[3]
           : film === "Drills"
             ? b.holes.length
@@ -258,7 +265,7 @@ export default function Studio({
     ? "/pcb-art/cards/" + starterPosters[posterIndex]
     : undefined;
   const title =
-    d.title.trim() ||
+    designName(d) ||
     (draft.art || (uploadLink && shared) ? "Your artwork" : samples[d.sample]);
   const [back, flip] = useState(false),
     [unavailable, setUnavailable] = useState(false);
@@ -305,6 +312,7 @@ export default function Studio({
               "",
               url.pathname + url.search + url.hash,
             );
+            activate(true);
             stepTo(1);
             track("studio_template_select", { template: starter.name });
           } else next = localDraft();
@@ -312,6 +320,8 @@ export default function Studio({
         if (cancelled) return;
         if (next)
           dispatch({ type: "restore", draft: next, shared: !!initialCode });
+        if (initialCode && (next?.design ?? initialDesign).templateId)
+          stepTo(1);
         start(false);
       } catch {
         if (cancelled) return;
@@ -372,19 +382,22 @@ export default function Studio({
         (autoPreviewDelay(preset, true) !== undefined && !unavailable);
       cancel = queue.request(
         draft,
-        prepare ? "board" : "poster",
+        prepare ? "board" : draft.design.templateId ? "files" : "poster",
         setPreview,
         () =>
           say(
             "Could not prepare this preview. Check your connection and retry.",
           ),
+        draft.design.templateId || Object.keys(draft.design.inscriptions).length
+          ? fab
+          : undefined,
       );
     });
     return () => {
       cancel?.();
       cancelAnimationFrame(id);
     };
-  }, [draft, loading, retry, queue, preset, unavailable]);
+  }, [draft, loading, retry, queue, preset, unavailable, fab]);
   useEffect(() => {
     function key(e: KeyboardEvent) {
       if (
@@ -411,6 +424,17 @@ export default function Studio({
     flip(false);
   }, [t, w, h, d.chamfer, d.clipCorners, d.bites]);
 
+  function face(value: boolean) {
+    if (flat || unavailable) {
+      setFlat(true);
+      showRear(value);
+      selectFilm("All");
+    } else {
+      activate(true);
+      viewer.current?.resetView(value ? "back" : "front");
+    }
+    flip(value);
+  }
   function replace(next: Draft, group?: string) {
     dispatch({ type: "replace", draft: next, group });
     say("");
@@ -443,7 +467,14 @@ export default function Studio({
     try {
       const art = await importImage(file);
       replace({
-        design: { ...d, fit: "Contain", scale: 100, cropX: 0, cropY: 0 },
+        design: {
+          ...d,
+          ...(d.templateId ? { ...emptyPersonalization, sample: 0 } : {}),
+          fit: "Contain",
+          scale: 100,
+          cropX: 0,
+          cropY: 0,
+        },
         art,
       });
       go(1);
@@ -649,7 +680,7 @@ export default function Studio({
               dispatch({ type: "fork" });
               track("studio_share", {
                 method: "remix",
-                template: templates[t],
+                template: formatName(d),
               });
             }}
           >
@@ -731,7 +762,7 @@ export default function Studio({
                 posterAlt={
                   title +
                   " · " +
-                  templates[t] +
+                  formatName(d) +
                   " in " +
                   d.mask +
                   " and " +
@@ -739,7 +770,7 @@ export default function Studio({
                 }
                 fallback={
                   b ? (
-                    <Flat b={b} />
+                    <Flat b={b} rear={back} />
                   ) : (
                     <span className="pcbLoading">Preparing artwork...</span>
                   )
@@ -847,7 +878,7 @@ export default function Studio({
               <div className="pcbDetails">
                 <div>
                   <strong>{title}</strong>
-                  <span>{templates[t]}</span>
+                  <span>{formatName(d)}</span>
                 </div>
                 <div>
                   <span>
@@ -917,7 +948,13 @@ export default function Studio({
               {step === 0 && (
                 <StartPanel
                   draft={draft}
-                  replace={replace}
+                  replace={(next) => {
+                    replace(next);
+                    if (next.design.templateId) {
+                      if (back || rear) face(false);
+                      go(1);
+                    }
+                  }}
                   upload={upload}
                   loading={reading}
                 />
@@ -925,6 +962,13 @@ export default function Studio({
               {step === 1 && (
                 <ArtPanel
                   {...options}
+                  rear={flat ? rear : back}
+                  face={face}
+                  review={
+                    !stale && preview?.review?.fab === fab
+                      ? preview.review
+                      : undefined
+                  }
                   draft={draft}
                   upload={upload}
                   loading={reading}
@@ -961,7 +1005,7 @@ export default function Studio({
                   </div>
                   <h3>{title}</h3>
                   <p className="pcbNote">
-                    {templates[t]} · {w} × {h} × {thickness} mm
+                    {formatName(d)} · {w} × {h} × {thickness} mm
                   </p>
                   <p className="pcbNote">
                     {d.mask} · {d.finish} ·{" "}
@@ -989,6 +1033,11 @@ export default function Studio({
               )}
               {step === 5 && (
                 <OrderPanel
+                  original={
+                    preset && d.templateId
+                      ? findOriginal(d.templateId)
+                      : undefined
+                  }
                   b={b}
                   fab={fab}
                   select={setFab}
