@@ -653,7 +653,16 @@
     "coretechr--zerobug": "https://raw.githubusercontent.com/CoretechR/ZeroBug/HEAD/ZeroBug.JPG",
     "josssphzhou--unbolt": "https://raw.githubusercontent.com/JosssphZhou/unbolt/bedc1c9b569c92d950fd8cb9c30a17b3e8e7af93/docs/images/exploded.png",
     "kouhei1970--kouroute": "https://raw.githubusercontent.com/kouhei1970/KouRoute/fe06d8e1f7b2ee1f320a697cab5be3c50c1c5902/docs/images/demo_4layer.svg",
-    "brisk4t--tinyasr-mosaico": "https://raw.githubusercontent.com/Brisk4t/TinyASR-Mosaico/main/images/TinyASR%20Mosaico%20Cover.jpg"
+    "brisk4t--tinyasr-mosaico": "https://raw.githubusercontent.com/Brisk4t/TinyASR-Mosaico/main/images/TinyASR%20Mosaico%20Cover.jpg",
+    "hinata-344--wristmate_orbit_oss": "https://raw.githubusercontent.com/Hinata-344/WristMate_Orbit_OSS/HEAD/docs/images/cover.png",
+    "f18c052f--smart-trashbox-tribute": "https://raw.githubusercontent.com/f18c052f/smart-trashbox-tribute/HEAD/docs/img/photo/desk.webp",
+    "darakuneko--pipette-desktop": "https://raw.githubusercontent.com/darakuneko/pipette-desktop/HEAD/docs/screenshots/layer-panel-collapsed.png",
+    "cosmo--pi-utility": "https://raw.githubusercontent.com/Cosmo/pi-utility/HEAD/.github/window-light.png",
+    "khromov--esp32-blood": "https://raw.githubusercontent.com/khromov/esp32-blood/HEAD/docs/img/show-on-the-board.png",
+    "homemadegarbage--shiseigyo-3-n1": "https://raw.githubusercontent.com/homemadegarbage/SHISEIGYO-3-N1/HEAD/images/main.jpg",
+    "kaz-mac--m5din-efi-selector": "https://raw.githubusercontent.com/kaz-mac/M5Din-EFI-Selector/HEAD/docs/menu.webp",
+    "ochisamu--stackchan-offline-talk": "https://raw.githubusercontent.com/ochisamu/stackchan-offline-talk/HEAD/media/stackchan-conversation.gif",
+    "mikihiroshi--offline-talk-corep4x": "https://raw.githubusercontent.com/MikiHiroshi/offline-talk-corep4x/HEAD/docs/face.png"
   },
   "devices": {
     "openai--openai-live-esp32": "waveshare-esp32-s3-touch-amoled-1-75",

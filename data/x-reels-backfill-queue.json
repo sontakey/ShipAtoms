@@ -2,81 +2,81 @@
   "schema_version": 1,
   "updated_at": "2027-01-02T02:26:17.453Z",
   "target_clips": 2000,
-  "current_clips": 531,
+  "current_clips": 551,
   "queries": [
     {
       "id": "q-esp32-s3",
       "query": "(ESP32 OR \"ESP32-S3\" OR \"ESP32-P4\" OR M5Stack OR Cardputer OR StackChan) has:videos -is:retweet -is:reply lang:en",
       "status": "ready",
-      "last_cursor": "b26v89c19zqg8o3juzryhdec0b4cbz3iki9rxfctemwl9",
-      "last_run_at": "2027-01-02T02:26:17.453Z",
-      "last_run_pages": 1,
-      "last_run_results": 25,
+      "last_cursor": "b26v89c19zqg8o3juzryh94a69d3isaafv9tzrjf2d6kd",
+      "last_run_at": "2027-01-02T13:32:50.001Z",
+      "last_run_pages": 2,
+      "last_run_results": 35,
       "priority": "high"
     },
     {
       "id": "q-lerobot-physai",
       "query": "(LeRobot OR \"SO-100\" OR \"SO-101\" OR \"physical AI\" OR \"robot arm\" OR \"robotic hand\") has:videos -is:retweet -is:reply lang:en",
       "status": "ready",
-      "last_cursor": "b26v89c19zqg8o3juzryhho37y2kv5megg9g8uu3l57y5",
-      "last_run_at": "2027-01-02T02:26:17.453Z",
+      "last_cursor": "b26v89c19zqg8o3juzryhhnhlizo2h7dekn2wocp4kz25",
+      "last_run_at": "2027-01-02T13:32:50.001Z",
       "last_run_pages": 1,
-      "last_run_results": 25
+      "last_run_results": 10
     },
     {
       "id": "q-pcb-eda",
       "query": "(KiCad OR tscircuit OR atopile OR Quilter OR JLCPCB OR \"custom PCB\" OR \"pick and place\") has:videos -is:retweet -is:reply lang:en",
       "status": "ready",
-      "last_cursor": "b26v89c19zqg8o3juzrxn6gt37exzjrfbow57l0s5tbp9",
-      "last_run_at": "2027-01-02T02:26:17.453Z",
+      "last_cursor": "b26v89c19zqg8o3juzrxn4avp5zlsmqyn6zxk7zw2u8ot",
+      "last_run_at": "2027-01-02T13:32:50.001Z",
       "last_run_pages": 1,
-      "last_run_results": 25,
+      "last_run_results": 4,
       "priority": "high"
     },
     {
       "id": "q-cad-3dp",
       "query": "(OpenSCAD OR CadQuery OR Build123d OR Voron OR \"compliant mechanism\" OR \"CNC milled\") has:videos -is:retweet -is:reply lang:en",
       "status": "ready",
-      "last_cursor": "b26v89c19zqg8o3juzrx7o2sthac4gf7ma4s3uhhroy9p",
-      "last_run_at": "2027-01-02T02:26:17.453Z",
+      "last_cursor": "b26v89c19zqg8o3juzrwsmqm8myk44f30lox4trszhail",
+      "last_run_at": "2027-01-02T13:32:50.001Z",
       "last_run_pages": 1,
-      "last_run_results": 25,
+      "last_run_results": 10,
       "priority": "low"
     },
     {
       "id": "q-wearables-eink",
       "query": "(\"smart glasses\" OR \"smart ring\" OR \"open wearable\" OR \"e-ink\" OR TRMNL OR cyberdeck OR Meshtastic) (ESP32 OR DIY OR built OR PCB) has:videos -is:retweet -is:reply lang:en",
       "status": "ready",
-      "last_cursor": "b26v89c19zqg8o3juzrx7o3p27bynv614xje3ko07oad9",
-      "last_run_at": "2027-01-02T02:26:17.453Z",
+      "last_cursor": "b26v89c19zqg8o3juzrwdniudwljt5grlj6jg2id34pz1",
+      "last_run_at": "2027-01-02T13:32:50.001Z",
       "last_run_pages": 1,
-      "last_run_results": 23
+      "last_run_results": 24
     },
     {
       "id": "q-claude-hardware",
       "query": "(\"Claude Code\" OR Codex OR Claude) (ESP32 OR KiCad OR PCB OR Arduino OR robot OR STM32 OR firmware) has:videos -is:retweet -is:reply lang:en",
       "status": "ready",
-      "last_cursor": "b26v89c19zqg8o3juzryhbb3q0vbqfvc1mkynp2jve9a5",
-      "last_run_at": "2027-01-02T02:26:17.453Z",
+      "last_cursor": "b26v89c19zqg8o3juzryh95s1czxcj4juvvvso3c78c59",
+      "last_run_at": "2027-01-02T13:32:50.001Z",
       "last_run_pages": 1,
-      "last_run_results": 25
+      "last_run_results": 10
     },
     {
       "id": "q-drones-motors",
       "query": "(SimpleFOC OR ODrive OR PX4 OR ArduPilot OR \"open-source drone\" OR \"cycloidal drive\" OR \"brushless motor\") has:videos -is:retweet -is:reply lang:en",
       "status": "ready",
-      "last_cursor": "b26v89c19zqg8o3juzrwdh2kr2i229b3omp5o9xduf0jh",
-      "last_run_at": "2027-01-02T02:26:17.453Z",
+      "last_cursor": "b26v89c19zqg8o3juzrvydo1r2peil50w0a30p0n5qrul",
+      "last_run_at": "2027-01-02T13:32:50.001Z",
       "last_run_pages": 1,
-      "last_run_results": 23,
+      "last_run_results": 9,
       "priority": "low"
     },
     {
       "id": "q-fpga-synth-kbd",
       "query": "(FPGA OR \"Tiny Tapeout\" OR \"DIY synth\" OR Eurorack OR \"split keyboard\" OR ZMK OR QMK) (PCB OR built OR demo) has:videos -is:retweet -is:reply lang:en",
       "status": "ready",
-      "last_cursor": "b26v89c19zqg8o3juzrvydm951wjstn9ohx2pi4r38tx9",
-      "last_run_at": "2027-01-02T02:26:17.453Z",
+      "last_cursor": "b26v89c19zqg8o3juzoz4vhdylpfv0djrbb2cpiqzwj99",
+      "last_run_at": "2027-01-02T13:32:50.001Z",
       "last_run_pages": 1,
       "last_run_results": 20
     }

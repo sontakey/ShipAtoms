@@ -11233,5 +11233,381 @@
       "rustfmt.toml",
       "tools"
     ]
+  },
+  {
+    "repo": "Hinata-344/WristMate_Orbit_OSS",
+    "href": "/discoveries/hinata-344--wristmate_orbit_oss",
+    "topics": [
+      "Wearables",
+      "ESP32-S3",
+      "KiCad",
+      "LED"
+    ],
+    "post": "https://x.com/ROW_yuishinsha/status/2139267952813990331",
+    "name": "WristMate Orbit",
+    "summary": "WristMate Orbit is a screenless smartwatch that uses 92 LEDs and vibration for time, steps, train departures and fall alerts. The student-built watch pairs custom KiCad boards with Arduino firmware.",
+    "task": "Build v5 for the current firmware. The older v4 board uses different pin assignments.",
+    "license": "MIT (firmware); CC BY 4.0 (hardware)",
+    "archived": false,
+    "stars": 5,
+    "date": "2027-01-02",
+    "chips": [
+      "ESP32-S3",
+      "ESP32-C3"
+    ],
+    "devices": [
+      "seeed-studio-xiao-esp32s3"
+    ],
+    "files": [
+      ".gitignore",
+      "LICENSE",
+      "README.md",
+      "docs",
+      "firmware",
+      "hardware"
+    ]
+  },
+  {
+    "repo": "f18c052f/smart-trashbox-tribute",
+    "href": "/discoveries/f18c052f--smart-trashbox-tribute",
+    "topics": [
+      "Robotics",
+      "Computer vision",
+      "ESP-NOW",
+      "Raspberry Pi"
+    ],
+    "post": "https://x.com/KibidangoJp/status/2139300721246007645",
+    "name": "Smart Trashbox Tribute",
+    "summary": "A three-wheeled robot trash bin predicts where thrown paper and cans will land and drives there to catch them. A Raspberry Pi and depth camera track the object and send targets to the ESP32 base.",
+    "task": "Read the test results before building. Start with light-colored objects falling close to the bin.",
+    "license": "MIT; bundled BTstack is personal noncommercial only",
+    "archived": false,
+    "stars": 2,
+    "date": "2027-01-02",
+    "chips": [
+      "ESP32"
+    ],
+    "devices": [
+      "raspberry-pi-pi-4-model-b"
+    ],
+    "files": [
+      ".gitattributes",
+      ".gitignore",
+      "LICENSE",
+      "README.md",
+      "deploy.sh",
+      "docs",
+      "firmware",
+      "hardware",
+      "pi"
+    ]
+  },
+  {
+    "repo": "darakuneko/pipette-desktop",
+    "href": "/discoveries/darakuneko--pipette-desktop",
+    "topics": [
+      "Custom keyboards",
+      "Vial",
+      "QMK",
+      "Rust"
+    ],
+    "post": "https://x.com/daraku__neko/status/2139329889799229476",
+    "name": "Pipette",
+    "summary": "Pipette is a desktop app for changing keymaps, macros and lighting on Vial keyboards over USB. It is written in Rust and runs on Windows, Apple silicon Macs and Linux.",
+    "task": "Connect a Vial keyboard and check your platform setup notes before editing the keymap.",
+    "license": "GPL-3.0",
+    "archived": false,
+    "stars": 85,
+    "date": "2027-01-02",
+    "chips": [],
+    "devices": [],
+    "files": [
+      ".config",
+      ".github",
+      ".gitignore",
+      ".prettierrc",
+      "Cargo.lock",
+      "Cargo.toml",
+      "LICENSE",
+      "LICENSES",
+      "README.md",
+      "build",
+      "clippy.toml",
+      "crates",
+      "docs",
+      "e2e-gpui",
+      "eslint.config.js",
+      "package.json",
+      "pnpm-lock.yaml",
+      "pnpm-workspace.yaml",
+      "rust-toolchain.toml",
+      "rustfmt.toml",
+      "sample-packs",
+      "scripts",
+      "tsconfig.json",
+      "tsconfig.scripts.json",
+      "vendor",
+      "vitest.config.ts"
+    ]
+  },
+  {
+    "repo": "Cosmo/pi-utility",
+    "href": "/discoveries/cosmo--pi-utility",
+    "topics": [
+      "Raspberry Pi",
+      "GPIO",
+      "I2C",
+      "macOS"
+    ],
+    "post": "https://x.com/Alacritic_Super/status/2139230346436644875",
+    "name": "Pi Utility",
+    "summary": "Pi Utility shows Raspberry Pi pins and ports in 3D and lets you edit startup settings with checkboxes. It runs on Macs and on Raspberry Pi boards running macOS through Pectin.",
+    "task": "Look up a GPIO pin by name or number before wiring a breadboard circuit.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 80,
+    "date": "2027-01-02",
+    "chips": [],
+    "devices": [
+      "raspberry-pi-5"
+    ],
+    "files": [
+      ".github",
+      ".gitignore",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "Package.swift",
+      "README.md",
+      "Resources",
+      "Sources",
+      "Tests",
+      "build.sh"
+    ]
+  },
+  {
+    "repo": "khromov/esp32-blood",
+    "href": "/discoveries/khromov--esp32-blood",
+    "topics": [
+      "ESP32-S3",
+      "Graphics",
+      "Synthesizer",
+      "Blood"
+    ],
+    "post": "https://x.com/ahm3dhub/status/2139315773176692807",
+    "name": "ESP32 Blood demo",
+    "summary": "This Blood-language project puts a ray-traced graphics demo and a drum machine on a Waveshare ESP32-S3 display. Both run on the board itself, and a desktop simulator is included.",
+    "task": "Try the simulator, then build and flash the demo for the supported Waveshare board.",
+    "license": "MIT; bundled assets retain their licenses",
+    "archived": false,
+    "stars": 11,
+    "date": "2027-01-02",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      ".gitignore",
+      "LICENSE",
+      "Makefile",
+      "README.md",
+      "assets",
+      "docs",
+      "package.blood",
+      "port",
+      "sim",
+      "src",
+      "tools"
+    ]
+  },
+  {
+    "repo": "homemadegarbage/SHISEIGYO-3-N1",
+    "href": "/discoveries/homemadegarbage--shiseigyo-3-n1",
+    "topics": [
+      "Control systems",
+      "Reaction wheels",
+      "ESP32",
+      "IMU"
+    ],
+    "post": "https://x.com/H0meMadeGarbage/status/2139288863206146270",
+    "name": "SHISEIGYO-3 N1",
+    "summary": "SHISEIGYO-3 N1 is an ESP32 cube that stands itself up and balances using three reaction wheels. Its firmware includes a browser interface for tuning the controller over Wi-Fi.",
+    "task": "Calibrate the MPU6050 offsets before first starting the wheels, and keep hands clear of the spinning parts.",
+    "license": "MIT (stated in README)",
+    "archived": false,
+    "stars": 5,
+    "date": "2027-01-02",
+    "chips": [
+      "ESP32"
+    ],
+    "devices": [],
+    "files": [
+      "README.md",
+      "SHISEIGYO-3-N1_01",
+      "images"
+    ]
+  },
+  {
+    "repo": "kaz-mac/M5Din-EFI-Selector",
+    "href": "/discoveries/kaz-mac--m5din-efi-selector",
+    "topics": [
+      "M5Stack",
+      "UEFI",
+      "USB"
+    ],
+    "post": "https://x.com/Kaz_Macintosh/status/2139183705667272913",
+    "name": "M5Din EFI Selector",
+    "summary": "M5Din EFI Selector turns an M5Stack Din Meter into a bootable USB drive with a dial for choosing which operating system a PC starts.",
+    "task": "Back up your BitLocker recovery key and read the Secure Boot warning before installing.",
+    "license": "MIT",
+    "archived": false,
+    "stars": 5,
+    "date": "2027-01-02",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      "LICENSE",
+      "README.en.md",
+      "README.md",
+      "THIRD_PARTY_LICENSES.md",
+      "build-efi.ps1",
+      "docs",
+      "efi",
+      "include",
+      "licenses",
+      "platformio.ini",
+      "src",
+      "stl",
+      "tests",
+      "tools"
+    ]
+  },
+  {
+    "repo": "yossy79/Koyori-CMD",
+    "href": "/discoveries/yossy79--koyori-cmd",
+    "topics": [
+      "Voice commands",
+      "ESP32-S3",
+      "Arduino",
+      "Offline AI"
+    ],
+    "post": "https://x.com/yossy0107/status/2137923554142453975",
+    "name": "Koyori-CMD",
+    "summary": "Koyori-CMD recognizes custom Japanese voice commands on an ESP32-S3 without a network connection or PSRAM. You register phrases in kana and map them to actions.",
+    "task": "Run the serial example, then add an AtomS3 Lite and Atomic EchoBase for the talking robot.",
+    "license": "Apache-2.0",
+    "archived": false,
+    "stars": 6,
+    "date": "2027-01-02",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [],
+    "files": [
+      ".gitattributes",
+      ".gitignore",
+      "LICENSE",
+      "NOTICE",
+      "README.en.md",
+      "README.md",
+      "docs",
+      "examples",
+      "library.json",
+      "library.properties",
+      "platformio.ini",
+      "src",
+      "tests",
+      "tools"
+    ]
+  },
+  {
+    "repo": "ochisamu/stackchan-offline-talk",
+    "href": "/discoveries/ochisamu--stackchan-offline-talk",
+    "topics": [
+      "StackChan",
+      "Voice assistants",
+      "ESP32-S3",
+      "Offline AI"
+    ],
+    "post": "https://x.com/ochisamu/status/2138070311358902408",
+    "name": "StackChan Offline Talk",
+    "summary": "StackChan Offline Talk runs Japanese speech recognition, reply generation and speech synthesis entirely on an M5Stack StackChan. It can hold simple conversations without Wi-Fi.",
+    "task": "Flash all files from the same release together, following the firmware instructions.",
+    "license": "Apache-2.0; models and assets retain their licenses",
+    "archived": false,
+    "stars": 9,
+    "date": "2027-01-02",
+    "chips": [
+      "ESP32-S3"
+    ],
+    "devices": [
+      "m5stack-stackchan"
+    ],
+    "files": [
+      ".gitignore",
+      ".gitmodules",
+      ".nojekyll",
+      "LICENSE",
+      "NOTICE",
+      "README.md",
+      "benchmark.py",
+      "chibi.html",
+      "ctc.py",
+      "device.py",
+      "firmware",
+      "generate_kana_table.py",
+      "index.html",
+      "kome.html",
+      "licenses",
+      "media",
+      "ralomi",
+      "requirements.txt",
+      "runtime",
+      "stackchan",
+      "third_party",
+      "tiny_lm",
+      "tools"
+    ]
+  },
+  {
+    "repo": "MikiHiroshi/offline-talk-corep4x",
+    "href": "/discoveries/mikihiroshi--offline-talk-corep4x",
+    "topics": [
+      "M5Stack",
+      "Voice assistants",
+      "ESP32-P4",
+      "Offline AI"
+    ],
+    "post": "https://x.com/miki_hiroshi_77/status/2138279523640852849",
+    "name": "Offline Talk for CoreP4X",
+    "summary": "This offline Japanese voice assistant remembers facts you tell it by saving them to a microSD card. It runs entirely on an M5Stack CoreP4X.",
+    "task": "Prepare a FAT32 microSD card with at least 100 MB free before flashing.",
+    "license": "MIT; bundled components retain their licenses",
+    "archived": false,
+    "stars": 0,
+    "date": "2027-01-02",
+    "chips": [
+      "ESP32-P4"
+    ],
+    "devices": [],
+    "files": [
+      ".gitattributes",
+      ".gitignore",
+      "CMakeLists.txt",
+      "LICENSE",
+      "README.md",
+      "THIRD_PARTY_NOTICES.md",
+      "components",
+      "dependencies.lock",
+      "docs",
+      "host",
+      "licenses",
+      "main",
+      "partitions.csv",
+      "sdcard",
+      "sdkconfig.defaults",
+      "tools"
+    ]
   }
 ]

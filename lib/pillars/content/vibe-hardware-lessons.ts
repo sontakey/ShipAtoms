@@ -1,6 +1,36 @@
 import type { Resource } from "../../resources";
 
 export const reports = {
+  "Hologram cube": {
+    "title": "ESP32-S31 hologram cube prototype",
+    "author": "@NebulaInscribe",
+    "url": "https://x.com/NebulaInscribe/status/2139243737553522888",
+    "tools": "ESP32-S31 board, 1.3-inch 240x240 TFT screen, glass prism, Dupont jumper wires",
+    "fab": "Breadboard and glass prism",
+    "outcome": "Working display, case unfinished",
+    "lesson": "A loose jumper took nearly two hours to find. Reseat the leads before changing code. The first beam splitter failed to produce the effect, so test the replacement before printing the case.",
+    "order": "2027-01-02"
+  },
+  "K1C mount": {
+    "title": "AI-designed multicolor kit for a Creality K1C",
+    "author": "@mtorores",
+    "url": "https://x.com/mtorores/status/2135019963693883435",
+    "tools": "AI coding agent, build123d, 3D printing, Creality K1C, Creality CFS, Creality extruder kit",
+    "fab": "3D-printed mounts",
+    "outcome": "Over 600 color changes in a print",
+    "lesson": "The purge mount hit gussets behind the rear screw support. Give the agent the surrounding geometry, print one mount and show it exactly where the parts collide.",
+    "order": "2026-12-21"
+  },
+  "Robot bin": {
+    "title": "Mobile trash bin that catches thrown objects",
+    "author": "Y.Ohara (f18c052f)",
+    "url": "https://github.com/f18c052f/smart-trashbox-tribute",
+    "tools": "Raspberry Pi 4, Intel RealSense D435, ESP32, ESP-NOW, hand-soldered perfboard, 3D printing",
+    "fab": "Hand-soldered perfboard and printed parts",
+    "outcome": "Caught 4 of 12 throws beyond 70 cm",
+    "lesson": "The wheels slipped on fast starts. The builder used the depth camera to correct position. Dark objects registered late. The project uses MIT terms, but its bundled Bluetooth library allows only personal, noncommercial use.",
+    "order": "2027-01-01"
+  },
   "Game Boy link": {
     "title": "Game Boy link board that trades a Mew",
     "author": "@shin__hod",
@@ -238,8 +268,9 @@ export const checklist: { name: string; items: { number: number; text: string; r
       },
       {
         "number": 2,
-        "text": "State cost limits, quantity and assembly method up front.",
+        "text": "State cost limits, quantity and assembly method up front. Check each bundled library for separate license limits.",
         "refs": [
+          "Robot bin",
           "Inglot",
           "Lao Fu",
           "agentpad13"
@@ -408,8 +439,9 @@ export const checklist: { name: string; items: { number: number; text: string; r
       },
       {
         "number": 21,
-        "text": "Build cases from sourced datasheet dimensions, render them, then print a test case. Order a sheet-metal case with the first board. Recheck the lid and button travel with the real board inside.",
+        "text": "Build cases from sourced datasheet dimensions, render them, then print a test case. Order a sheet-metal case with the first board. Recheck the lid and button travel with the real board inside. Check behind each mounting hole for ribs or gussets. Print one mount first and show the agent any interference.",
         "refs": [
+          "K1C mount",
           "Muse synth",
           "Family camera",
           "Böttger",
@@ -535,8 +567,9 @@ export const checklist: { name: string; items: { number: number; text: string; r
       },
       {
         "number": 35,
-        "text": "If it fails, check firmware, bootloader, programming, accessories and test setup before the board.",
+        "text": "If it fails, check firmware, bootloader, programming, accessories and test setup before the board. Reseat jumpers before debugging code. Test the beam splitter before printing an optical housing.",
         "refs": [
+          "Hologram cube",
           "Matera",
           "John",
           "Hutchison"
@@ -544,8 +577,9 @@ export const checklist: { name: string; items: { number: number; text: string; r
       },
       {
         "number": 36,
-        "text": "Test real hardware in real conditions. For audio, listen through the actual digital-to-analog converter. Show the agent a photo or video of the fault and try one fix at a time.",
+        "text": "Test real hardware in real conditions. For audio, listen through the actual digital-to-analog converter. Show the agent a photo or video of the fault and try one fix at a time. On fast starts, compare wheel travel with camera measurements to catch slip.",
         "refs": [
+          "Robot bin",
           "Muse synth",
           "Trazo",
           "Hutchison",
@@ -627,9 +661,9 @@ export const guide: Resource = {
   section: "guides",
   slug: "vibe-hardware-lessons",
   title: "Lessons from real AI-designed hardware builds",
-  answer: "In 22 build reports, AI agents helped turn briefs into working boards, cases and firmware. Builders caught costly AI PCB design mistakes by simulating startup under load, checking the factory files and testing real hardware. One boat controller's power switch passed both rule checks and still failed the startup simulation.",
+  answer: "These 25 reports cover AI-assisted designs and hands-on tests of boards, cases and robots. Builders caught costly AI PCB design mistakes by simulating startup under load, checking the factory files and testing real hardware. One boat controller's power switch passed both rule checks and still failed the startup simulation.",
   art: "layers",
-  checkedOn: "2027-01-01",
+  checkedOn: "2027-01-02",
   link: "/guides/vibe-hardware",
   related: ["/blog/ai-pcb-design-tools", "/guides/prototype-to-manufacturing", "/blog/how-to-order-pcb-from-jlcpcb", "/tools/pcb-art", "/guides/pcb-art"],
   sources: Object.values(reports).map(r => [r.author, r.url]),

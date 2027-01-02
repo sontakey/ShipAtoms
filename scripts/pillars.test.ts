@@ -107,7 +107,7 @@ test("the hardware lessons checklist cites the build reports in every phase", as
     assert.ok(item.refs.length > 0);
     for (const ref of item.refs) assert.match(reports[ref].url, /^https:\/\//);
   }
-  assert.equal(new Set(guide.sources.map(([, url]) => url)).size, 22);
+  assert.equal(new Set(guide.sources.map(([, url]) => url)).size, 25);
   assert.equal(guide.rows.length, 8);
   const path = "/guides/" + guide.slug;
   assert.ok(clusters["/guides/vibe-hardware"].some(row => row.href === path));
