@@ -1,5 +1,6 @@
 {
   "projects": [
+    "nikesong--desk-harness",
     "lean-retarget--lean-retarget",
     "waveshareteam--ugv_rpi",
     "waveshareteam--waveshare_roarm_sdk",
